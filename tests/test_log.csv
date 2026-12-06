@@ -1,0 +1,25 @@
+id,group,test,expected,actual,result
+T01,System,Health check answers,"200, ok=true, 212 foods, 49 exercises","200, ok=True, 212 foods, 49 exercises",PASS
+T02,System,Decision-tree model is loaded,model path loaded (not 'missing'),decision tree loaded from /sessions/rcw-014jzdugmdbtpzdyyxq5txsh/mnt/D,PASS
+T03,Normal,"Bench 60 kg, 8/8/8 at top of range 6-8 -> rule says increase",rule=increase,increase,PASS
+T04,Normal,Bench 8/7/6 (one set below top) -> rule says hold,rule=hold,hold,PASS
+T05,Normal,Suggested weight never jumps more than one step (+2.5 kg),60 < suggested <= 62.5 or equal,60.0,PASS
+T06,Missing data,Empty reps list does not crash,HTTP 200 and action hold,"200, hold",PASS
+T07,Missing data,Zero reps -> never increase,action != increase,"200, hold",PASS
+T08,Missing data,Weight 0 -> no negative or crazy weight,no crash; result is the bar minimum (about 20 kg),"200, 20.0",PASS
+T09,Duplicate,Same session sent twice gives the same answer,identical action and weight,hold 60.0 / hold 60.0,PASS
+T10,Edge,Absurd weight 1000 kg is capped to one step,suggested <= 1002.5,1000.0,PASS
+T11,Edge,Unknown exercise name still answers safely,HTTP 200 (default step) or clear 4xx,200,PASS
+T12,Edge,10 sets (more than usual) accepted,HTTP 200,200,PASS
+T13,Invalid,"Reps are text, not numbers -> clear error, no crash",HTTP 400 with error message,"400 {'error': ""Invalid input: invalid literal for int() with bas",PASS
+T14,Invalid,Weight is text -> clear error,HTTP 400 with error message,"400 {'error': ""Invalid input: could not convert string to float:",PASS
+T15,Invalid,Broken JSON -> clear error,HTTP 400,400,PASS
+T16,Invalid,Negative weight -> never a negative recommendation,suggested_weight >= 0 or HTTP 400,200 20.0,PASS
+T17,Security,Register with invalid e-mail is refused,HTTP 400,400,PASS
+T18,Security,Register with 3-char password is refused,HTTP 400,400,PASS
+T19,Security,Valid register returns a token,HTTP 200 + token,200 token=yes,PASS
+T20,Security,Wrong password is refused,HTTP 401,401,PASS
+T21,Security,Saved data without login is refused,HTTP 401,401,PASS
+T22,Normal,Saved state can be read back after login,HTTP 200 and data returned,"200/200 {'state': {'state': {'x': 1}}, 'updated': 17965908",PASS
+T23,Normal,Food search finds lentils,at least 1 result,2,PASS
+T24,Performance,Average response time over 20 calls,< 200 ms,5.1 ms,PASS

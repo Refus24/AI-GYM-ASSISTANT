@@ -35,7 +35,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(HERE, "gym.db")
+DB_PATH = os.environ.get("GYM_DB") or os.path.join(HERE, "gym.db")
 PORT = int(os.environ.get("PORT", "8000"))
 MAX_STEP_KG = 5.0          # guard: advice never moves more than this in one step
 
@@ -325,6 +325,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/recommend":
                 return self._send(200, recommend(body))
             return self._send(404, {"error": "not found"})
+        except (ValueError, TypeError, KeyError) as e:  # bad client input (broken JSON, text instead of numbers)
+            return self._send(400, {"error": "Invalid input: " + str(e)})
         except Exception as e:
             return self._send(500, {"error": str(e)})
 
