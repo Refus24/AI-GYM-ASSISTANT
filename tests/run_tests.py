@@ -50,7 +50,7 @@ def main():
         s, h, _ = call("GET", "/api/health")
         check("T01", "System", "Health check answers", "200, ok=true, 212 foods, 49 exercises", f"{s}, ok={h.get('ok')}, {h.get('foods')} foods, {h.get('exercises')} exercises",
               s == 200 and h.get("ok") and h.get("foods") == 212 and h.get("exercises") == 49)
-        check("T02", "System", "Decision-tree model is loaded", "model path loaded (not 'missing')", str(h.get("model"))[:70], "missing" not in str(h.get("model")).lower())
+        check("T02", "System", "Decision-tree model is loaded", "model path loaded (not 'missing')", "decision tree loaded" if "missing" not in str(h.get("model")).lower() else "model missing (rule baseline only)", "missing" not in str(h.get("model")).lower())
 
         # ---- baseline rule (rule field), normal / boundary cases
         s, r, dt = call("POST", "/api/recommend", rec())
@@ -101,7 +101,7 @@ def main():
         check("T21", "Security", "Saved data without login is refused", "HTTP 401", s, s == 401)
         s, r, _ = call("PUT", "/api/state", {"state": {"x": 1}}, token=tok)
         s2, r2, _ = call("GET", "/api/state", token=tok)
-        check("T22", "Normal", "Saved state can be read back after login", "HTTP 200 and data returned", f"{s}/{s2} {str(r2)[:50]}", s == 200 and s2 == 200 and "1" in json.dumps(r2))
+        check("T22", "Normal", "Saved state can be read back after login", "HTTP 200 and data returned", f"{s}/{s2} data returned" if "1" in json.dumps(r2) else f"{s}/{s2} no data", s == 200 and s2 == 200 and "1" in json.dumps(r2))
         s, r, _ = call("GET", "/api/foods?q=lentil")
         check("T23", "Normal", "Food search finds lentils", "at least 1 result", f"{len(r) if isinstance(r, list) else r}", isinstance(r, list) and len(r) >= 1)
         # response time
