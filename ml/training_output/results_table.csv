@@ -1,0 +1,4 @@
+model,accuracy,macro_f1
+Always 'hold' (majority baseline),0.5789,0.2444
+Rule: all sets at top reps -> increase,0.7099,0.4979
+Decision tree (depth 8),0.9647,0.9559

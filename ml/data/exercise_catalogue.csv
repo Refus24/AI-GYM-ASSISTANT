@@ -1,0 +1,50 @@
+exercise,equipment,muscle,role,weight_step_kg,min_weight_kg,ratio_beginner,ratio_intermediate,ratio_advanced,female_factor
+Barbell Bench Press,barbell,chest,compound,2.5,20,0.5,0.8,1.1,0.55
+Incline Barbell Press,barbell,chest,compound,2.5,20,0.4,0.65,0.9,0.55
+Incline Dumbbell Press,dumbbell,chest,compound,2.0,4,0.18,0.3,0.42,0.55
+Dumbbell Bench Press,dumbbell,chest,compound,2.0,4,0.2,0.34,0.48,0.55
+Chest Press Machine,machine,chest,compound,5.0,10,0.4,0.65,0.9,0.6
+Smith Machine Bench Press,smith,chest,compound,2.5,15,0.4,0.7,1.0,0.55
+Cable Fly,cable,chest,isolation,2.5,2.5,0.08,0.14,0.22,0.6
+Pec Deck,machine,chest,isolation,5.0,5,0.25,0.4,0.55,0.65
+Lat Pulldown,cable,back,compound,5.0,10,0.45,0.7,0.95,0.65
+Seated Cable Row,cable,back,compound,5.0,10,0.4,0.65,0.9,0.65
+Barbell Row,barbell,back,compound,2.5,20,0.4,0.65,0.9,0.6
+T-Bar Row,plate_loaded,back,compound,5.0,10,0.35,0.6,0.85,0.65
+Chest-Supported Row Machine,machine,back,compound,5.0,10,0.4,0.65,0.9,0.65
+Single-Arm Dumbbell Row,dumbbell,back,compound,2.0,4,0.2,0.35,0.5,0.65
+Straight-Arm Pulldown,cable,back,isolation,2.5,5,0.15,0.25,0.35,0.65
+Conventional Deadlift,barbell,back/legs,compound,2.5,20,0.8,1.2,1.7,0.75
+Overhead Press,barbell,shoulders,compound,2.5,20,0.3,0.5,0.7,0.55
+Dumbbell Shoulder Press,dumbbell,shoulders,compound,2.0,4,0.15,0.26,0.36,0.55
+Shoulder Press Machine,machine,shoulders,compound,5.0,10,0.3,0.5,0.7,0.6
+Lateral Raise,dumbbell,shoulders,isolation,1.0,2,0.04,0.07,0.1,0.65
+Cable Lateral Raise,cable,shoulders,isolation,2.5,2.5,0.04,0.07,0.1,0.65
+Rear Delt Fly Machine,machine,shoulders,isolation,5.0,5,0.2,0.32,0.45,0.65
+Face Pull,cable,shoulders,isolation,2.5,5,0.12,0.2,0.3,0.65
+Dumbbell Curl,dumbbell,biceps,isolation,2.0,4,0.1,0.17,0.25,0.6
+Hammer Curl,dumbbell,biceps,isolation,2.0,4,0.11,0.19,0.27,0.6
+EZ-Bar Curl,barbell,biceps,isolation,2.5,10,0.2,0.32,0.45,0.6
+Preacher Curl Machine,machine,biceps,isolation,5.0,5,0.2,0.32,0.45,0.65
+Cable Curl,cable,biceps,isolation,2.5,5,0.2,0.32,0.45,0.65
+Triceps Pushdown,cable,triceps,isolation,2.5,5,0.2,0.32,0.45,0.6
+Overhead Triceps Extension,cable,triceps,isolation,2.5,5,0.15,0.25,0.35,0.6
+Skull Crusher,barbell,triceps,isolation,2.5,10,0.18,0.3,0.42,0.6
+Triceps Dip Machine,machine,triceps,compound,5.0,10,0.3,0.5,0.7,0.6
+Back Squat,barbell,quads,compound,2.5,20,0.6,1.0,1.4,0.75
+Smith Machine Squat,smith,quads,compound,2.5,15,0.5,0.9,1.3,0.75
+Goblet Squat,dumbbell,quads,compound,2.0,4,0.2,0.3,0.4,0.75
+Hack Squat,plate_loaded,quads,compound,5.0,10,0.5,0.9,1.3,0.75
+Leg Press,plate_loaded,quads,compound,5.0,20,0.9,1.6,2.4,0.8
+Bulgarian Split Squat,dumbbell,quads,compound,2.0,4,0.12,0.22,0.32,0.75
+Romanian Deadlift,barbell,hamstrings,compound,2.5,20,0.5,0.85,1.25,0.75
+Seated Leg Curl,machine,hamstrings,isolation,5.0,5,0.25,0.4,0.55,0.75
+Lying Leg Curl,machine,hamstrings,isolation,5.0,5,0.25,0.4,0.55,0.75
+Leg Extension,machine,quads,isolation,5.0,5,0.3,0.5,0.7,0.75
+Hip Thrust,barbell,glutes,compound,2.5,20,0.5,1.0,1.6,0.9
+Hip Abduction Machine,machine,glutes,isolation,5.0,10,0.35,0.6,0.85,0.9
+Glute Kickback Machine,machine,glutes,isolation,5.0,5,0.15,0.3,0.45,0.9
+Standing Calf Raise Machine,machine,calves,isolation,5.0,10,0.5,0.9,1.3,0.8
+Seated Calf Raise Machine,machine,calves,isolation,5.0,5,0.25,0.45,0.65,0.8
+Cable Crunch,cable,core,isolation,5.0,5,0.3,0.5,0.7,0.7
+Ab Crunch Machine,machine,core,isolation,5.0,5,0.25,0.4,0.55,0.75

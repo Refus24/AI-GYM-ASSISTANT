@@ -1,0 +1,50 @@
+level,days_per_week,weekday,day_type,exercises
+beginner,2,Monday,Full body A,Leg Press | Chest Press Machine | Lat Pulldown | Shoulder Press Machine | Seated Leg Curl | Cable Crunch
+beginner,2,Tuesday,Rest,
+beginner,2,Wednesday,Rest,
+beginner,2,Thursday,Full body B,Goblet Squat | Incline Dumbbell Press | Seated Cable Row | Leg Extension | Dumbbell Curl | Triceps Pushdown
+beginner,2,Friday,Rest,
+beginner,2,Saturday,Rest,
+beginner,2,Sunday,Rest,
+beginner,3,Monday,Full body A,Leg Press | Chest Press Machine | Lat Pulldown | Shoulder Press Machine | Seated Leg Curl | Cable Crunch
+beginner,3,Tuesday,Rest,
+beginner,3,Wednesday,Full body B,Goblet Squat | Incline Dumbbell Press | Seated Cable Row | Leg Extension | Dumbbell Curl | Triceps Pushdown
+beginner,3,Thursday,Rest,
+beginner,3,Friday,Full body C,Smith Machine Squat | Pec Deck | Chest-Supported Row Machine | Rear Delt Fly Machine | Standing Calf Raise Machine | Ab Crunch Machine
+beginner,3,Saturday,Rest,
+beginner,3,Sunday,Rest,
+intermediate,3,Monday,Push,Barbell Bench Press | Incline Dumbbell Press | Dumbbell Shoulder Press | Cable Fly | Lateral Raise | Triceps Pushdown | Overhead Triceps Extension
+intermediate,3,Tuesday,Rest,
+intermediate,3,Wednesday,Pull,Barbell Row | Lat Pulldown | Seated Cable Row | Face Pull | EZ-Bar Curl | Hammer Curl
+intermediate,3,Thursday,Rest,
+intermediate,3,Friday,Legs,Back Squat | Romanian Deadlift | Leg Press | Lying Leg Curl | Leg Extension | Standing Calf Raise Machine
+intermediate,3,Saturday,Rest,
+intermediate,3,Sunday,Rest,
+intermediate,4,Monday,Upper A,Barbell Bench Press | Lat Pulldown | Dumbbell Shoulder Press | Seated Cable Row | Triceps Pushdown | Dumbbell Curl | Face Pull
+intermediate,4,Tuesday,Lower A,Back Squat | Romanian Deadlift | Leg Press | Seated Leg Curl | Standing Calf Raise Machine | Cable Crunch
+intermediate,4,Wednesday,Rest,
+intermediate,4,Thursday,Upper B,Incline Dumbbell Press | T-Bar Row | Overhead Press | Cable Fly | Lateral Raise | Overhead Triceps Extension | Hammer Curl
+intermediate,4,Friday,Lower B,Hack Squat | Hip Thrust | Bulgarian Split Squat | Lying Leg Curl | Leg Extension | Seated Calf Raise Machine
+intermediate,4,Saturday,Rest,
+intermediate,4,Sunday,Rest,
+intermediate,5,Monday,Push,Barbell Bench Press | Incline Dumbbell Press | Dumbbell Shoulder Press | Cable Fly | Lateral Raise | Triceps Pushdown | Overhead Triceps Extension
+intermediate,5,Tuesday,Pull,Barbell Row | Lat Pulldown | Seated Cable Row | Face Pull | EZ-Bar Curl | Hammer Curl
+intermediate,5,Wednesday,Legs,Back Squat | Romanian Deadlift | Leg Press | Lying Leg Curl | Leg Extension | Standing Calf Raise Machine
+intermediate,5,Thursday,Rest,
+intermediate,5,Friday,Upper A,Barbell Bench Press | Lat Pulldown | Dumbbell Shoulder Press | Seated Cable Row | Triceps Pushdown | Dumbbell Curl | Face Pull
+intermediate,5,Saturday,Lower A,Back Squat | Romanian Deadlift | Leg Press | Seated Leg Curl | Standing Calf Raise Machine | Cable Crunch
+intermediate,5,Sunday,Rest,
+advanced,5,Monday,Push A,Barbell Bench Press | Incline Dumbbell Press | Overhead Press | Cable Fly | Lateral Raise | Triceps Pushdown | Overhead Triceps Extension
+advanced,5,Tuesday,Pull A,Conventional Deadlift | Barbell Row | Lat Pulldown | Seated Cable Row | Face Pull | EZ-Bar Curl | Hammer Curl
+advanced,5,Wednesday,Legs A,Back Squat | Romanian Deadlift | Leg Press | Lying Leg Curl | Leg Extension | Standing Calf Raise Machine | Cable Crunch
+advanced,5,Thursday,Rest,
+advanced,5,Friday,Upper (adv),Incline Barbell Press | T-Bar Row | Dumbbell Shoulder Press | Single-Arm Dumbbell Row | Cable Lateral Raise | Preacher Curl Machine | Skull Crusher
+advanced,5,Saturday,Legs B,Hack Squat | Hip Thrust | Bulgarian Split Squat | Seated Leg Curl | Hip Abduction Machine | Seated Calf Raise Machine | Ab Crunch Machine
+advanced,5,Sunday,Rest,
+advanced,6,Monday,Push A,Barbell Bench Press | Incline Dumbbell Press | Overhead Press | Cable Fly | Lateral Raise | Triceps Pushdown | Overhead Triceps Extension
+advanced,6,Tuesday,Pull A,Conventional Deadlift | Barbell Row | Lat Pulldown | Seated Cable Row | Face Pull | EZ-Bar Curl | Hammer Curl
+advanced,6,Wednesday,Legs A,Back Squat | Romanian Deadlift | Leg Press | Lying Leg Curl | Leg Extension | Standing Calf Raise Machine | Cable Crunch
+advanced,6,Thursday,Push B,Incline Barbell Press | Dumbbell Bench Press | Dumbbell Shoulder Press | Pec Deck | Cable Lateral Raise | Skull Crusher | Triceps Dip Machine
+advanced,6,Friday,Pull B,T-Bar Row | Single-Arm Dumbbell Row | Straight-Arm Pulldown | Rear Delt Fly Machine | Preacher Curl Machine | Cable Curl | Lat Pulldown
+advanced,6,Saturday,Legs B,Hack Squat | Hip Thrust | Bulgarian Split Squat | Seated Leg Curl | Hip Abduction Machine | Seated Calf Raise Machine | Ab Crunch Machine
+advanced,6,Sunday,Rest,

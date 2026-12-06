@@ -1,0 +1,298 @@
+|--- remainder__week_in_block <= 3.50
+|   |--- remainder__min_reps <= 14.50
+|   |   |--- remainder__rep_min <= 9.00
+|   |   |   |--- remainder__min_reps <= 11.50
+|   |   |   |   |--- remainder__min_reps <= 7.50
+|   |   |   |   |   |--- remainder__min_reps <= 5.50
+|   |   |   |   |   |   |--- remainder__min_reps <= 3.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__min_reps >  3.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__min_reps >  5.50
+|   |   |   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- remainder__min_reps >  7.50
+|   |   |   |   |   |--- remainder__avg_reps <= 8.50
+|   |   |   |   |   |   |--- cat__equipment_machine <= 0.50
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |   |--- cat__equipment_machine >  0.50
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- remainder__avg_reps >  8.50
+|   |   |   |   |   |   |--- remainder__body_kg <= 45.55
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__body_kg >  45.55
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- remainder__min_reps >  11.50
+|   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |--- remainder__weight_to_body_ratio <= 1.41
+|   |   |   |   |   |   |--- remainder__body_kg <= 63.95
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__body_kg >  63.95
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__weight_to_body_ratio >  1.41
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |--- cat__equipment_barbell <= 0.50
+|   |   |   |   |   |   |--- remainder__sessions_at_weight <= 2.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__sessions_at_weight >  2.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- cat__equipment_barbell >  0.50
+|   |   |   |   |   |   |--- remainder__avg_reps <= 12.10
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |   |--- remainder__avg_reps >  12.10
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- remainder__rep_min >  9.00
+|   |   |   |--- remainder__min_reps <= 9.50
+|   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |--- remainder__avg_reps <= 10.84
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.09
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.09
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__avg_reps >  10.84
+|   |   |   |   |   |   |--- remainder__body_kg <= 63.15
+|   |   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |   |   |--- remainder__body_kg >  63.15
+|   |   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |--- class: hold
+|   |   |   |--- remainder__min_reps >  9.50
+|   |   |   |   |--- remainder__body_kg <= 46.50
+|   |   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |   |--- remainder__avg_reps <= 12.50
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |   |--- remainder__avg_reps >  12.50
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- remainder__body_kg >  46.50
+|   |   |   |   |   |--- remainder__sessions_at_weight <= 2.50
+|   |   |   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__sessions_at_weight >  2.50
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.07
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.07
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |--- remainder__min_reps >  14.50
+|   |   |--- remainder__rir <= 0.50
+|   |   |   |--- remainder__weight_kg <= 16.75
+|   |   |   |   |--- remainder__week_in_block <= 2.50
+|   |   |   |   |   |--- remainder__avg_reps <= 16.84
+|   |   |   |   |   |   |--- remainder__body_kg <= 79.25
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__body_kg >  79.25
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__avg_reps >  16.84
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- remainder__week_in_block >  2.50
+|   |   |   |   |   |--- cat__role_compound <= 0.50
+|   |   |   |   |   |   |--- remainder__weight_kg <= 7.75
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |   |--- remainder__weight_kg >  7.75
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- cat__role_compound >  0.50
+|   |   |   |   |   |   |--- remainder__body_kg <= 68.70
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |   |--- remainder__body_kg >  68.70
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |--- remainder__weight_kg >  16.75
+|   |   |   |   |--- remainder__body_kg <= 54.95
+|   |   |   |   |   |--- remainder__body_kg <= 54.75
+|   |   |   |   |   |   |--- remainder__body_kg <= 53.20
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |   |--- remainder__body_kg >  53.20
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- remainder__body_kg >  54.75
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- remainder__body_kg >  54.95
+|   |   |   |   |   |--- remainder__weight_kg <= 113.75
+|   |   |   |   |   |   |--- remainder__body_kg <= 87.25
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__body_kg >  87.25
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__weight_kg >  113.75
+|   |   |   |   |   |   |--- class: hold
+|   |   |--- remainder__rir >  0.50
+|   |   |   |--- remainder__avg_reps <= 15.78
+|   |   |   |   |--- remainder__age <= 49.50
+|   |   |   |   |   |--- remainder__weight_kg <= 108.75
+|   |   |   |   |   |   |--- cat__goal_fat_loss <= 0.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- cat__goal_fat_loss >  0.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__weight_kg >  108.75
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio <= 1.47
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio >  1.47
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |--- remainder__age >  49.50
+|   |   |   |   |   |--- remainder__body_kg <= 60.25
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.24
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.24
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |--- remainder__body_kg >  60.25
+|   |   |   |   |   |   |--- remainder__weight_kg <= 26.75
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__weight_kg >  26.75
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- remainder__avg_reps >  15.78
+|   |   |   |   |--- remainder__weight_to_body_ratio <= 0.06
+|   |   |   |   |   |--- remainder__body_kg <= 55.70
+|   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |--- remainder__body_kg >  55.70
+|   |   |   |   |   |   |--- class: increase
+|   |   |   |   |--- remainder__weight_to_body_ratio >  0.06
+|   |   |   |   |   |--- remainder__weight_kg <= 121.25
+|   |   |   |   |   |   |--- remainder__age <= 43.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__age >  43.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__weight_kg >  121.25
+|   |   |   |   |   |   |--- class: increase
+|--- remainder__week_in_block >  3.50
+|   |--- remainder__week_in_block <= 4.50
+|   |   |--- cat__level_beginner <= 0.50
+|   |   |   |--- remainder__body_kg <= 99.30
+|   |   |   |   |--- remainder__min_reps <= 3.50
+|   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.19
+|   |   |   |   |   |   |--- remainder__age <= 49.00
+|   |   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |   |   |--- remainder__age >  49.00
+|   |   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.19
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.45
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.45
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- remainder__min_reps >  3.50
+|   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.06
+|   |   |   |   |   |   |--- remainder__sessions_at_weight <= 3.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__sessions_at_weight >  3.50
+|   |   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.06
+|   |   |   |   |   |   |--- remainder__sessions_at_weight <= 4.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__sessions_at_weight >  4.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- remainder__body_kg >  99.30
+|   |   |   |   |--- class: decrease
+|   |   |--- cat__level_beginner >  0.50
+|   |   |   |--- remainder__min_reps <= 14.50
+|   |   |   |   |--- remainder__min_reps <= 7.50
+|   |   |   |   |   |--- remainder__body_kg <= 61.90
+|   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |   |--- remainder__body_kg >  61.90
+|   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |--- remainder__min_reps >  7.50
+|   |   |   |   |   |--- remainder__rep_max <= 13.50
+|   |   |   |   |   |   |--- remainder__min_reps <= 11.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__min_reps >  11.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__rep_max >  13.50
+|   |   |   |   |   |   |--- remainder__min_reps <= 9.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__min_reps >  9.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- remainder__min_reps >  14.50
+|   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.47
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.34
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.34
+|   |   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.47
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |--- remainder__age <= 37.50
+|   |   |   |   |   |   |--- cat__equipment_cable <= 0.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- cat__equipment_cable >  0.50
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |--- remainder__age >  37.50
+|   |   |   |   |   |   |--- class: increase
+|   |--- remainder__week_in_block >  4.50
+|   |   |--- cat__level_beginner <= 0.50
+|   |   |   |--- remainder__rir <= 2.50
+|   |   |   |   |--- cat__equipment_cable <= 0.50
+|   |   |   |   |   |--- remainder__avg_reps <= 5.45
+|   |   |   |   |   |   |--- remainder__age <= 37.50
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |   |--- remainder__age >  37.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__avg_reps >  5.45
+|   |   |   |   |   |   |--- remainder__body_kg <= 93.55
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__body_kg >  93.55
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |--- cat__equipment_cable >  0.50
+|   |   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |   |--- remainder__min_reps <= 8.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__min_reps >  8.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio <= 0.45
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__weight_to_body_ratio >  0.45
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- remainder__rir >  2.50
+|   |   |   |   |--- remainder__min_reps <= 14.50
+|   |   |   |   |   |--- remainder__min_reps <= 13.50
+|   |   |   |   |   |   |--- remainder__age <= 50.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__age >  50.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__min_reps >  13.50
+|   |   |   |   |   |   |--- remainder__age <= 34.50
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |   |--- remainder__age >  34.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- remainder__min_reps >  14.50
+|   |   |   |   |   |--- remainder__age <= 26.50
+|   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |--- remainder__age >  26.50
+|   |   |   |   |   |   |--- class: increase
+|   |   |--- cat__level_beginner >  0.50
+|   |   |   |--- remainder__min_reps <= 14.50
+|   |   |   |   |--- remainder__min_reps <= 7.50
+|   |   |   |   |   |--- remainder__avg_reps <= 7.84
+|   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |   |--- remainder__avg_reps >  7.84
+|   |   |   |   |   |   |--- class: decrease
+|   |   |   |   |--- remainder__min_reps >  7.50
+|   |   |   |   |   |--- remainder__rep_max <= 13.50
+|   |   |   |   |   |   |--- remainder__min_reps <= 11.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__min_reps >  11.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- remainder__rep_max >  13.50
+|   |   |   |   |   |   |--- remainder__min_reps <= 9.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- remainder__min_reps >  9.50
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- remainder__min_reps >  14.50
+|   |   |   |   |--- remainder__rir <= 0.50
+|   |   |   |   |   |--- remainder__avg_reps <= 15.50
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- remainder__avg_reps >  15.50
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- remainder__rir >  0.50
+|   |   |   |   |   |--- remainder__body_kg <= 80.50
+|   |   |   |   |   |   |--- remainder__weight_kg <= 14.50
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |   |--- remainder__weight_kg >  14.50
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |--- remainder__body_kg >  80.50
+|   |   |   |   |   |   |--- remainder__age <= 36.00
+|   |   |   |   |   |   |   |--- class: increase
+|   |   |   |   |   |   |--- remainder__age >  36.00
+|   |   |   |   |   |   |   |--- class: increase
