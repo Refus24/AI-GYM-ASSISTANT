@@ -1,0 +1,213 @@
+food,category,kcal_per_100g,protein_g,carbs_g,fat_g,typical_serving_g,kcal_check_pct,note
+"Kidney beans, cooked",legumes,127,8.7,22.8,0.5,150,2.8,approximate; verify in USDA FoodData Central
+"Black beans, cooked",legumes,132,8.9,23.7,0.5,150,2.2,approximate; verify in USDA FoodData Central
+"White beans, cooked",legumes,140,8.2,25.1,0.6,150,1.0,approximate; verify in USDA FoodData Central
+"Pinto beans, cooked",legumes,143,9.0,26.2,0.7,150,2.9,approximate; verify in USDA FoodData Central
+"Baked beans, canned in tomato sauce",legumes,92,4.8,17.0,0.5,200,0.3,approximate; verify in USDA FoodData Central
+"Tavce gravce (Macedonian baked beans), approx.",legumes,130,6.0,16.0,4.5,250,1.2,approximate; verify in USDA FoodData Central
+"Chickpeas, cooked",legumes,164,8.9,27.4,2.6,150,2.8,approximate; verify in USDA FoodData Central
+"Lentils, cooked",legumes,116,9.0,20.1,0.4,150,3.4,approximate; verify in USDA FoodData Central
+"Green peas, cooked",legumes,81,5.4,14.5,0.4,100,2.7,approximate; verify in USDA FoodData Central
+Edamame,legumes,121,11.9,8.9,5.2,100,7.4,approximate; verify in USDA FoodData Central
+"Tofu, firm",legumes,144,17.3,2.8,8.7,120,10.2,approximate; verify in USDA FoodData Central
+Hummus,legumes,166,7.9,14.3,9.6,50,5.5,approximate; verify in USDA FoodData Central
+"Chicken breast, cooked",meat,165,31.0,0.0,3.6,150,5.2,approximate; verify in USDA FoodData Central
+"Chicken thigh, cooked, skinless",meat,209,26.0,0.0,10.9,150,3.3,approximate; verify in USDA FoodData Central
+"Turkey breast, roasted",meat,135,30.0,0.0,0.7,150,6.4,approximate; verify in USDA FoodData Central
+"Ground beef 90% lean, cooked",meat,217,26.0,0.0,11.8,150,3.1,approximate; verify in USDA FoodData Central
+"Beef sirloin steak, cooked",meat,183,27.0,0.0,7.6,150,3.6,approximate; verify in USDA FoodData Central
+"Pork loin, cooked",meat,195,27.0,0.0,9.0,150,3.1,approximate; verify in USDA FoodData Central
+"Cevapi, grilled (approx.)",meat,230,17.0,2.0,17.0,150,0.4,approximate; verify in USDA FoodData Central
+"Salmon, cooked",fish,206,22.1,0.0,12.4,150,2.9,approximate; verify in USDA FoodData Central
+"Tuna, canned in water",fish,116,25.5,0.0,0.8,100,5.9,approximate; verify in USDA FoodData Central
+"Cod, cooked",fish,105,22.8,0.0,0.9,150,5.4,approximate; verify in USDA FoodData Central
+"Trout, cooked",fish,168,23.8,0.0,7.2,150,4.8,approximate; verify in USDA FoodData Central
+"Sardines, canned",fish,208,24.6,0.0,11.5,100,2.9,approximate; verify in USDA FoodData Central
+"Shrimp, cooked",fish,99,24.0,0.2,0.3,100,0.5,approximate; verify in USDA FoodData Central
+"Egg, whole, boiled",dairy_eggs,155,12.6,1.1,10.6,100,3.1,approximate; verify in USDA FoodData Central
+Egg white,dairy_eggs,52,10.9,0.7,0.2,100,7.3,approximate; verify in USDA FoodData Central
+"Greek yogurt, 0% fat",dairy_eggs,59,10.2,3.6,0.4,170,0.3,approximate; verify in USDA FoodData Central
+Skyr,dairy_eggs,63,11.0,4.0,0.2,150,1.9,approximate; verify in USDA FoodData Central
+"Yogurt, plain, whole milk (kiselo mleko type)",dairy_eggs,61,3.5,4.7,3.3,200,2.5,approximate; verify in USDA FoodData Central
+Kefir,dairy_eggs,61,3.4,4.7,3.3,200,1.8,approximate; verify in USDA FoodData Central
+"Milk, 2% fat",dairy_eggs,50,3.4,4.9,2.0,250,2.4,approximate; verify in USDA FoodData Central
+"Cottage cheese, low fat",dairy_eggs,72,12.4,2.7,1.0,150,3.6,approximate; verify in USDA FoodData Central
+White brined cheese (sirenje / feta),dairy_eggs,264,14.2,4.1,21.3,50,0.3,approximate; verify in USDA FoodData Central
+Mozzarella,dairy_eggs,280,28.0,3.1,17.1,50,0.6,approximate; verify in USDA FoodData Central
+Cheddar,dairy_eggs,403,25.0,1.3,33.0,30,0.2,approximate; verify in USDA FoodData Central
+Whey protein powder,supplement,400,80.0,8.0,6.0,30,1.5,approximate; verify in USDA FoodData Central
+Protein bar (typical),supplement,368,30.0,35.0,12.0,60,0.0,approximate; verify in USDA FoodData Central
+"White rice, cooked",grains,130,2.7,28.2,0.3,180,2.8,approximate; verify in USDA FoodData Central
+"Brown rice, cooked",grains,123,2.7,25.6,1.0,180,0.7,approximate; verify in USDA FoodData Central
+"Pasta, cooked",grains,158,5.8,30.9,0.9,200,2.0,approximate; verify in USDA FoodData Central
+"Oats, dry",grains,389,16.9,66.3,6.9,50,1.5,approximate; verify in USDA FoodData Central
+Whole wheat bread,grains,252,12.5,42.7,3.5,40,0.1,approximate; verify in USDA FoodData Central
+White bread,grains,265,9.0,49.0,3.2,40,1.6,approximate; verify in USDA FoodData Central
+Pita bread,grains,275,9.1,55.7,1.2,60,1.8,approximate; verify in USDA FoodData Central
+"Potato, boiled",grains,87,1.9,20.1,0.1,200,2.2,approximate; verify in USDA FoodData Central
+"Sweet potato, baked",grains,90,2.0,20.7,0.2,200,2.9,approximate; verify in USDA FoodData Central
+"Bulgur, cooked",grains,83,3.1,18.6,0.2,180,6.7,approximate; verify in USDA FoodData Central
+"Couscous, cooked",grains,112,3.8,23.2,0.2,180,2.0,approximate; verify in USDA FoodData Central
+"Quinoa, cooked",grains,120,4.4,21.3,1.9,180,0.1,approximate; verify in USDA FoodData Central
+Cornflakes,grains,357,7.5,84.0,0.4,40,3.5,approximate; verify in USDA FoodData Central
+Granola,grains,471,10.0,64.0,20.0,50,1.1,approximate; verify in USDA FoodData Central
+Rice cakes,grains,387,8.2,81.5,2.8,20,0.8,approximate; verify in USDA FoodData Central
+Broccoli,vegetables,35,2.4,7.2,0.4,100,20.0,approximate; verify in USDA FoodData Central
+Carrot,vegetables,41,0.9,9.6,0.2,80,6.8,approximate; verify in USDA FoodData Central
+Tomato,vegetables,18,0.9,3.9,0.2,120,16.7,approximate; verify in USDA FoodData Central
+Cucumber,vegetables,15,0.7,3.6,0.1,100,20.7,approximate; verify in USDA FoodData Central
+Spinach,vegetables,23,2.9,3.6,0.4,50,28.7,approximate; verify in USDA FoodData Central
+Lettuce,vegetables,15,1.4,2.9,0.2,50,26.7,approximate; verify in USDA FoodData Central
+Red bell pepper,vegetables,31,1.0,6.0,0.3,100,1.0,approximate; verify in USDA FoodData Central
+Onion,vegetables,40,1.1,9.3,0.1,80,6.2,approximate; verify in USDA FoodData Central
+Cauliflower,vegetables,25,1.9,5.0,0.3,100,21.2,approximate; verify in USDA FoodData Central
+Zucchini,vegetables,17,1.2,3.1,0.3,100,17.1,approximate; verify in USDA FoodData Central
+Eggplant,vegetables,25,1.0,5.9,0.2,100,17.6,approximate; verify in USDA FoodData Central
+Cabbage,vegetables,25,1.3,5.8,0.1,100,17.2,approximate; verify in USDA FoodData Central
+"Green beans, cooked",vegetables,35,1.9,7.9,0.3,100,19.7,approximate; verify in USDA FoodData Central
+Mushrooms,vegetables,22,3.1,3.3,0.3,100,28.6,approximate; verify in USDA FoodData Central
+Sauerkraut,vegetables,19,0.9,4.3,0.1,50,14.2,approximate; verify in USDA FoodData Central
+"Ajvar (roasted pepper spread), approx.",vegetables,100,1.5,9.0,6.5,30,0.5,approximate; verify in USDA FoodData Central
+"Shopska salad, approx.",vegetables,90,3.0,5.0,6.5,200,0.6,approximate; verify in USDA FoodData Central
+"Turli tava (baked vegetables), approx.",vegetables,70,1.5,7.0,4.0,250,0.0,approximate; verify in USDA FoodData Central
+"Sarma (cabbage roll with meat and rice), approx.",vegetables,122,7.0,10.0,6.0,200,0.0,approximate; verify in USDA FoodData Central
+Banana,fruit,89,1.1,22.8,0.3,120,10.4,approximate; verify in USDA FoodData Central
+Apple,fruit,52,0.3,13.8,0.2,180,11.9,approximate; verify in USDA FoodData Central
+Orange,fruit,47,0.9,11.8,0.1,150,10.0,approximate; verify in USDA FoodData Central
+Strawberries,fruit,32,0.7,7.7,0.3,150,13.4,approximate; verify in USDA FoodData Central
+Blueberries,fruit,57,0.7,14.5,0.3,100,11.4,approximate; verify in USDA FoodData Central
+Grapes,fruit,69,0.7,18.1,0.2,100,11.6,approximate; verify in USDA FoodData Central
+Watermelon,fruit,30,0.6,7.6,0.2,200,15.3,approximate; verify in USDA FoodData Central
+Pear,fruit,57,0.4,15.2,0.1,180,11.1,approximate; verify in USDA FoodData Central
+Peach,fruit,39,0.9,9.5,0.3,150,13.6,approximate; verify in USDA FoodData Central
+Kiwi,fruit,61,1.1,14.7,0.5,80,11.0,approximate; verify in USDA FoodData Central
+Pineapple,fruit,50,0.5,13.1,0.1,150,10.6,approximate; verify in USDA FoodData Central
+Mango,fruit,60,0.8,15.0,0.4,150,11.3,approximate; verify in USDA FoodData Central
+Cherries,fruit,63,1.1,16.0,0.2,100,11.4,approximate; verify in USDA FoodData Central
+Plum,fruit,46,0.7,11.4,0.3,80,11.1,approximate; verify in USDA FoodData Central
+Avocado,fruit,160,2.0,8.5,14.7,100,8.9,approximate; verify in USDA FoodData Central
+Dates,fruit,282,2.5,75.0,0.4,30,11.2,approximate; verify in USDA FoodData Central
+Raisins,fruit,299,3.1,79.2,0.5,30,11.6,approximate; verify in USDA FoodData Central
+Almonds,nuts_fats,579,21.2,21.6,49.9,30,7.1,approximate; verify in USDA FoodData Central
+Walnuts,nuts_fats,654,15.2,13.7,65.2,30,7.4,approximate; verify in USDA FoodData Central
+Peanuts,nuts_fats,567,25.8,16.1,49.2,30,7.7,approximate; verify in USDA FoodData Central
+Cashews,nuts_fats,553,18.2,30.2,43.9,30,6.5,approximate; verify in USDA FoodData Central
+Peanut butter,nuts_fats,588,25.0,20.0,50.0,32,7.1,approximate; verify in USDA FoodData Central
+Chia seeds,nuts_fats,486,16.5,42.1,30.7,15,5.1,approximate; verify in USDA FoodData Central
+Flaxseed,nuts_fats,534,18.3,28.9,42.2,15,6.5,approximate; verify in USDA FoodData Central
+Tahini,nuts_fats,595,17.0,21.2,53.8,15,7.1,approximate; verify in USDA FoodData Central
+Olive oil,nuts_fats,884,0.0,0.0,100.0,14,1.8,approximate; verify in USDA FoodData Central
+Sunflower oil,nuts_fats,884,0.0,0.0,100.0,14,1.8,approximate; verify in USDA FoodData Central
+Butter,nuts_fats,717,0.9,0.1,81.0,10,2.2,approximate; verify in USDA FoodData Central
+Olives,nuts_fats,115,0.8,6.3,10.7,30,8.4,approximate; verify in USDA FoodData Central
+Dark chocolate 70%,sweets,598,7.8,46.0,43.0,25,0.7,approximate; verify in USDA FoodData Central
+Honey,sweets,304,0.3,82.4,0.0,20,8.8,approximate; verify in USDA FoodData Central
+Sugar,sweets,387,0.0,100.0,0.0,10,3.4,approximate; verify in USDA FoodData Central
+Orange juice,drinks,45,0.7,10.4,0.2,250,2.7,approximate; verify in USDA FoodData Central
+Cola,drinks,42,0.0,10.6,0.0,330,1.0,approximate; verify in USDA FoodData Central
+"Soy milk, unsweetened",drinks,33,2.9,1.7,1.6,250,0.6,approximate; verify in USDA FoodData Central
+"Burek with cheese, approx.",fast_food,284,9.0,26.0,16.0,200,0.0,approximate; verify in USDA FoodData Central
+"Pizza, margherita",fast_food,266,11.0,33.0,10.0,150,0.0,approximate; verify in USDA FoodData Central
+French fries,fast_food,312,3.4,41.0,15.0,120,0.2,approximate; verify in USDA FoodData Central
+Pineapple,fruit,50,0.5,13.1,0.1,150,10.6,approximate; verify in USDA FoodData Central
+Watermelon,fruit,30,0.6,7.6,0.2,250,15.3,approximate; verify in USDA FoodData Central
+"Melon, cantaloupe",fruit,34,0.8,8.2,0.2,200,11.2,approximate; verify in USDA FoodData Central
+Pear,fruit,57,0.4,15.2,0.1,170,11.1,approximate; verify in USDA FoodData Central
+Peach,fruit,39,0.9,9.5,0.3,150,13.6,approximate; verify in USDA FoodData Central
+Apricot,fruit,48,1.4,11.1,0.4,60,11.7,approximate; verify in USDA FoodData Central
+Kiwi,fruit,61,1.1,14.7,0.5,75,11.0,approximate; verify in USDA FoodData Central
+Pomegranate,fruit,83,1.7,18.7,1.2,100,11.3,approximate; verify in USDA FoodData Central
+Raspberries,fruit,52,1.2,11.9,0.7,100,12.9,approximate; verify in USDA FoodData Central
+Blackberries,fruit,43,1.4,9.6,0.5,100,12.8,approximate; verify in USDA FoodData Central
+"Figs, fresh",fruit,74,0.8,19.2,0.3,50,11.8,approximate; verify in USDA FoodData Central
+Grapes,fruit,69,0.7,18.1,0.2,120,11.6,approximate; verify in USDA FoodData Central
+Lemon,fruit,29,1.1,9.3,0.3,60,52.8,approximate; verify in USDA FoodData Central
+Grapefruit,fruit,42,0.8,10.7,0.1,200,11.7,approximate; verify in USDA FoodData Central
+Tangerine,fruit,53,0.8,13.3,0.3,90,11.5,approximate; verify in USDA FoodData Central
+Dried apricots,fruit,241,3.4,62.6,0.5,30,11.4,approximate; verify in USDA FoodData Central
+Banana chips,snacks,519,2.3,58.4,33.6,30,5.0,approximate; verify in USDA FoodData Central
+Protein bar,snacks,370,33.0,35.0,10.0,60,2.2,approximate; verify in USDA FoodData Central
+Granola bar,snacks,420,7.0,65.0,15.0,40,0.7,approximate; verify in USDA FoodData Central
+Rice cakes,snacks,387,8.2,81.5,2.8,20,0.8,approximate; verify in USDA FoodData Central
+"Popcorn, air-popped",snacks,387,12.9,77.8,4.5,25,4.2,approximate; verify in USDA FoodData Central
+Salted pretzels,snacks,380,9.0,80.0,3.0,30,0.8,approximate; verify in USDA FoodData Central
+Potato chips,snacks,536,7.0,53.0,35.0,30,3.5,approximate; verify in USDA FoodData Central
+"Crackers, whole grain",snacks,420,10.0,66.0,13.0,30,0.2,approximate; verify in USDA FoodData Central
+Trail mix,snacks,462,13.8,44.9,29.4,40,8.1,approximate; verify in USDA FoodData Central
+Beef jerky,snacks,410,33.2,11.0,25.6,30,0.7,approximate; verify in USDA FoodData Central
+Hummus,snacks,166,7.9,14.3,9.6,50,5.5,approximate; verify in USDA FoodData Central
+Protein pudding,snacks,80,10.0,7.0,1.5,150,1.9,approximate; verify in USDA FoodData Central
+Cottage cheese with fruit,snacks,95,8.0,9.0,3.0,150,0.0,approximate; verify in USDA FoodData Central
+Oat cookie,snacks,430,6.0,68.0,15.0,30,0.2,approximate; verify in USDA FoodData Central
+Chocolate wafer,sweets,520,5.5,62.0,27.0,35,1.3,approximate; verify in USDA FoodData Central
+Milk chocolate,sweets,535,7.7,59.4,29.7,25,0.1,approximate; verify in USDA FoodData Central
+"Ice cream, vanilla",sweets,207,3.5,23.6,11.0,70,0.2,approximate; verify in USDA FoodData Central
+"Baklava, approx.",sweets,428,6.0,45.0,25.0,70,0.2,approximate; verify in USDA FoodData Central
+Jam,sweets,250,0.4,63.0,0.1,20,1.8,approximate; verify in USDA FoodData Central
+Nutella-type hazelnut spread,sweets,539,6.3,57.5,30.9,20,1.1,approximate; verify in USDA FoodData Central
+"Turkey breast, cooked",meat_fish,135,30.0,0.0,1.0,150,4.4,approximate; verify in USDA FoodData Central
+"Beef steak, grilled (approx.)",meat_fish,250,26.0,0.0,15.0,150,4.4,approximate; verify in USDA FoodData Central
+"Ground beef 10% fat, cooked",meat_fish,217,26.1,0.0,11.7,150,3.4,approximate; verify in USDA FoodData Central
+"Pork loin, cooked",meat_fish,242,27.0,0.0,14.0,150,3.3,approximate; verify in USDA FoodData Central
+"Chicken thigh, cooked",meat_fish,209,26.0,0.0,10.9,150,3.3,approximate; verify in USDA FoodData Central
+Chicken sausage,meat_fish,170,14.0,3.0,11.0,100,1.8,approximate; verify in USDA FoodData Central
+"Cevapi, grilled (approx.)",meat_fish,260,17.0,1.0,20.0,150,3.1,approximate; verify in USDA FoodData Central
+"Ham, sliced",meat_fish,145,21.0,1.5,6.0,40,0.7,approximate; verify in USDA FoodData Central
+"Salmon, baked",meat_fish,206,22.1,0.0,12.4,150,2.9,approximate; verify in USDA FoodData Central
+"Tuna, canned in water",meat_fish,116,25.5,0.0,0.8,120,5.9,approximate; verify in USDA FoodData Central
+"Sardines, canned",meat_fish,208,24.6,0.0,11.5,90,2.9,approximate; verify in USDA FoodData Central
+"Shrimp, cooked",meat_fish,99,24.0,0.2,0.3,100,0.5,approximate; verify in USDA FoodData Central
+"Trout, baked",meat_fish,168,23.8,0.0,7.2,150,4.8,approximate; verify in USDA FoodData Central
+Egg whites,dairy_eggs,52,10.9,0.7,0.2,100,7.3,approximate; verify in USDA FoodData Central
+Kefir,dairy_eggs,55,3.4,4.5,2.5,250,1.6,approximate; verify in USDA FoodData Central
+Ayran,dairy_eggs,40,2.0,3.0,2.0,250,5.0,approximate; verify in USDA FoodData Central
+Skyr,dairy_eggs,63,11.0,4.0,0.2,170,1.9,approximate; verify in USDA FoodData Central
+Mozzarella,dairy_eggs,280,28.0,3.1,17.1,40,0.6,approximate; verify in USDA FoodData Central
+Feta / white cheese,dairy_eggs,264,14.2,4.1,21.3,40,0.3,approximate; verify in USDA FoodData Central
+Kashkaval,dairy_eggs,330,24.0,2.0,25.0,30,0.3,approximate; verify in USDA FoodData Central
+Whey protein powder,supplement,400,80.0,8.0,6.0,30,1.5,approximate; verify in USDA FoodData Central
+Casein protein powder,supplement,370,78.0,9.0,3.0,30,1.4,approximate; verify in USDA FoodData Central
+Creatine monohydrate,supplement,0,0.0,0.0,0.0,5,0,approximate; verify in USDA FoodData Central
+Milk 2.8%,dairy_eggs,58,3.2,4.8,2.8,250,1.4,approximate; verify in USDA FoodData Central
+Whole wheat bread,grains,247,13.0,41.0,3.4,60,0.2,approximate; verify in USDA FoodData Central
+White bread,grains,265,9.0,49.0,3.2,60,1.6,approximate; verify in USDA FoodData Central
+"Pasta, whole wheat, cooked",grains,124,5.3,25.0,1.1,200,5.7,approximate; verify in USDA FoodData Central
+"Couscous, cooked",grains,112,3.8,23.2,0.2,180,2.0,approximate; verify in USDA FoodData Central
+"Quinoa, cooked",grains,120,4.4,21.3,1.9,180,0.1,approximate; verify in USDA FoodData Central
+"Bulgur, cooked",grains,83,3.1,18.6,0.2,180,6.7,approximate; verify in USDA FoodData Central
+Corn tortilla,grains,218,5.7,44.6,2.9,40,4.3,approximate; verify in USDA FoodData Central
+Granola,grains,471,10.0,64.0,20.0,40,1.1,approximate; verify in USDA FoodData Central
+"Sweet potato, baked",vegetables,90,2.0,20.7,0.2,200,2.9,approximate; verify in USDA FoodData Central
+"Potato, boiled",vegetables,87,1.9,20.1,0.1,200,2.2,approximate; verify in USDA FoodData Central
+"Corn, boiled",vegetables,96,3.4,21.0,1.5,150,15.7,approximate; verify in USDA FoodData Central
+Green peas,vegetables,81,5.4,14.5,0.4,100,2.7,approximate; verify in USDA FoodData Central
+Cauliflower,vegetables,25,1.9,5.0,0.3,100,21.2,approximate; verify in USDA FoodData Central
+Zucchini,vegetables,17,1.2,3.1,0.3,150,17.1,approximate; verify in USDA FoodData Central
+"Eggplant, grilled",vegetables,35,0.8,8.7,0.2,150,13.7,approximate; verify in USDA FoodData Central
+Mushrooms,vegetables,22,3.1,3.3,0.3,100,28.6,approximate; verify in USDA FoodData Central
+Asparagus,vegetables,20,2.2,3.9,0.1,100,26.5,approximate; verify in USDA FoodData Central
+Lettuce,vegetables,15,1.4,2.9,0.2,80,26.7,approximate; verify in USDA FoodData Central
+Onion,vegetables,40,1.1,9.3,0.1,80,6.2,approximate; verify in USDA FoodData Central
+"Roasted red peppers / ajvar, approx.",vegetables,90,1.5,9.0,5.5,40,1.7,approximate; verify in USDA FoodData Central
+"Lentils, cooked",legumes,116,9.0,20.1,0.4,150,3.4,approximate; verify in USDA FoodData Central
+"Chickpeas, cooked",legumes,164,8.9,27.4,2.6,150,2.8,approximate; verify in USDA FoodData Central
+Edamame,legumes,121,11.9,8.9,5.2,100,7.4,approximate; verify in USDA FoodData Central
+"Tofu, firm",legumes,144,15.8,2.8,8.7,120,6.0,approximate; verify in USDA FoodData Central
+Sunflower seeds,nuts_fats,584,20.8,20.0,51.5,30,7.3,approximate; verify in USDA FoodData Central
+Pumpkin seeds,nuts_fats,559,30.2,10.7,49.1,30,8.3,approximate; verify in USDA FoodData Central
+Hazelnuts,nuts_fats,628,15.0,16.7,60.8,30,7.3,approximate; verify in USDA FoodData Central
+Pistachios,nuts_fats,560,20.2,27.2,45.3,30,6.7,approximate; verify in USDA FoodData Central
+Coconut oil,nuts_fats,862,0.0,0.0,100.0,14,4.4,approximate; verify in USDA FoodData Central
+Almond butter,nuts_fats,614,21.0,19.0,55.5,32,7.4,approximate; verify in USDA FoodData Central
+Coffee with milk,drinks,20,1.0,1.7,1.0,250,1.0,approximate; verify in USDA FoodData Central
+Energy drink,drinks,45,0.0,11.0,0.0,250,2.2,approximate; verify in USDA FoodData Central
+Sports drink,drinks,26,0.0,6.4,0.0,500,1.5,approximate; verify in USDA FoodData Central
+Apple juice,drinks,46,0.1,11.4,0.1,250,2.0,approximate; verify in USDA FoodData Central
+Chocolate milk,drinks,83,3.4,10.4,3.4,250,3.4,approximate; verify in USDA FoodData Central
+"Sandwich, chicken and salad (approx.)",fast_food,190,12.0,20.0,6.5,250,1.8,approximate; verify in USDA FoodData Central
+"Hamburger, approx.",fast_food,254,13.0,25.0,11.0,200,1.2,approximate; verify in USDA FoodData Central
+"Kebab in flatbread, approx.",fast_food,215,12.0,20.0,9.0,300,2.8,approximate; verify in USDA FoodData Central
+"Pita with meat and fries (gyros), approx.",fast_food,240,11.0,25.0,10.5,350,0.6,approximate; verify in USDA FoodData Central
+"Pastrmajlija, approx.",fast_food,270,14.0,24.0,13.0,250,0.4,approximate; verify in USDA FoodData Central
+"Sarma (cabbage rolls), approx.",fast_food,130,8.0,9.0,7.0,250,0.8,approximate; verify in USDA FoodData Central
+"Shopska salad, approx.",vegetables,70,3.0,4.0,5.0,250,4.3,approximate; verify in USDA FoodData Central

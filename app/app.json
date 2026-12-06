@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "AI Gym Assistant",
+    "slug": "ai-gym-assistant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#090c13",
+    "ios": { "supportsTablet": false },
+    "android": { "backgroundColor": "#090c13" }
+  }
+}
