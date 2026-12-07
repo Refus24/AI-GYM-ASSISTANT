@@ -25,4 +25,4 @@ T23,Normal,Food search finds lentils,at least 1 result,1,PASS
 T25,Normal,"App-style input: rep range 6-8, all sets 8 reps, week 2 -> AI says increase",action=increase (source decision tree),"200, increase (decision tree)",PASS
 T26,Normal,"Week 4 of the block (before the light week) -> AI says decrease, rule cannot","tree=decrease, rule=increase","tree=decrease, rule=increase",PASS
 T27,Invalid,"Food search with limit=abc -> clear error, no crash",HTTP 400,400,PASS
-T24,Performance,Average response time over 20 calls,< 200 ms,5.8 ms,PASS
+T24,Performance,Average response time over 20 calls,< 200 ms,16.1 ms,PASS
