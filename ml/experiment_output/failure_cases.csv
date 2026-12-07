@@ -1,0 +1,101 @@
+profile_id,date,exercise,level,week_in_block,deload_week,weight_kg,rep_min,rep_max,reps_per_set,rir,sessions_at_weight,next_action,pred_tree,pred_rule
+85,2026-01-06,Back Squat,intermediate,1,0,32.5,10,15,17-16-16-14,3,1,decrease,hold,hold
+397,2026-01-06,Romanian Deadlift,intermediate,1,0,27.5,8,12,13-15-13-11,1,1,increase,hold,hold
+43,2025-12-06,Ab Crunch Machine,advanced,3,0,25.0,10,15,14-14-15,0,3,decrease,hold,hold
+40,2025-10-24,Leg Press,intermediate,1,0,85.0,10,15,16-15-16-13,2,1,increase,hold,hold
+343,2026-04-01,Incline Dumbbell Press,beginner,4,0,8.0,10,15,14-14-15,0,4,increase,hold,hold
+383,2026-02-25,Lying Leg Curl,intermediate,1,0,25.0,10,15,15-17-15,2,1,hold,increase,increase
+31,2026-01-16,Standing Calf Raise Machine,beginner,1,0,35.0,10,15,18-15-15,2,1,hold,increase,increase
+125,2025-11-13,Pec Deck,advanced,2,0,35.0,8,12,14-13-12,0,2,increase,hold,increase
+343,2026-02-02,Cable Crunch,beginner,1,0,15.0,10,15,16-15-17,1,1,hold,increase,increase
+159,2026-04-15,Back Squat,advanced,4,0,97.5,8,12,13-13-12-12-11,1,4,hold,decrease,hold
+395,2025-09-29,Cable Fly,advanced,2,0,7.5,10,15,17-15-15,1,2,hold,increase,increase
+383,2026-03-04,Lying Leg Curl,intermediate,2,0,25.0,10,15,15-17-14,0,2,decrease,hold,hold
+177,2026-01-09,Dumbbell Shoulder Press,intermediate,2,0,20.0,4,6,7-7-4-5,0,3,increase,hold,hold
+40,2025-10-01,Hammer Curl,intermediate,3,0,8.0,10,15,15-17-15,2,3,decrease,increase,increase
+232,2025-10-18,Hack Squat,advanced,3,0,45.0,10,15,17-17-14-15-14,1,3,decrease,hold,hold
+339,2026-03-27,T-Bar Row,advanced,1,0,70.0,10,15,14-16-14-14,1,1,increase,hold,hold
+105,2026-06-05,Single-Arm Dumbbell Row,advanced,1,0,36.0,4,6,8-7-6-3,1,3,increase,hold,hold
+269,2026-02-04,Incline Dumbbell Press,beginner,1,0,14.0,10,15,15-14-14,0,1,decrease,hold,hold
+114,2026-04-20,Incline Dumbbell Press,advanced,5,1,28.0,10,15,17-16-16-15,1,1,hold,increase,increase
+141,2025-12-08,Leg Press,beginner,3,0,75.0,10,15,17-14-14,2,3,decrease,hold,hold
+281,2026-01-12,Chest Press Machine,beginner,2,0,30.0,10,15,15-14-14,0,4,increase,hold,hold
+233,2025-12-29,Lateral Raise,advanced,1,0,6.0,10,15,15-13-13,0,1,increase,hold,hold
+74,2025-11-21,Hip Thrust,intermediate,4,0,45.0,10,15,17-14-17-13,0,1,hold,decrease,hold
+383,2026-01-03,Standing Calf Raise Machine,intermediate,3,0,65.0,10,15,16-14-16,1,3,decrease,hold,hold
+262,2026-03-23,Dumbbell Shoulder Press,intermediate,1,0,20.0,8,12,15-13-14-12,2,1,hold,increase,increase
+125,2025-11-03,Lateral Raise,advanced,1,0,6.0,8,12,13-13-13,1,1,decrease,increase,increase
+386,2026-03-04,Back Squat,advanced,4,0,82.5,8,12,13-12-11-12-10,1,4,increase,decrease,hold
+133,2025-12-19,Seated Calf Raise Machine,intermediate,4,0,25.0,10,15,15-15-13,0,3,hold,decrease,hold
+321,2026-05-22,Cable Lateral Raise,advanced,3,0,7.5,10,15,12-14-12,1,2,increase,hold,hold
+263,2026-06-01,Chest Press Machine,beginner,5,0,20.0,10,15,13-12-11,0,5,decrease,hold,hold
+32,2026-03-09,Triceps Pushdown,intermediate,3,0,22.5,10,15,16-14-14,1,2,decrease,hold,hold
+85,2026-01-22,Cable Fly,intermediate,3,0,5.0,10,15,10-9-10,0,1,hold,decrease,hold
+343,2026-04-20,Cable Crunch,beginner,2,0,20.0,10,15,15-16-15,0,1,decrease,hold,increase
+85,2026-03-27,Lying Leg Curl,intermediate,2,0,20.0,10,15,16-15-15,1,2,hold,increase,increase
+194,2026-03-17,Lat Pulldown,advanced,2,0,80.0,8,12,15-13-10-12,2,2,increase,hold,hold
+339,2026-04-24,Preacher Curl Machine,advanced,5,1,40.0,10,15,15-16-14,1,1,hold,increase,hold
+83,2025-10-10,Hack Squat,intermediate,2,0,35.0,4,6,9-6-7-7,2,2,decrease,increase,increase
+149,2026-02-02,Chest Press Machine,beginner,4,0,20.0,10,15,14-13-14,1,1,decrease,hold,hold
+95,2026-03-18,Leg Extension,beginner,2,0,15.0,8,12,14-14-14,1,1,decrease,increase,increase
+210,2025-12-23,Conventional Deadlift,advanced,5,1,87.5,10,15,17-16-16-14-14,0,1,hold,increase,hold
+40,2025-10-15,Seated Cable Row,intermediate,5,1,30.0,10,15,18-14-15-16,2,1,decrease,increase,hold
+47,2026-01-23,Lying Leg Curl,intermediate,1,0,35.0,10,15,14-14-12,0,1,increase,hold,hold
+73,2026-03-30,Triceps Pushdown,advanced,1,0,15.0,10,15,16-15-16,1,1,hold,increase,increase
+26,2025-12-22,Barbell Bench Press,intermediate,3,0,52.5,10,15,18-15-15-17,1,3,decrease,increase,increase
+290,2026-03-07,Hack Squat,advanced,4,0,50.0,10,15,18-18-14-15-15,1,4,hold,decrease,hold
+159,2026-03-27,Single-Arm Dumbbell Row,advanced,1,0,34.0,8,12,13-14-10-13,2,1,decrease,hold,hold
+389,2025-12-19,Chest-Supported Row Machine,beginner,2,0,20.0,10,15,14-15-13,0,1,increase,hold,hold
+262,2026-04-30,T-Bar Row,intermediate,1,0,45.0,8,12,12-13-11-11,1,1,increase,hold,hold
+40,2025-09-26,Leg Extension,intermediate,2,0,25.0,10,15,15-14-14,2,2,increase,hold,hold
+73,2026-04-03,Cable Lateral Raise,advanced,1,0,5.0,10,15,10-9-7,1,1,decrease,hold,hold
+321,2026-04-25,Bulgarian Split Squat,advanced,4,0,16.0,8,12,12-13-11-13,1,4,hold,decrease,hold
+397,2026-03-10,Seated Leg Curl,intermediate,5,1,15.0,10,15,16-15-15,3,1,hold,increase,increase
+330,2026-02-03,Barbell Row,advanced,2,0,40.0,4,6,8-7-7-5,1,2,increase,hold,hold
+343,2026-02-11,Triceps Pushdown,beginner,2,0,7.5,10,15,18-15-16,2,2,decrease,increase,increase
+377,2026-01-23,Chest-Supported Row Machine,beginner,1,0,45.0,8,12,13-12-11,0,1,increase,hold,hold
+269,2026-02-02,Leg Press,beginner,1,0,65.0,10,15,13-16-15,0,5,decrease,hold,hold
+233,2025-12-15,Cable Fly,advanced,4,0,10.0,10,15,15-13-16,1,4,hold,decrease,hold
+46,2026-03-30,Lat Pulldown,beginner,5,0,35.0,8,12,12-11-7,1,5,hold,decrease,hold
+321,2026-05-05,Hammer Curl,advanced,1,0,10.0,10,15,16-15-15,2,1,decrease,increase,increase
+290,2026-03-11,Romanian Deadlift,advanced,5,1,45.0,10,15,16-15-16-16,1,1,hold,increase,increase
+290,2026-03-18,Back Squat,advanced,1,0,57.5,10,15,16-16-16-13-14,0,1,increase,hold,hold
+85,2026-02-09,Barbell Bench Press,intermediate,1,0,25.0,10,15,17-14-14-14,0,1,decrease,hold,hold
+83,2025-12-11,Overhead Triceps Extension,intermediate,1,0,10.0,8,12,12-11-11,1,1,decrease,hold,hold
+353,2025-12-02,Seated Cable Row,advanced,3,0,65.0,4,6,4-4-4-3,1,2,increase,hold,hold
+279,2026-01-12,Lat Pulldown,intermediate,4,0,65.0,8,12,12-13-12-11,2,1,increase,decrease,hold
+159,2026-04-04,Ab Crunch Machine,advanced,2,0,50.0,10,15,15-15-14,0,3,increase,hold,hold
+226,2026-02-04,Barbell Row,intermediate,1,0,50.0,4,6,8-7-5-6,1,1,increase,hold,hold
+115,2026-04-10,Barbell Bench Press,intermediate,4,0,60.0,8,12,11-10-12-11,2,6,hold,decrease,hold
+125,2025-12-02,Barbell Row,advanced,5,1,50.0,4,6,7-6-8-6,2,1,hold,increase,increase
+232,2025-10-25,Seated Leg Curl,advanced,4,0,25.0,10,15,14-13-14,0,3,increase,decrease,hold
+375,2025-10-13,Cable Fly,intermediate,1,0,10.0,10,15,15-16-15,1,4,decrease,increase,increase
+290,2026-04-22,Leg Press,advanced,1,0,115.0,10,15,17-15-15-14,0,1,increase,hold,hold
+34,2025-12-06,Bulgarian Split Squat,advanced,2,0,10.0,8,12,12-13-12-9,1,2,decrease,hold,hold
+211,2025-12-01,Barbell Bench Press,intermediate,1,0,50.0,10,15,15-15-15-15,1,1,hold,increase,increase
+383,2026-01-07,Lying Leg Curl,intermediate,4,0,25.0,10,15,15-14-14,2,3,hold,decrease,hold
+78,2025-10-22,Leg Extension,beginner,5,0,20.0,8,12,11-11-11,2,2,increase,hold,hold
+71,2026-04-17,T-Bar Row,advanced,3,0,60.0,8,12,12-12-11-10,1,3,decrease,hold,hold
+353,2025-12-17,Cable Crunch,advanced,5,1,45.0,8,12,12-9-10,2,1,hold,increase,hold
+397,2026-03-03,Standing Calf Raise Machine,intermediate,4,0,30.0,10,15,16-15-16,1,3,hold,decrease,increase
+31,2026-03-16,Chest Press Machine,beginner,5,0,45.0,10,15,15-14-15,0,3,increase,hold,hold
+31,2026-02-25,Triceps Pushdown,beginner,2,0,20.0,10,15,15-13-12,0,2,increase,hold,hold
+295,2025-10-24,Preacher Curl Machine,advanced,2,0,15.0,10,15,16-15-15,0,2,decrease,hold,increase
+343,2026-04-24,Standing Calf Raise Machine,beginner,2,0,35.0,10,15,13-14-12,1,3,decrease,hold,hold
+375,2025-11-19,Standing Calf Raise Machine,intermediate,1,0,75.0,10,15,17-16-16,2,1,hold,increase,increase
+127,2026-04-17,Pec Deck,beginner,5,0,15.0,10,15,12-15-15,1,8,decrease,hold,hold
+114,2026-03-06,Incline Barbell Press,advanced,3,0,65.0,10,15,17-15-15-15-12,2,3,increase,hold,hold
+224,2026-02-18,Goblet Squat,beginner,5,0,12.0,10,15,15-16-11,0,5,increase,hold,hold
+142,2026-01-12,Cable Crunch,beginner,3,0,15.0,8,12,9-9-11,1,5,decrease,hold,hold
+43,2025-10-17,Cable Curl,advanced,1,0,12.5,10,15,17-15-15,1,1,decrease,increase,increase
+43,2025-11-22,Hip Abduction Machine,advanced,1,0,40.0,10,15,16-14-11,0,1,decrease,hold,hold
+125,2025-11-19,Standing Calf Raise Machine,advanced,3,0,85.0,8,12,13-13-12,2,2,decrease,increase,increase
+263,2026-06-01,Shoulder Press Machine,beginner,5,0,20.0,10,15,9-10-9,0,1,hold,decrease,hold
+182,2026-04-30,Hammer Curl,intermediate,1,0,10.0,10,15,13-12-14,1,1,decrease,hold,hold
+377,2026-01-07,Seated Cable Row,beginner,4,0,40.0,8,12,12-11-10,0,5,decrease,hold,hold
+377,2026-01-05,Seated Leg Curl,beginner,4,0,25.0,8,12,12-12-10,0,7,increase,hold,hold
+321,2026-05-04,Barbell Bench Press,advanced,1,0,42.5,8,12,10-11-11-14-10,1,1,decrease,hold,hold
+57,2026-02-19,Lateral Raise,intermediate,1,0,6.0,10,15,13-15-11,0,1,decrease,hold,hold
+153,2026-04-16,Incline Dumbbell Press,intermediate,3,0,24.0,10,15,18-16-17-14,0,3,increase,hold,hold
+375,2025-09-23,Lat Pulldown,intermediate,3,0,60.0,10,15,16-14-15-11,1,2,increase,hold,hold
+153,2026-03-05,Lateral Raise,intermediate,2,0,5.0,10,15,17-16-17,1,2,decrease,increase,increase

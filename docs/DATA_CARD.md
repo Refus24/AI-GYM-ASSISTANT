@@ -6,7 +6,7 @@
 | Lifters | 400 (beginner 133, intermediate 119, advanced 148) |
 | Session rows | 117,560 |
 | Exercises | 49 (barbell, dumbbell, cable, machine) |
-| Foods | 212 in categories including legumes, fruit, snacks and Balkan dishes |
+| Foods | 177 (unique names) in categories including legumes, fruit, snacks and Balkan dishes |
 | Labels | Reference progression policy plus 5 percent noise |
 | Results on 80 unseen lifters | Tree 96.5 percent accuracy, macro-F1 0.956; rule 71.0 percent / 0.498; always-hold 57.9 percent / 0.244 |
 

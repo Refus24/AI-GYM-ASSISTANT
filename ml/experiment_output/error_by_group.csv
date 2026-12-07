@@ -1,0 +1,13 @@
+group,value,rows,rule_error,tree_error
+level,advanced,10927,0.324,0.033
+level,beginner,3978,0.117,0.036
+level,intermediate,8842,0.326,0.037
+sex,F,11030,0.301,0.036
+sex,M,12717,0.281,0.035
+week_in_block,1,5879,0.11,0.038
+week_in_block,2,5985,0.101,0.033
+week_in_block,3,3932,0.095,0.033
+week_in_block,4,3976,0.84,0.04
+week_in_block,5,3975,0.484,0.031
+role,compound,11694,0.275,0.035
+role,isolation,12053,0.304,0.035

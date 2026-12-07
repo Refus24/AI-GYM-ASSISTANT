@@ -1,0 +1,4 @@
+method,accuracy,macro_f1,precision_decrease,precision_hold,precision_increase,recall_decrease,recall_hold,recall_increase
+Always hold (= repeat last weight),0.5789,0.2444,0.0,0.579,0.0,0.0,1.0,0.0
+Rule baseline (non-AI),0.7099,0.4979,0.0,0.707,0.719,0.0,0.929,0.665
+Decision tree (AI),0.9647,0.9559,0.961,0.965,0.967,0.908,0.988,0.949
