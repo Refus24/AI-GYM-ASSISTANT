@@ -1,27 +1,27 @@
-[2026-12-03 10:44:33] === Training run started ===
-[2026-12-03 10:44:33] Python 3.14.3 | scikit-learn 1.9.1 | pandas 3.1.2 | seed 42
-[2026-12-03 10:44:33] Loaded data/session_logs.csv: 117560 rows, 400 fictional lifters, 47 exercises
-[2026-12-03 10:44:33] Label share: {"hold": 0.587, "increase": 0.253, "decrease": 0.161}
-[2026-12-03 10:44:34] Train: 93813 rows (320 lifters) | Test: 23747 rows (80 unseen lifters)
-[2026-12-03 10:44:34] --- Training with different tree depths (evidence that the model is really trained) ---
-[2026-12-03 10:44:38] depth=1  train accuracy=0.675  cross-validation=0.675  test accuracy=0.674
-[2026-12-03 10:44:44] depth=2  train accuracy=0.840  cross-validation=0.840  test accuracy=0.846
-[2026-12-03 10:44:49] depth=3  train accuracy=0.905  cross-validation=0.905  test accuracy=0.909
-[2026-12-03 10:44:55] depth=4  train accuracy=0.932  cross-validation=0.932  test accuracy=0.936
-[2026-12-03 10:45:03] depth=5  train accuracy=0.945  cross-validation=0.945  test accuracy=0.949
-[2026-12-03 10:45:10] depth=6  train accuracy=0.952  cross-validation=0.952  test accuracy=0.954
-[2026-12-03 10:45:18] depth=7  train accuracy=0.957  cross-validation=0.957  test accuracy=0.957
-[2026-12-03 10:45:26] depth=8  train accuracy=0.966  cross-validation=0.966  test accuracy=0.965
-[2026-12-03 10:45:26] Chosen depth: 8 (best cross-validation accuracy on training lifters; smaller tree if tied)
-[2026-12-03 10:45:28] --- Results on unseen lifters ---
-[2026-12-03 10:45:28] Always 'hold' (majority baseline)  accuracy=0.579  macro-F1=0.244
-[2026-12-03 10:45:28] Rule: all sets at top reps -> increase accuracy=0.710  macro-F1=0.498
-[2026-12-03 10:45:29] Decision tree (depth 8)            accuracy=0.965  macro-F1=0.956
-[2026-12-03 10:45:29] Confusion matrix (rows = true, columns = predicted) order: decrease, hold, increase
-[2026-12-03 10:45:29]   decrease  [3496, 257, 96]
-[2026-12-03 10:45:29]   hold      [66, 13578, 104]
-[2026-12-03 10:45:29]   increase  [77, 238, 5835]
-[2026-12-03 10:45:29] Per-class report:
+[2026-12-07 12:49:26] === Training run started ===
+[2026-12-07 12:49:26] Python 3.10.12 | scikit-learn 1.7.2 | pandas 2.3.3 | seed 42
+[2026-12-07 12:49:26] Loaded data/session_logs.csv: 117560 rows, 400 fictional lifters, 47 exercises
+[2026-12-07 12:49:26] Label share: {"hold": 0.587, "increase": 0.253, "decrease": 0.161}
+[2026-12-07 12:49:26] Train: 93813 rows (320 lifters) | Test: 23747 rows (80 unseen lifters)
+[2026-12-07 12:49:26] --- Training with different tree depths (evidence that the model is really trained) ---
+[2026-12-07 12:49:28] depth=1  train accuracy=0.675  cross-validation=0.675  test accuracy=0.674
+[2026-12-07 12:49:30] depth=2  train accuracy=0.840  cross-validation=0.840  test accuracy=0.846
+[2026-12-07 12:49:32] depth=3  train accuracy=0.905  cross-validation=0.905  test accuracy=0.909
+[2026-12-07 12:49:34] depth=4  train accuracy=0.932  cross-validation=0.932  test accuracy=0.936
+[2026-12-07 12:49:37] depth=5  train accuracy=0.945  cross-validation=0.945  test accuracy=0.949
+[2026-12-07 12:49:40] depth=6  train accuracy=0.952  cross-validation=0.952  test accuracy=0.954
+[2026-12-07 12:49:43] depth=7  train accuracy=0.957  cross-validation=0.956  test accuracy=0.957
+[2026-12-07 12:49:46] depth=8  train accuracy=0.966  cross-validation=0.966  test accuracy=0.965
+[2026-12-07 12:49:46] Chosen depth: 8 (best cross-validation accuracy on training lifters; smaller tree if tied)
+[2026-12-07 12:49:46] --- Results on unseen lifters ---
+[2026-12-07 12:49:46] Always 'hold' (majority baseline)  accuracy=0.579  macro-F1=0.244
+[2026-12-07 12:49:47] Rule: all sets at top reps -> increase accuracy=0.710  macro-F1=0.498
+[2026-12-07 12:49:47] Decision tree (depth 8)            accuracy=0.965  macro-F1=0.956
+[2026-12-07 12:49:47] Confusion matrix (rows = true, columns = predicted) order: decrease, hold, increase
+[2026-12-07 12:49:47]   decrease  [3496, 257, 96]
+[2026-12-07 12:49:47]   hold      [66, 13578, 104]
+[2026-12-07 12:49:47]   increase  [77, 238, 5835]
+[2026-12-07 12:49:47] Per-class report:
               precision    recall  f1-score   support
 
     decrease       0.96      0.91      0.93      3849
@@ -32,7 +32,7 @@
    macro avg       0.96      0.95      0.96     23747
 weighted avg       0.96      0.96      0.96     23747
 
-[2026-12-03 10:45:29] Top features: remainder__week_in_block=0.47, remainder__min_reps=0.25, cat__level_beginner=0.15, remainder__rir=0.11, remainder__rep_min=0.02
-[2026-12-03 10:45:30] Saved model and proof files in training_output/
-[2026-12-03 10:45:30] === Training run finished in 57.5 s ===
-[2026-12-03 10:45:30] REMINDER: labels are synthetic, so this proves the pipeline works, not real-world accuracy.
+[2026-12-07 12:49:47] Top features: remainder__week_in_block=0.47, remainder__min_reps=0.25, cat__level_beginner=0.15, remainder__rir=0.11, remainder__rep_min=0.02
+[2026-12-07 12:49:48] Saved model and proof files in training_output/
+[2026-12-07 12:49:48] === Training run finished in 22.0 s ===
+[2026-12-07 12:49:48] REMINDER: labels are synthetic, so this proves the pipeline works, not real-world accuracy.
