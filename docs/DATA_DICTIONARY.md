@@ -4,7 +4,7 @@ All data is SYNTHETIC (made by `generate_data.py`, fixed random seed 42). No rea
 
 ## Data model (6 tables = 6 CSV files)
 profiles (400 lifters) 1 --- N weekly_plans (11,825 rows) ; profiles 1 --- N session_logs (117,560 rows)
-exercise_catalogue (49 exercises) is looked up by name from weekly_plans and session_logs. split_templates (49 rows) = which exercises on which weekday per level. foods (212 foods) is separate (nutrition).
+exercise_catalogue (49 exercises) is looked up by name from weekly_plans and session_logs. split_templates (49 rows) = which exercises on which weekday per level. foods (177 foods) is separate (nutrition).
 
 ## Data dictionary
 ### profiles.csv
