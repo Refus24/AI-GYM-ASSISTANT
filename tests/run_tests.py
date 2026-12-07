@@ -104,6 +104,13 @@ def main():
         check("T22", "Normal", "Saved state can be read back after login", "HTTP 200 and data returned", f"{s}/{s2} data returned" if "1" in json.dumps(r2) else f"{s}/{s2} no data", s == 200 and s2 == 200 and "1" in json.dumps(r2))
         s, r, _ = call("GET", "/api/foods?q=lentil")
         check("T23", "Normal", "Food search finds lentils", "at least 1 result", f"{len(r) if isinstance(r, list) else r}", isinstance(r, list) and len(r) >= 1)
+        # added 7 Dec 2026 after the audit (defects D5 and D6)
+        s, r, _ = call("POST", "/api/recommend", rec())
+        check("T25", "Normal", "App-style input: rep range 6-8, all sets 8 reps, week 2 -> AI says increase", "action=increase (source decision tree)", f"{s}, {r.get('action')} ({r.get('source')})", s == 200 and r.get("action") == "increase" and r.get("source") == "decision tree")
+        s, r, _ = call("POST", "/api/recommend", rec(week_in_block=4))
+        check("T26", "Normal", "Week 4 of the block (before the light week) -> AI says decrease, rule cannot", "tree=decrease, rule=increase", f"tree={(r.get('tree') or {}).get('action')}, rule={r.get('rule', {}).get('action')}", (r.get("tree") or {}).get("action") == "decrease" and r.get("rule", {}).get("action") == "increase")
+        s, r, _ = call("GET", "/api/foods?q=rice&limit=abc")
+        check("T27", "Invalid", "Food search with limit=abc -> clear error, no crash", "HTTP 400", s, s == 400)
         # response time
         times = []
         for _ in range(20):

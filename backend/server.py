@@ -145,6 +145,22 @@ def rule_action(reps, rep_min, rep_max):
     return "hold", f"Keep the weight until every set reaches {rep_max} reps."
 
 
+# Rep ranges that exist in the training data (generate_data.py rep_range()).
+TRAIN_RANGES = [(4, 6), (8, 12), (10, 15)]
+
+
+def map_to_training_range(reps, rep_min, rep_max):
+    """The model only saw the rep ranges in TRAIN_RANGES. The app can use others (for example 6-8).
+    Keep each set's position inside the range and move it to the closest training range,
+    so the tree is not asked about inputs it never saw. Returns (reps, lo, hi, note)."""
+    if (rep_min, rep_max) in TRAIN_RANGES or rep_max <= rep_min:
+        return reps, rep_min, rep_max, None
+    lo, hi = min(TRAIN_RANGES, key=lambda r: abs(r[0] - rep_min) + abs(r[1] - rep_max))
+    scale = (hi - lo) / (rep_max - rep_min)
+    mapped = [max(0, min(hi + 3, round(lo + (r - rep_min) * scale))) for r in reps]
+    return mapped, lo, hi, f"rep range {rep_min}-{rep_max} mapped to {lo}-{hi} for the model"
+
+
 def recommend(body):
     ex = body.get("exercise", "")
     cat = EX_BY_NAME.get(ex, {})
@@ -160,10 +176,11 @@ def recommend(body):
     if MODEL is not None and reps:
         try:
             import pandas as pd
+            m_reps, m_min, m_max, note = map_to_training_range(reps, rep_min, rep_max)
             row = {
                 "age": float(prof.get("age") or 30), "body_kg": float(prof.get("body_kg") or 75),
                 "weight_kg": weight, "weight_to_body_ratio": weight / max(1.0, float(prof.get("body_kg") or 75)),
-                "rep_min": rep_min, "rep_max": rep_max, "min_reps": min(reps), "avg_reps": sum(reps) / len(reps),
+                "rep_min": m_min, "rep_max": m_max, "min_reps": min(m_reps), "avg_reps": sum(m_reps) / len(m_reps),
                 "rir": float(body.get("rir") if body.get("rir") is not None else 2),
                 "sessions_at_weight": float(body.get("sessions_at_weight") or 1),
                 "week_in_block": float(body.get("week_in_block") or 1),
@@ -177,7 +194,8 @@ def recommend(body):
             classes = list(MODEL.classes_)
             best = classes[int(proba.argmax())]
             out["tree"] = {"action": best, "confidence": round(float(proba.max()), 3),
-                           "probabilities": {c: round(float(p), 3) for c, p in zip(classes, proba)}}
+                           "probabilities": {c: round(float(p), 3) for c, p in zip(classes, proba)},
+                           "input_note": note}
             action = best
         except Exception as e:
             out["tree"] = {"error": str(e)}
@@ -276,6 +294,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, {"state": json.loads(r["data"]) if r else None, "updated": r["updated"] if r else None,
                                         "user": {"email": user["email"], "name": user["name"]}})
             return self._send(404, {"error": "not found"})
+        except ValueError as e:  # bad query value, e.g. limit=abc
+            return self._send(400, {"error": "Invalid input: " + str(e)})
         except Exception as e:
             return self._send(500, {"error": str(e)})
 

@@ -22,9 +22,10 @@ node -v
 if exist node_modules\expo\package.json (
   echo Packages already installed.
 ) else (
-  echo Old/broken node_modules found, removing it...
-  if exist node_modules rmdir /s /q node_modules
-  if exist package-lock.json del /q package-lock.json
+  if exist node_modules (
+    echo Old/broken node_modules found, removing it...
+    rmdir /s /q node_modules
+  )
   echo Installing packages. This takes 2-5 minutes, wait...
   call npm install --no-audit --no-fund
   if errorlevel 1 ( echo npm install FAILED. Send me a screenshot of this window. & pause & exit /b )
