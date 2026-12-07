@@ -529,7 +529,11 @@ FOODS = [
 
 def food_rows():
     rows = []
+    seen = set()   # the FOODS list repeated some names; keep the first entry of each
     for name, cat, kcal, p, c, f, serving in FOODS:
+        if name in seen:
+            continue
+        seen.add(name)
         est = 4 * p + 4 * c + 9 * f
         gap = abs(est - kcal) / kcal if kcal else 0
         rows.append(dict(food=name, category=cat, kcal_per_100g=kcal, protein_g=p, carbs_g=c, fat_g=f,

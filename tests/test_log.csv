@@ -1,5 +1,5 @@
 id,group,test,expected,actual,result
-T01,System,Health check answers,"200, ok=true, 212 foods, 49 exercises","200, ok=True, 212 foods, 49 exercises",PASS
+T01,System,Health check answers,"200, ok=true, 177 foods, 49 exercises","200, ok=True, 177 foods, 49 exercises",PASS
 T02,System,Decision-tree model is loaded,model path loaded (not 'missing'),decision tree loaded,PASS
 T03,Normal,"Bench 60 kg, 8/8/8 at top of range 6-8 -> rule says increase",rule=increase,increase,PASS
 T04,Normal,Bench 8/7/6 (one set below top) -> rule says hold,rule=hold,hold,PASS
@@ -21,5 +21,5 @@ T19,Security,Valid register returns a token,HTTP 200 + token,200 token=yes,PASS
 T20,Security,Wrong password is refused,HTTP 401,401,PASS
 T21,Security,Saved data without login is refused,HTTP 401,401,PASS
 T22,Normal,Saved state can be read back after login,HTTP 200 and data returned,200/200 data returned,PASS
-T23,Normal,Food search finds lentils,at least 1 result,2,PASS
-T24,Performance,Average response time over 20 calls,< 200 ms,3.8 ms,PASS
+T23,Normal,Food search finds lentils,at least 1 result,1,PASS
+T24,Performance,Average response time over 20 calls,< 200 ms,7.5 ms,PASS

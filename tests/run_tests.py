@@ -48,8 +48,8 @@ def main():
             time.sleep(0.25)
     try:
         s, h, _ = call("GET", "/api/health")
-        check("T01", "System", "Health check answers", "200, ok=true, 212 foods, 49 exercises", f"{s}, ok={h.get('ok')}, {h.get('foods')} foods, {h.get('exercises')} exercises",
-              s == 200 and h.get("ok") and h.get("foods") == 212 and h.get("exercises") == 49)
+        check("T01", "System", "Health check answers", "200, ok=true, 177 foods, 49 exercises", f"{s}, ok={h.get('ok')}, {h.get('foods')} foods, {h.get('exercises')} exercises",
+              s == 200 and h.get("ok") and h.get("foods") == 177 and h.get("exercises") == 49)
         check("T02", "System", "Decision-tree model is loaded", "model path loaded (not 'missing')", "decision tree loaded" if "missing" not in str(h.get("model")).lower() else "model missing (rule baseline only)", "missing" not in str(h.get("model")).lower())
 
         # ---- baseline rule (rule field), normal / boundary cases
