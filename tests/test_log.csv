@@ -22,4 +22,4 @@ T20,Security,Wrong password is refused,HTTP 401,401,PASS
 T21,Security,Saved data without login is refused,HTTP 401,401,PASS
 T22,Normal,Saved state can be read back after login,HTTP 200 and data returned,200/200 data returned,PASS
 T23,Normal,Food search finds lentils,at least 1 result,1,PASS
-T24,Performance,Average response time over 20 calls,< 200 ms,7.5 ms,PASS
+T24,Performance,Average response time over 20 calls,< 200 ms,6.7 ms,PASS

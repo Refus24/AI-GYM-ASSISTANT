@@ -1,4 +1,4 @@
-// AI Gym Assistant data. GENERATED from the ECS-609 synthetic data pack (exercise_catalogue.csv,
+// AI Gym Assistant data. GENERATED from the AI Gym Assistant synthetic data pack (exercise_catalogue.csv,
 // split_templates.csv, foods.csv). Strength ratios and foods are estimates, not measurements.
 // CATALOGUE[name] = [equipment, stepKg, minKg, [ratioBeginner, ratioIntermediate, ratioAdvanced], femaleFactor, muscle, role]
 export const CATALOGUE = {
