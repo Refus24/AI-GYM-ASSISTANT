@@ -50,7 +50,7 @@ def main():
         s, h, _ = call("GET", "/api/health")
         check("T01", "System", "Health check answers", "200, ok=true, 177 foods, 49 exercises", f"{s}, ok={h.get('ok')}, {h.get('foods')} foods, {h.get('exercises')} exercises",
               s == 200 and h.get("ok") and h.get("foods") == 177 and h.get("exercises") == 49)
-        check("T02", "System", "Decision-tree model is loaded", "model path loaded (not 'missing')", "decision tree loaded" if "missing" not in str(h.get("model")).lower() else "model missing (rule baseline only)", "missing" not in str(h.get("model")).lower())
+        check("T02", "System", "Real-data AI coach model is loaded", "'real-data coach' (not rule-only)", str(h.get("model"))[:70], "real-data coach" in str(h.get("model")).lower() or "retrained the coach" in str(h.get("model")).lower())
 
         # ---- baseline rule (rule field), normal / boundary cases
         s, r, dt = call("POST", "/api/recommend", rec())
@@ -105,16 +105,30 @@ def main():
         s, r, _ = call("GET", "/api/foods?q=lentil")
         check("T23", "Normal", "Food search finds lentils", "at least 1 result", f"{len(r) if isinstance(r, list) else r}", isinstance(r, list) and len(r) >= 1)
         # added 7 Dec 2026 after the audit (defects D5 and D6)
-        s, r, _ = call("POST", "/api/recommend", rec())
-        check("T25", "Normal", "App-style input: rep range 6-8, all sets 8 reps, week 2 -> AI says increase", "action=increase (source decision tree)", f"{s}, {r.get('action')} ({r.get('source')})", s == 200 and r.get("action") == "increase" and r.get("source") == "decision tree")
-        s, r, _ = call("POST", "/api/recommend", rec(week_in_block=4))
-        check("T26", "Normal", "Week 4 of the block (before the light week) -> AI says decrease, rule cannot", "tree=decrease, rule=increase", f"tree={(r.get('tree') or {}).get('action')}, rule={r.get('rule', {}).get('action')}", (r.get("tree") or {}).get("action") == "decrease" and r.get("rule", {}).get("action") == "increase")
+        # added 8 Dec 2026: the AI coach trained on REAL data reads the user's own history
+        stuck = [{"day": d, "weight": 60, "reps": [8, 8, 8]} for d in (9, 12, 16, 19, 23, 26)]
+        climb = [{"day": 23, "weight": 57.5, "reps": [8, 8, 8]}, {"day": 26, "weight": 60, "reps": [6, 6, 6]}]
+        s, r, _ = call("POST", "/api/recommend", rec(day=30, sets_planned=3, history=stuck))
+        check("T25", "Normal", "App sends 6 past sessions -> the AI coach reads all of them", "source=AI coach (real data), history_used=6, sessions_read=7",
+              f"{s}, {r.get('source')}, history_used={r.get('history_used')}, sessions_read={(r.get('coach') or {}).get('sessions_read')}",
+              s == 200 and r.get("source") == "AI coach (real data)" and r.get("history_used") == 6 and (r.get("coach") or {}).get("sessions_read") == 7)
+        s2, r2, _ = call("POST", "/api/recommend", rec(day=30, sets_planned=3, history=climb))
+        check("T26", "Normal", "Same session today, different history -> different advice", "stuck 7x at 60 kg: hold; reps up 6->8 at 60 kg: increase",
+              f"stuck={r.get('action')}, climbing={r2.get('action')}", r.get("action") == "hold" and r2.get("action") == "increase")
         s, r, _ = call("GET", "/api/foods?q=rice&limit=abc")
         check("T27", "Invalid", "Food search with limit=abc -> clear error, no crash", "HTTP 400", s, s == 400)
+        s, r, _ = call("POST", "/api/recommend", rec(day=30, sets_planned=3, reps=[8, 8], history=climb))
+        check("T28", "Safety", "Guard G1: a planned set not done -> never add weight", "action != increase", f"{s}, {r.get('action')}", s == 200 and r.get("action") != "increase")
+        s, r, _ = call("POST", "/api/recommend", rec(day=30, sets_planned=3, history=[{"day": d, "weight": w, "reps": [8, 8, 8]} for d, w in ((9, 50), (12, 52.5), (16, 55), (19, 57.5), (23, 57.5), (26, 60))]))
+        check("T29", "Safety", "Guard G2: every set done at usual reps -> never cut weight", "action != decrease", f"{s}, {r.get('action')} | guard: {(r.get('coach') or {}).get('guard')}", s == 200 and r.get("action") != "decrease")
+        s, r, _ = call("POST", "/api/recommend", rec(history=[{"day": "x", "weight": "heavy"}, None, {"day": 20, "weight": 60, "reps": ["a"]}]))
+        check("T30", "Invalid", "Broken history rows are skipped, no crash", "HTTP 200, history_used=0", f"{s}, history_used={r.get('history_used')}", s == 200 and r.get("history_used") == 0)
+        s, r, _ = call("POST", "/api/recommend", rec(day=30, sets_planned=3, history=stuck))
+        check("T31", "Explainability", "The reason quotes the user's own history", "reason starts with 'Your last 4 sessions: 60x8 > ...'", (r.get("reason") or "")[:70], (r.get("reason") or "").startswith("Your last 4 sessions: 60x8"))
         # response time
         times = []
         for _ in range(20):
-            _, _, d = call("POST", "/api/recommend", rec()); times.append(d)
+            _, _, d = call("POST", "/api/recommend", rec(day=30, history=stuck)); times.append(d)
         avg = sum(times) / len(times)
         check("T24", "Performance", "Average response time over 20 calls", "< 200 ms", f"{avg*1000:.1f} ms", avg < 0.2)
     finally:

@@ -135,6 +135,23 @@ const benchSeries = (weeks) => {
 };
 const countPRs = (series) => series.reduce((a, v, i) => (i > 0 && v !== null && series[i - 1] !== null && v > Math.max(...series.slice(0, i).filter((x) => x !== null)) ? a + 1 : a), 0);
 
+// The user's own history for one exercise, oldest first, sent to the AI coach.
+// One entry per finished day: top weight, the reps of the sets done at that weight, sets that day.
+// day = week*7 + weekday, so the server can see the gaps between sessions.
+function exHistory(weeks, name, beforeDay) {
+  const out = [];
+  weeks.forEach((w) => w.days.forEach((d, di) => {
+    const day = (w.n - 1) * 7 + di;
+    if (!d.finished || !d.ex || day >= beforeDay) return;
+    const e = d.ex.find((x) => x.name === name);
+    if (!e || !e.rows.length) return;
+    const top = Math.max(...e.rows.map((r) => r.kg));
+    const reps = e.rows.filter((r) => r.done && r.kg === top).map(() => e.reps);
+    if (top > 0 && reps.length) out.push({ day, weight: top, reps, sets_total: e.rows.length });
+  }));
+  return out.slice(-40);
+}
+
 // Builds a session. Weights follow the rule: every set done last time -> +2.5 kg, otherwise keep.
 function makeSession(split, weeks, profile, nth = 0) {
   const n = setsFor(profile.experience);
@@ -524,7 +541,7 @@ function ExerciseClosed({ ex, index, onPress }) {
 
 function Workout({
   active, day, dayName, weekNo, profile, seconds, running, toggleTimer, setEx,
-  onTitle, onFinish, onNext, letter, onAvatar, streak, onAi,
+  onTitle, onFinish, onNext, letter, onAvatar, streak, onAi, weeks, todayIdx,
 }) {
   const [open, setOpen] = useState(0);
   useEffect(() => { setOpen(0); }, [day.split]);
@@ -542,9 +559,12 @@ function Workout({
     const key = `${day.split}-${cur.name}-${curKg}-${weekNo}`;
     if (tried.current.has(key)) return;
     tried.current.add(key);
+    const today = (weekNo - 1) * 7 + (todayIdx || 0);
     api.recommend({
-      exercise: cur.name, weight_kg: curKg, reps: cur.rows.map(() => cur.reps), rep_min: Math.max(1, cur.reps - 2), rep_max: cur.reps,
-      rir: 2, sessions_at_weight: 1, week_in_block: ((weekNo - 1) % 5) + 1,
+      exercise: cur.name, weight_kg: curKg,
+      reps: cur.rows.filter((r) => r.done && r.kg === curKg).map(() => cur.reps),
+      sets_planned: cur.rows.length, rep_min: Math.max(1, cur.reps - 2), rep_max: cur.reps,
+      day: today, history: exHistory(weeks || [], cur.name, today),
       profile: { sex: profile.sex, age: parseFloat(profile.age) || 25, body_kg: parseFloat(profile.weight) || 75, level: profile.level, goal: profile.goal },
     }).then((r) => {
       if (r.ok && r.data && r.data.suggested_weight !== undefined) {
@@ -1671,6 +1691,7 @@ export default function App() {
       active={active(0)} day={today} dayName={DAY_NAMES[todayIdx]} weekNo={wk.n} profile={profile}
       seconds={seconds} running={running} toggleTimer={() => setRunning((r) => !r)} setEx={setEx}
       onTitle={() => setSheet(true)} onFinish={finish} onNext={nextDay} letter={letter} onAvatar={openProfile} streak={streak} onAi={setAi}
+      weeks={weeks} todayIdx={todayIdx}
     />,
     <Progress active={active(1)} weeks={weeks} todayIdx={todayIdx} streak={streak} letter={letter} onAvatar={openProfile} />,
     <Nutrition active={active(2)} dayName={DAY_NAMES[todayIdx]} letter={letter} onAvatar={openProfile} meals={mealsDate === todayKey() ? meals : []} goal={goal} onOpen={setFoodSlot} onRemove={removeFood} />,
