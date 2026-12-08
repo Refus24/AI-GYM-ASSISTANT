@@ -24,15 +24,15 @@ if errorlevel 1 (
   "%PYEXE%" -m pip install --quiet -r requirements.txt
 )
 
-rem 2) Trained model (already included; retrain only if it is missing)
-if not exist "model\gym_next_action_model.joblib" (
-  echo No trained model found. Training it now from ..\ml ...
-  pushd "%~dp0..\ml"
-  if not exist "data\session_logs.csv" "%PYEXE%" generate_data.py
-  "%PYEXE%" train_model.py
-  popd
-  if not exist model mkdir model
-  copy /y "%~dp0..\ml\training_output\gym_next_action_model.joblib" "model\" >nul
+rem 2) Is another backend already running on port 8000? Then the app would talk to the old one.
+"%PYEXE%" -c "import socket,sys; s=socket.socket(); s.settimeout(1); sys.exit(3 if s.connect_ex(('127.0.0.1',8000))==0 else 0)"
+if errorlevel 3 (
+  echo.
+  echo WARNING: another backend is ALREADY running on port 8000, so the app would talk to that old one.
+  echo Close its window or double-click Stop_Backend.bat in Project Code, then start this again.
+  echo.
+  pause
+  exit /b 1
 )
 
 echo.
