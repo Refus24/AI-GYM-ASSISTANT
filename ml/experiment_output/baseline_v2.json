@@ -1,0 +1,5 @@
+{
+  "rule_v2_accuracy": 0.721,
+  "rule_v2_macro_f1": 0.5598,
+  "note": "rule_v2 = the app's fallback rule in server.py (a set below the range -> decrease)"
+}
