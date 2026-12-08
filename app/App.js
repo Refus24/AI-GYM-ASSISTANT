@@ -25,8 +25,12 @@ const C = {
 const TOP = Platform.OS === 'ios' ? 58 : (StatusBar.currentHeight || 24) + 18;
 const PAGES = ['Workout', 'Progress', 'Nutrition', 'Profile'];
 const PROFILE_PAGE = 3;
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+// In the browser there is no native animation driver, and react-native-svg must not receive
+// the 'collapsable' prop that Animated adds (it would end up as an invalid DOM attribute).
+const ND = Platform.OS !== 'web';
+const noCollapse = (Comp) => React.forwardRef(({ collapsable, ...props }, ref) => <Comp ref={ref} {...props} />);
+const AnimatedPath = Animated.createAnimatedComponent(Platform.OS === 'web' ? noCollapse(Path) : Path);
+const AnimatedCircle = Animated.createAnimatedComponent(Platform.OS === 'web' ? noCollapse(Circle) : Circle);
 
 // ---------- demo constants ----------
 const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -215,7 +219,7 @@ function Reveal({ active, delay = 0, children, style }) {
     if (!active) return undefined;
     v.setValue(0);
     const a = Animated.timing(v, {
-      toValue: 1, duration: 520, delay, easing: Easing.out(Easing.cubic), useNativeDriver: true,
+      toValue: 1, duration: 520, delay, easing: Easing.out(Easing.cubic), useNativeDriver: ND,
     });
     a.start();
     return () => a.stop();
@@ -238,15 +242,15 @@ function usePop(trigger, from = 0.94) {
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     pop.setValue(from);
-    Animated.spring(pop, { toValue: 1, bounciness: 14, speed: 12, useNativeDriver: true }).start();
+    Animated.spring(pop, { toValue: 1, bounciness: 14, speed: 12, useNativeDriver: ND }).start();
   }, [trigger]);
   return pop;
 }
 
 function PressableScale({ onPress, onLongPress, style, wrapStyle, children, to = 0.94, hitSlop, disabled }) {
   const sc = useRef(new Animated.Value(1)).current;
-  const pin = () => Animated.spring(sc, { toValue: to, speed: 40, bounciness: 0, useNativeDriver: true }).start();
-  const pout = () => Animated.spring(sc, { toValue: 1, speed: 18, bounciness: 12, useNativeDriver: true }).start();
+  const pin = () => Animated.spring(sc, { toValue: to, speed: 40, bounciness: 0, useNativeDriver: ND }).start();
+  const pout = () => Animated.spring(sc, { toValue: 1, speed: 18, bounciness: 12, useNativeDriver: ND }).start();
   return (
     <Pressable onPress={onPress} onLongPress={onLongPress} onPressIn={pin} onPressOut={pout} style={wrapStyle} hitSlop={hitSlop} disabled={disabled}>
       <Animated.View style={[style, { transform: [{ scale: sc }] }]}>{children}</Animated.View>
@@ -324,7 +328,7 @@ function Segmented({ options, value, onChange }) {
   const x = useRef(new Animated.Value(0)).current;
   const segW = w / options.length;
   useEffect(() => {
-    Animated.spring(x, { toValue: idx * segW, bounciness: 8, speed: 14, useNativeDriver: true }).start();
+    Animated.spring(x, { toValue: idx * segW, bounciness: 8, speed: 14, useNativeDriver: ND }).start();
   }, [idx, segW]);
   return (
     <View style={s.seg} onLayout={(e) => setW(e.nativeEvent.layout.width - 8)}>
@@ -375,9 +379,9 @@ function Sheet({ visible, onClose, children }) {
   useEffect(() => {
     if (visible) {
       setMounted(true);
-      Animated.timing(t, { toValue: 1, duration: 280, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+      Animated.timing(t, { toValue: 1, duration: 280, easing: Easing.out(Easing.cubic), useNativeDriver: ND }).start();
     } else {
-      Animated.timing(t, { toValue: 0, duration: 200, useNativeDriver: true }).start(({ finished }) => { if (finished) setMounted(false); });
+      Animated.timing(t, { toValue: 0, duration: 200, useNativeDriver: ND }).start(({ finished }) => { if (finished) setMounted(false); });
     }
   }, [visible]);
   if (!mounted) return null;
@@ -400,9 +404,9 @@ function Toast({ toast }) {
     if (!toast) return;
     t.setValue(0);
     Animated.sequence([
-      Animated.timing(t, { toValue: 1, duration: 220, useNativeDriver: true }),
+      Animated.timing(t, { toValue: 1, duration: 220, useNativeDriver: ND }),
       Animated.delay(2000),
-      Animated.timing(t, { toValue: 0, duration: 260, useNativeDriver: true }),
+      Animated.timing(t, { toValue: 0, duration: 260, useNativeDriver: ND }),
     ]).start();
   }, [toast && toast.key]);
   if (!toast) return null;
@@ -920,13 +924,12 @@ function Ring({ active, value, goal, size = 168, stroke = 15 }) {
   const c = size / 2;
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
+      <Svg width={size} height={size} style={[StyleSheet.absoluteFill, { transform: [{ rotate: '-90deg' }] }]}>
         <Circle cx={c} cy={c} r={r} stroke="#0b111d" strokeWidth={stroke} fill="none" />
         <AnimatedCircle
           cx={c} cy={c} r={r} stroke={C.lime} strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={[circ, circ]}
           strokeDashoffset={p.interpolate({ inputRange: [0, 1], outputRange: [circ, circ * (1 - frac)] })}
-          rotation={-90} origin={`${c}, ${c}`}
         />
       </Svg>
       <CountUp value={value} active={active} style={s.ringNum} />
@@ -969,7 +972,7 @@ function Nutrition({ active, dayName, letter, onAvatar, meals, goal, onOpen, onR
   useEffect(() => {
     if (!active) return undefined;
     tip.setValue(0);
-    const a = Animated.timing(tip, { toValue: 1, duration: 600, delay: 900, useNativeDriver: true });
+    const a = Animated.timing(tip, { toValue: 1, duration: 600, delay: 900, useNativeDriver: ND });
     a.start();
     return () => a.stop();
   }, [active]);
@@ -1282,7 +1285,7 @@ function Onboarding({ onDone, name: initName }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     v.setValue(0);
-    Animated.timing(v, { toValue: 1, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    Animated.timing(v, { toValue: 1, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: ND }).start();
   }, [step]);
   return (
     <View style={s.onb}>
@@ -1400,9 +1403,9 @@ function Splash({ onDone }) {
   const out = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     Animated.sequence([
-      Animated.timing(v, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(v, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: ND }),
       Animated.delay(900),
-      Animated.timing(out, { toValue: 0, duration: 450, useNativeDriver: true }),
+      Animated.timing(out, { toValue: 0, duration: 450, useNativeDriver: ND }),
     ]).start(() => onDone());
   }, []);
   return (
@@ -1478,7 +1481,7 @@ export default function App() {
   const onScroll = Animated.event(
     [{ nativeEvent: { contentOffset: { x: scrollX } } }],
     {
-      useNativeDriver: true,
+      useNativeDriver: ND,
       listener: (e) => {
         const p = Math.round(e.nativeEvent.contentOffset.x / width);
         if (p !== pageRef.current && p >= 0 && p < PAGES.length) {
@@ -1654,7 +1657,7 @@ export default function App() {
   });
   const kbAnim = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    Animated.timing(kbAnim, { toValue: kb ? 1 : 0, duration: 180, useNativeDriver: true }).start();
+    Animated.timing(kbAnim, { toValue: kb ? 1 : 0, duration: 180, useNativeDriver: ND }).start();
   }, [kb]);
 
   const ready = !!weeks && !!profile;
