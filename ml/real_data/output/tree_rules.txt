@@ -1,0 +1,24 @@
+Readable depth-3 tree trained on all 7 real lifters (for explanation only; the app uses the final model: forest_d10)
+
+|--- last_change_pct <= -0.01
+|   |--- e1rm_vs_recent <= 0.91
+|   |   |--- weight_vs_best <= 0.80
+|   |   |   |--- class: increase
+|   |   |--- weight_vs_best >  0.80
+|   |   |   |--- class: increase
+|   |--- e1rm_vs_recent >  0.91
+|   |   |--- weight_kg <= 72.53
+|   |   |   |--- class: increase
+|   |   |--- weight_kg >  72.53
+|   |   |   |--- class: increase
+|--- last_change_pct >  -0.01
+|   |--- hist_increase_rate <= 0.27
+|   |   |--- sessions_since_increase <= 2.50
+|   |   |   |--- class: hold
+|   |   |--- sessions_since_increase >  2.50
+|   |   |   |--- class: hold
+|   |--- hist_increase_rate >  0.27
+|   |   |--- reps_vs_usual <= -0.39
+|   |   |   |--- class: decrease
+|   |   |--- reps_vs_usual >  -0.39
+|   |   |   |--- class: increase

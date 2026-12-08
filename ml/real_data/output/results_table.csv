@@ -1,0 +1,13 @@
+method,accuracy,macro_f1
+forest_d6,0.5102,0.4999
+AI coach (chosen per fold),0.5117,0.4996
+forest_d10,0.5109,0.4989
+boosting,0.4869,0.4767
+tree_d4,0.4703,0.4553
+tree_d3,0.4764,0.4548
+tree_d5,0.4563,0.4499
+tree_d8,0.4379,0.4256
+tree_d6,0.4248,0.419
+baseline: personal double progression,0.4421,0.3688
+baseline: rule 8+ reps (proposal),0.3901,0.285
+baseline: always hold,0.4566,0.209

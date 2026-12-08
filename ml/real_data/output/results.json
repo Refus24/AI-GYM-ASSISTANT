@@ -1,0 +1,164 @@
+{
+  "seed": 42,
+  "examples": 7032,
+  "lifters": 7,
+  "test": "leave-one-lifter-out (7 folds)",
+  "final_model": "forest_d10",
+  "chosen_per_fold": [
+    [
+      "L1",
+      "forest_d10",
+      0.4675
+    ],
+    [
+      "L2",
+      "forest_d10",
+      0.5105
+    ],
+    [
+      "L3",
+      "forest_d10",
+      0.4996
+    ],
+    [
+      "L4",
+      "forest_d6",
+      0.5086
+    ],
+    [
+      "L5",
+      "forest_d10",
+      0.4933
+    ],
+    [
+      "L6",
+      "forest_d6",
+      0.5075
+    ],
+    [
+      "L7",
+      "forest_d10",
+      0.4946
+    ]
+  ],
+  "results": [
+    {
+      "method": "AI coach (chosen per fold)",
+      "accuracy": 0.5117,
+      "macro_f1": 0.4996
+    },
+    {
+      "method": "tree_d3",
+      "accuracy": 0.4764,
+      "macro_f1": 0.4548
+    },
+    {
+      "method": "tree_d4",
+      "accuracy": 0.4703,
+      "macro_f1": 0.4553
+    },
+    {
+      "method": "tree_d5",
+      "accuracy": 0.4563,
+      "macro_f1": 0.4499
+    },
+    {
+      "method": "tree_d6",
+      "accuracy": 0.4248,
+      "macro_f1": 0.419
+    },
+    {
+      "method": "tree_d8",
+      "accuracy": 0.4379,
+      "macro_f1": 0.4256
+    },
+    {
+      "method": "forest_d6",
+      "accuracy": 0.5102,
+      "macro_f1": 0.4999
+    },
+    {
+      "method": "forest_d10",
+      "accuracy": 0.5109,
+      "macro_f1": 0.4989
+    },
+    {
+      "method": "boosting",
+      "accuracy": 0.4869,
+      "macro_f1": 0.4767
+    },
+    {
+      "method": "baseline: always hold",
+      "accuracy": 0.4566,
+      "macro_f1": 0.209
+    },
+    {
+      "method": "baseline: rule 8+ reps (proposal)",
+      "accuracy": 0.3901,
+      "macro_f1": 0.285
+    },
+    {
+      "method": "baseline: personal double progression",
+      "accuracy": 0.4421,
+      "macro_f1": 0.3688
+    }
+  ],
+  "per_class_tree": {
+    "decrease": {
+      "precision": 0.332,
+      "recall": 0.489,
+      "f1": 0.396,
+      "support": 1449
+    },
+    "hold": {
+      "precision": 0.658,
+      "recall": 0.466,
+      "f1": 0.545,
+      "support": 3211
+    },
+    "increase": {
+      "precision": 0.531,
+      "recall": 0.588,
+      "f1": 0.558,
+      "support": 2372
+    }
+  },
+  "confusion_tree": [
+    [
+      708,
+      334,
+      407
+    ],
+    [
+      889,
+      1496,
+      826
+    ],
+    [
+      533,
+      445,
+      1394
+    ]
+  ],
+  "ci95": {
+    "tree_macro_f1": [
+      0.4806,
+      0.5166
+    ],
+    "rule_macro_f1": [
+      0.3507,
+      0.3862
+    ],
+    "tree_minus_rule": [
+      0.1056,
+      0.1552
+    ]
+  },
+  "lifters_where_tree_beats_rule": 6,
+  "label_share": {
+    "hold": 0.4566,
+    "increase": 0.3373,
+    "decrease": 0.2061
+  },
+  "runtime_seconds": 177.3
+}

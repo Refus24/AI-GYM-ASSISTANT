@@ -1,0 +1,37 @@
+[2026-12-08 19:40:01] Python 3.13.18 | scikit-learn 1.9.1 | pandas 3.0.5 | seed 42
+[2026-12-08 19:40:01] Loaded real_examples.csv: 7032 examples, 7 real lifters, 226 exercises
+[2026-12-08 19:40:01] Label share: {"hold": 0.457, "increase": 0.337, "decrease": 0.206}
+[2026-12-08 19:42:11] held-out lifter L1: setting chosen on the other 6 lifters = forest_d10 (inner macro-F1 0.4675)
+[2026-12-08 19:42:11] held-out lifter L2: setting chosen on the other 6 lifters = forest_d10 (inner macro-F1 0.5105)
+[2026-12-08 19:42:11] held-out lifter L3: setting chosen on the other 6 lifters = forest_d10 (inner macro-F1 0.4996)
+[2026-12-08 19:42:11] held-out lifter L4: setting chosen on the other 6 lifters = forest_d6 (inner macro-F1 0.5086)
+[2026-12-08 19:42:11] held-out lifter L5: setting chosen on the other 6 lifters = forest_d10 (inner macro-F1 0.4933)
+[2026-12-08 19:42:11] held-out lifter L6: setting chosen on the other 6 lifters = forest_d6 (inner macro-F1 0.5075)
+[2026-12-08 19:42:11] held-out lifter L7: setting chosen on the other 6 lifters = forest_d10 (inner macro-F1 0.4946)
+[2026-12-08 19:42:30] AI coach (chosen per fold)               accuracy=0.512  macro-F1=0.500
+[2026-12-08 19:42:30] tree_d3                                  accuracy=0.476  macro-F1=0.455
+[2026-12-08 19:42:30] tree_d4                                  accuracy=0.470  macro-F1=0.455
+[2026-12-08 19:42:30] tree_d5                                  accuracy=0.456  macro-F1=0.450
+[2026-12-08 19:42:30] tree_d6                                  accuracy=0.425  macro-F1=0.419
+[2026-12-08 19:42:30] tree_d8                                  accuracy=0.438  macro-F1=0.426
+[2026-12-08 19:42:30] forest_d6                                accuracy=0.510  macro-F1=0.500
+[2026-12-08 19:42:30] forest_d10                               accuracy=0.511  macro-F1=0.499
+[2026-12-08 19:42:30] boosting                                 accuracy=0.487  macro-F1=0.477
+[2026-12-08 19:42:30] baseline: always hold                    accuracy=0.457  macro-F1=0.209
+[2026-12-08 19:42:30] baseline: rule 8+ reps (proposal)        accuracy=0.390  macro-F1=0.285
+[2026-12-08 19:42:30] baseline: personal double progression    accuracy=0.442  macro-F1=0.369
+[2026-12-08 19:42:31] Final model: forest_d10, trained on all 7032 examples, saved to output/coach_model_real.joblib
+[2026-12-08 19:42:32] Per held-out lifter (AI coach vs personal rule, macro-F1):
+lifter  examples  tree_macro_f1  rule_macro_f1  tree_accuracy  rule_accuracy
+    L1      1773         0.4483         0.3211         0.5392         0.3621
+    L2       902         0.3774         0.3110         0.4013         0.3404
+    L3      1829         0.4999         0.4022         0.5189         0.5025
+    L4       272         0.3318         0.3355         0.3640         0.4118
+    L5      1086         0.4437         0.4187         0.5820         0.5930
+    L6       929         0.4394         0.3348         0.5070         0.4058
+    L7       241         0.5139         0.3721         0.5353         0.4481
+[2026-12-08 19:42:32] AI coach beats the personal rule on 6 of 7 held-out lifters (macro-F1)
+[2026-12-08 19:42:59] 95% CI (bootstrap over 390 lifter-exercise series): tree [0.4806, 0.5166], rule [0.3507, 0.3862], difference [0.1056, 0.1552]
+[2026-12-08 19:42:59] Confusion matrix of the AI coach (rows = what the lifter did, columns = predicted): {"decrease": [708, 334, 407], "hold": [889, 1496, 826], "increase": [533, 445, 1394]}
+[2026-12-08 19:42:59] Top features: {"last_change_pct": 0.102, "e1rm_vs_recent": 0.099, "reps_vs_usual": 0.077, "weight_kg": 0.072, "hist_increase_rate": 0.06, "n_prev_sessions": 0.05}
+[2026-12-08 19:42:59] Done in 177.9 s

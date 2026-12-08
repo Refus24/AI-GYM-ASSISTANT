@@ -11,15 +11,17 @@ What it does
   GET  /api/exercises                           exercise catalogue
   GET  /api/health                              status of the server and the model
 
-Recommendation = 3 layers, same as the project plan
-  1. rule baseline (double progression)          always available
-  2. decision tree trained by train_model.py     used when the .joblib model is found
-  3. Groq LLM, guarded                           optional, only writes the explanation sentence.
+Recommendation = 3 layers
+  1. rule baseline (double progression)          always available (also the offline fallback in the app)
+  2. AI coach: random forest trained on REAL workout logs of 7 lifters (ml/real_data/).
+     The app sends this user's own history for the exercise; coach_features.py turns it into
+     the same 21 numbers the model was trained on (reps vs usual, sessions at this weight, ...).
+  3. Groq LLM, guarded                           optional, only rewrites the explanation sentence.
      The weight and the action always come from code (steps are limited), never from the LLM.
 
 Run:  python server.py        (default http://0.0.0.0:8000)
 Data is stored in gym.db (SQLite) next to this file. Passwords are stored as PBKDF2 hashes.
-All training data is SYNTHETIC; food values are approximate.
+Training data: real public workout logs (see ml/real_data/SOURCES.md). Food values are approximate.
 """
 import csv
 import hashlib
@@ -67,35 +69,52 @@ FOODS = read_csv("foods.csv")
 EX_BY_NAME = {e["exercise"]: e for e in EXERCISES}
 
 # ------------------------------------------------------------------ model
+# The coach model is trained on REAL workout logs of 7 lifters (Kaggle + GitHub exports) by
+# ml/real_data/train_real_coach.py. Features come from coach_features.py, the SAME file the
+# training uses, so the app's history is turned into numbers exactly like the training data.
+sys.path.insert(0, HERE)
+from coach_features import CATEGORICAL, NUMERIC, features as coach_features  # noqa: E402
+
 MODEL = None
 MODEL_INFO = "not loaded"
-NUMERIC = ["age", "body_kg", "weight_kg", "weight_to_body_ratio", "rep_min", "rep_max",
-           "min_reps", "avg_reps", "rir", "sessions_at_weight", "week_in_block"]
-CATEGORICAL = ["sex", "level", "goal", "role", "equipment"]
+MODEL_PATH = os.path.join(HERE, "model", "coach_model_real.joblib")
+EXAMPLES_PATH = os.path.join(HERE, "..", "ml", "real_data", "output", "real_examples.csv")
 
 
 def load_model():
+    """Load the real-data coach. If the saved file cannot be read (for example another
+    scikit-learn version), retrain the same model from real_examples.csv (a few seconds)."""
     global MODEL, MODEL_INFO
-    candidates = [
-        os.path.join(HERE, "model", "gym_next_action_model.joblib"),
-        os.path.join(HERE, "..", "..", "AI_Gym_Assistant_Live_Proof", "training_output", "gym_next_action_model.joblib"),
-        os.path.join(os.path.expanduser("~"), "Desktop", "AI_Gym_Assistant_Live_Proof", "training_output", "gym_next_action_model.joblib"),
-    ]
     try:
-        import joblib  # noqa
-    except Exception as e:  # scikit-learn not installed
+        import joblib
+    except Exception as e:
         MODEL_INFO = f"joblib/scikit-learn missing ({e}); using rule baseline only"
         return
-    for p in candidates:
-        if os.path.exists(p):
-            try:
-                import joblib
-                MODEL = joblib.load(p)
-                MODEL_INFO = f"decision tree loaded from {os.path.normpath(p)}"
-                return
-            except Exception as e:
-                MODEL_INFO = f"model found but could not load ({e}); using rule baseline only"
-    MODEL_INFO = "no .joblib model found; run train_model.py first. Using rule baseline only"
+    if os.path.exists(MODEL_PATH):
+        try:
+            MODEL = joblib.load(MODEL_PATH)
+            MODEL_INFO = f"real-data coach (random forest, 7 real lifters) loaded from {os.path.normpath(MODEL_PATH)}"
+            return
+        except Exception as e:
+            MODEL_INFO = f"could not load {MODEL_PATH} ({e}); "
+    if os.path.exists(EXAMPLES_PATH):
+        try:
+            import pandas as pd
+            from sklearn.compose import ColumnTransformer
+            from sklearn.ensemble import RandomForestClassifier
+            from sklearn.pipeline import Pipeline
+            from sklearn.preprocessing import OneHotEncoder
+            df = pd.read_csv(EXAMPLES_PATH)
+            pre = ColumnTransformer([("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL)], remainder="passthrough")
+            MODEL = Pipeline([("pre", pre), ("model", RandomForestClassifier(
+                n_estimators=200, max_depth=10, min_samples_leaf=10, class_weight="balanced", random_state=42, n_jobs=-1))])
+            MODEL.fit(df[NUMERIC + CATEGORICAL], df.next_action)
+            MODEL_INFO = (MODEL_INFO if MODEL_INFO != "not loaded" else "") + f"retrained the coach from {len(df)} real examples at start-up"
+            return
+        except Exception as e:
+            MODEL_INFO += f"retrain failed ({e}); "
+    MODEL = None
+    MODEL_INFO = (MODEL_INFO if MODEL_INFO != "not loaded" else "") + "no coach model; using rule baseline only"
 
 
 load_model()
@@ -145,60 +164,108 @@ def rule_action(reps, rep_min, rep_max):
     return "hold", f"Keep the weight until every set reaches {rep_max} reps."
 
 
-# Rep ranges that exist in the training data (generate_data.py rep_range()).
-TRAIN_RANGES = [(4, 6), (8, 12), (10, 15)]
+def clean_history(raw, limit=40):
+    """History sent by the app for ONE exercise: [{day, weight, reps:[...], sets_total}], oldest first.
+    Bad rows are skipped, so a broken entry can never crash the advice."""
+    out = []
+    for h in (raw or [])[-limit:]:
+        try:
+            w = float(h.get("weight"))
+            reps = [int(r) for r in h.get("reps", []) if 0 < int(r) <= 50]
+            if w <= 0 or not reps:
+                continue
+            out.append({"day": float(h.get("day", len(out) * 3)), "weight": w, "reps": reps,
+                        "sets_total": int(h.get("sets_total") or len(reps))})
+        except (TypeError, ValueError, AttributeError):
+            continue
+    out.sort(key=lambda x: x["day"])
+    return out
 
 
-def map_to_training_range(reps, rep_min, rep_max):
-    """The model only saw the rep ranges in TRAIN_RANGES. The app can use others (for example 6-8).
-    Keep each set's position inside the range and move it to the closest training range,
-    so the tree is not asked about inputs it never saw. Returns (reps, lo, hi, note)."""
-    if (rep_min, rep_max) in TRAIN_RANGES or rep_max <= rep_min:
-        return reps, rep_min, rep_max, None
-    lo, hi = min(TRAIN_RANGES, key=lambda r: abs(r[0] - rep_min) + abs(r[1] - rep_max))
-    scale = (hi - lo) / (rep_max - rep_min)
-    mapped = [max(0, min(hi + 3, round(lo + (r - rep_min) * scale))) for r in reps]
-    return mapped, lo, hi, f"rep range {rep_min}-{rep_max} mapped to {lo}-{hi} for the model"
+def _kg(x):
+    return f"{x:g}"
+
+
+def coach_reason(ex, sessions, action, conf, new_w):
+    """Coach-style explanation that quotes the lifter's OWN history (what the model looked at)."""
+    cur, prev = sessions[-1], sessions[:-1]
+    r = round(sum(cur["reps"]) / len(cur["reps"]))
+    parts = []
+    if not prev:
+        parts.append(f"First {ex} session I can see: {_kg(cur['weight'])} kg x {r}.")
+    else:
+        last = prev[-1]
+        lr = round(sum(last["reps"]) / len(last["reps"]))
+        k = 1
+        for s_ in reversed(prev):
+            if abs(s_["weight"] - cur["weight"]) < 0.25:
+                k += 1
+            else:
+                break
+        trail = " > ".join(f"{_kg(s_['weight'])}x{round(sum(s_['reps']) / len(s_['reps']))}" for s_ in sessions[-4:])
+        parts.append(f"Your last {min(4, len(sessions))} sessions: {trail}.")
+        if abs(last["weight"] - cur["weight"]) < 0.25:
+            if r > lr:
+                parts.append(f"Same weight, {r - lr} rep{'s' if r - lr > 1 else ''} more than last time.")
+            elif r < lr:
+                parts.append(f"Same weight, {lr - r} rep{'s' if lr - r > 1 else ''} fewer than last time.")
+            else:
+                parts.append(f"Same reps as last time ({k} sessions at {_kg(cur['weight'])} kg).")
+        elif cur["weight"] > last["weight"]:
+            parts.append(f"You moved up from {_kg(last['weight'])} kg.")
+        else:
+            parts.append(f"You came down from {_kg(last['weight'])} kg.")
+    verb = {"increase": f"add weight: {_kg(new_w)} kg next time", "hold": f"stay at {_kg(cur['weight'])} kg and own it",
+            "decrease": f"back off to {_kg(new_w)} kg and rebuild"}[action]
+    parts.append(f"Coach says {verb}" + (f" ({int(round(conf * 100))}% sure)." if conf else "."))
+    return " ".join(parts)
 
 
 def recommend(body):
-    ex = body.get("exercise", "")
+    ex = str(body.get("exercise", ""))
     cat = EX_BY_NAME.get(ex, {})
     step = float(cat.get("weight_step_kg") or body.get("step") or 2.5)
     weight = float(body.get("weight_kg") or 0)
     reps = [int(x) for x in body.get("reps", [])]
     rep_min = int(body.get("rep_min") or 8)
     rep_max = int(body.get("rep_max") or 12)
-    prof = body.get("profile", {})
+    sets_planned = int(body.get("sets_planned") or len(reps) or 1)
     action_rule, why_rule = rule_action(reps, rep_min, rep_max)
-    out = {"exercise": ex, "rule": {"action": action_rule, "reason": why_rule}, "tree": None}
-    action = action_rule
-    if MODEL is not None and reps:
+    out = {"exercise": ex, "rule": {"action": action_rule, "reason": why_rule}, "tree": None, "coach": None}
+    action, reason = action_rule, why_rule
+    history = clean_history(body.get("history"))
+    out["history_used"] = len(history)
+    if MODEL is not None and reps and weight > 0:
         try:
             import pandas as pd
-            m_reps, m_min, m_max, note = map_to_training_range(reps, rep_min, rep_max)
-            row = {
-                "age": float(prof.get("age") or 30), "body_kg": float(prof.get("body_kg") or 75),
-                "weight_kg": weight, "weight_to_body_ratio": weight / max(1.0, float(prof.get("body_kg") or 75)),
-                "rep_min": m_min, "rep_max": m_max, "min_reps": min(m_reps), "avg_reps": sum(m_reps) / len(m_reps),
-                "rir": float(body.get("rir") if body.get("rir") is not None else 2),
-                "sessions_at_weight": float(body.get("sessions_at_weight") or 1),
-                "week_in_block": float(body.get("week_in_block") or 1),
-                "sex": "F" if str(prof.get("sex", "M")).lower().startswith("f") else "M",
-                "level": str(prof.get("level", "intermediate")).lower(),
-                "goal": {"build muscle": "muscle", "lose fat": "fat_loss", "stay fit": "strength"}.get(str(prof.get("goal", "")).lower(), str(prof.get("goal") or "muscle")),
-                "role": cat.get("role", "compound"), "equipment": cat.get("equipment", "barbell"),
-            }
-            X = pd.DataFrame([row])[NUMERIC + CATEGORICAL]
+            sessions = history + [{"day": float(body.get("day") if body.get("day") is not None else (history[-1]["day"] + 3 if history else 0)),
+                                   "weight": weight, "reps": reps, "sets_total": max(sets_planned, len(reps))}]
+            f = coach_features(sessions, ex)
+            X = pd.DataFrame([f])[NUMERIC + CATEGORICAL]
             proba = MODEL.predict_proba(X)[0]
             classes = list(MODEL.classes_)
             best = classes[int(proba.argmax())]
-            out["tree"] = {"action": best, "confidence": round(float(proba.max()), 3),
-                           "probabilities": {c: round(float(p), 3) for c, p in zip(classes, proba)},
-                           "input_note": note}
+            conf = float(proba.max())
+            guard = None
+            # Coaching guards (plain code on top of the model, always checked):
+            #  G1 never add weight after a missed set or a set below the rep range
+            #  G2 never cut weight after a session where every set was done in range and reps were not below your usual
+            #  G3 if the model is unsure (top probability under 40%), keep the weight
+            all_done = len(reps) >= sets_planned and min(reps) >= rep_min
+            if best == "increase" and not all_done:
+                best, guard = "hold", "a set was missed or fell below the rep range, so no weight is added (G1)"
+            elif best == "decrease" and all_done and f["reps_vs_usual"] >= 0:
+                best, guard = "hold", "every set was done at your usual reps, so the weight is not cut (G2)"
+            elif conf < 0.40 and best != "hold":
+                best, guard = "hold", f"the model was unsure ({int(round(conf * 100))}%), so the weight stays (G3)"
+            out["coach"] = {"action": best, "confidence": round(conf, 3),
+                            "probabilities": {c: round(float(p), 3) for c, p in zip(classes, proba)},
+                            "sessions_read": len(sessions), "guard": guard,
+                            "inputs": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in f.items()}}
+            out["tree"] = out["coach"]  # old key kept so older app builds still work
             action = best
         except Exception as e:
-            out["tree"] = {"error": str(e)}
+            out["coach"] = {"error": str(e)}
     # guard: weight moves by one equipment step at most, never below the minimum
     new_w = weight
     if action == "increase":
@@ -206,14 +273,15 @@ def recommend(body):
     elif action == "decrease":
         new_w = weight - step
     new_w = max(float(cat.get("min_weight_kg") or 0), min(weight + MAX_STEP_KG, max(weight - MAX_STEP_KG, new_w)))
+    used_model = bool(out["coach"] and "action" in out["coach"])
     out.update(action=action, suggested_weight=round(new_w, 1), step=step,
-               source="decision tree" if (out["tree"] and "action" in out["tree"]) else "rule baseline")
-    if out["tree"] and "action" in out["tree"]:
-        t = out["tree"]
-        out["reason"] = f"Decision tree: {t['action']} ({int(t['confidence'] * 100)}% sure). Rule baseline: {action_rule}. {why_rule}"
-    else:
-        out["reason"] = why_rule
-    out["llm"] = explain_with_groq(ex, weight, reps, action, new_w, why_rule)
+               source="AI coach (real data)" if used_model else "rule baseline")
+    if used_model:
+        reason = coach_reason(ex, sessions, action, None if out["coach"]["guard"] else out["coach"]["confidence"], round(new_w, 1))
+        if out["coach"]["guard"]:
+            reason += f" (Safety rule: {out['coach']['guard']}.)"
+    out["reason"] = reason
+    out["llm"] = explain_with_groq(ex, weight, reps, action, new_w, reason)
     return out
 
 
@@ -224,7 +292,7 @@ def explain_with_groq(ex, weight, reps, action, new_w, why):
         return None
     prompt = (f"Gym assistant. Exercise: {ex}. Last weight {weight} kg, reps per set {reps}. "
               f"The system decided: {action}, next weight {new_w} kg ({why}). "
-              "Write ONE short, friendly sentence (max 25 words) explaining this to the lifter. Do not change the decision or the numbers.")
+              "Write ONE short sentence (max 30 words) like a gym coach, using the history in the reason. Do not change the decision or the numbers.")
     req = urllib.request.Request(
         "https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps({"model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),

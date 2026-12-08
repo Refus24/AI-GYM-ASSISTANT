@@ -1,0 +1,11 @@
+L1  Kaggle joep89/weightlifting (Strong app, lb): 9932 rows -> 9297 working sets kept (80 exercises, 568 training days, 2015-10-23 to 2018-09-29)
+L2  Kaggle varlopecar/all-time-hevy-workouts (Hevy, kg): 4512 rows -> 3380 working sets kept (131 exercises, 271 training days, 2024-01-22 to 2025-05-21)
+L3  Kaggle tejaswinimukesh/hevy-app-workout-dataset (Hevy, lb): 7882 rows -> 5577 working sets kept (118 exercises, 340 training days, 2023-07-10 to 2025-07-13)
+L4  Kaggle aridoge13/high-intensity-strength-training-data (Hevy, kg): 328 rows -> 320 working sets kept (30 exercises, 79 training days, 2025-12-15 to 2026-11-05)
+L5  Kaggle jollychappies/weight-training (Strong app, kg): 3989 rows -> 3986 working sets kept (44 exercises, 248 training days, 2021-09-13 to 2024-02-02)
+L6  Kaggle jg7fujhfydhgc/fitness-app-dataset (Hevy, kg): 5120 rows -> 4280 working sets kept (105 exercises, 247 training days, 2024-01-01 to 2026-02-02)
+L7  GitHub AlexandrosKyriakakis/StrongAppAnalytics (Strong app, kg): 1903 rows -> 1850 working sets kept (18 exercises, 85 training days, 2020-12-30 to 2021-09-06)
+
+TOTAL: 28690 working sets, 8592 exercise sessions, 7032 training examples from 7 real lifters
+Examples per lifter: {'L1': 1773, 'L2': 902, 'L3': 1829, 'L4': 272, 'L5': 1086, 'L6': 929, 'L7': 241}
+Label share (what lifters did next session): {'hold': 0.457, 'increase': 0.337, 'decrease': 0.206}

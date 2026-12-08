@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 .env
 backend/gym.db
+.ipynb_checkpoints/
