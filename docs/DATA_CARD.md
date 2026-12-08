@@ -10,4 +10,4 @@
 | Labels | Reference progression policy plus 5 percent noise |
 | Results on 80 unseen lifters | Tree 96.5 percent accuracy, macro-F1 0.956; rule 71.0 percent / 0.498; always-hold 57.9 percent / 0.244 |
 
-Limits: labels are synthetic, so the results show the pipeline works, not real-world accuracy. On the 64 real transitions (Week 5) the AI did not beat the baseline. Food values are approximate: verify in USDA FoodData Central. The friend's real workout CSV is not used until it is checked and permission is given.
+Limits: labels are synthetic, so the results show the pipeline works, not real-world accuracy. The friend's data and any real-user data are not used; real-world accuracy has not been measured. Food values are approximate: verify in USDA FoodData Central. The friend's real workout CSV is not used until it is checked and permission is given.
