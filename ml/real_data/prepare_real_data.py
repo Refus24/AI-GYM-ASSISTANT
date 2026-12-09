@@ -49,8 +49,8 @@ def hevy(path, lifter, weight_col, unit, date_fmt=None):
 
 SOURCES = [
     ("L1", "Kaggle joep89/weightlifting (Strong app, lb)", lambda: strong(f"{RAW}/kaggle_joep89_weightlifting/weightlifting_721_workouts.csv", "L1", "lb")),
-    ("L2", "Kaggle varlopecar/all-time-hevy-workouts (Hevy, kg)", lambda: hevy(f"{RAW}/kaggle_varlopecar_hevy/Hevy Workouts.csv", "L2", "weight_kg", "kg", "%d %b %Y, %H:%M")),
-    ("L3", "Kaggle tejaswinimukesh/hevy-app-workout-dataset (Hevy, lb)", lambda: hevy(f"{RAW}/kaggle_tejaswinimukesh_hevy/Hevy_workouts_log_100_weeks.csv", "L3", "weight_lbs", "lb", "%d %b %Y, %H:%M")),
+    ("L2", "Kaggle varlopecar/all-time-hevy-workouts-23052025 (Hevy, kg)", lambda: hevy(f"{RAW}/kaggle_varlopecar_hevy/Hevy Workouts.csv", "L2", "weight_kg", "kg", "%d %b %Y, %H:%M")),
+    ("L3", "Kaggle tejaswinimukesh/hevy-app-workout-dataset-from-dumbbells-to-data (Hevy, lb)", lambda: hevy(f"{RAW}/kaggle_tejaswinimukesh_hevy/Hevy_workouts_log_100_weeks.csv", "L3", "weight_lbs", "lb", "%d %b %Y, %H:%M")),
     ("L4", "Kaggle aridoge13/high-intensity-strength-training-data (Hevy, kg)", lambda: hevy(f"{RAW}/kaggle_aridoge13_hit/cleaned_workouts.csv", "L4", "weight_kg", "kg", "%b %d, %Y, %I:%M %p")),
     ("L5", "Kaggle jollychappies/weight-training (Strong app, kg)", lambda: strong(f"{RAW}/kaggle_jollychappies_weight_training/strong.csv", "L5", "kg")),
     ("L6", "Kaggle jg7fujhfydhgc/fitness-app-dataset (Hevy, kg)", lambda: hevy(f"{RAW}/kaggle_jg7fujhfydhgc_fitness_app/kaggle_flattened_sets.csv", "L6", "weight_kg", "kg", "%Y-%m-%d %H:%M:%S")),
