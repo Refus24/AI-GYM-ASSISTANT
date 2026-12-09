@@ -1,7 +1,7 @@
 // Storage + backend client for the AI Gym Assistant app.
 // The app works offline (saves on the phone). When the Python backend is running it also
 // keeps accounts and saved data there, and asks the trained model for weight advice.
-import { Platform } from 'react-native';
+import { Platform, NativeModules } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const store = {
@@ -10,8 +10,22 @@ export const store = {
   del: async (k) => { try { await AsyncStorage.removeItem(k); } catch (e) { /* ignore */ } },
 };
 
-// Browser / iOS simulator -> localhost. Android emulator -> 10.0.2.2. A real phone needs the PC's Wi-Fi address (Profile -> Server).
-export const DEFAULT_API = Platform.OS === 'android' ? 'http://10.0.2.2:8000' : 'http://localhost:8000';
+// Where is the Python backend? Found automatically, nothing to type:
+//  - in the browser: the same computer that serves the app (localhost or the PC's IP), port 8000
+//  - on a phone with Expo Go: the PC that sent the app to the phone (its Wi-Fi IP), port 8000
+//  - Android emulator: 10.0.2.2
+function autoApi() {
+  try {
+    if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location && window.location.hostname) {
+      return `http://${window.location.hostname}:8000`;
+    }
+    const url = (NativeModules && NativeModules.SourceCode && NativeModules.SourceCode.scriptURL) || '';
+    const m = url.match(/^https?:\/\/([^/:]+)/);
+    if (m && m[1] && m[1] !== 'localhost' && m[1] !== '127.0.0.1') return `http://${m[1]}:8000`;
+  } catch (e) { /* fall through */ }
+  return Platform.OS === 'android' ? 'http://10.0.2.2:8000' : 'http://localhost:8000';
+}
+export const DEFAULT_API = autoApi();
 let base = DEFAULT_API;
 export const setApiBase = (u) => { base = (u || DEFAULT_API).replace(/\/+$/, ''); };
 export const getApiBase = () => base;

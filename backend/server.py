@@ -306,12 +306,51 @@ def explain_with_groq(ex, weight, reps, action, new_w, why):
         return None
 
 
+def print_decision(body, out):
+    """Prints what the AI did for one request, so it can be shown live in the backend window."""
+    try:
+        c = out.get("coach") or {}
+        bar = "-" * 72
+        lines = [bar, f"{time.strftime('%H:%M:%S')}  AI COACH  |  {out.get('exercise')}  |  today {body.get('weight_kg')} kg x {body.get('reps')}"]
+        lines.append(f"  history sent by the app : {out.get('history_used', 0)} past sessions of this exercise")
+        f = c.get("inputs") or {}
+        if f:
+            lines.append(f"  features (21 numbers)   : reps vs usual {f.get('reps_vs_usual')}, sessions at this weight {f.get('sessions_at_weight')}, "
+                         f"last change {round(100 * (f.get('last_change_pct') or 0), 1)}%, e1RM vs recent {f.get('e1rm_vs_recent')}")
+        if c.get("probabilities"):
+            p = c["probabilities"]
+            lines.append(f"  random forest says      : increase {p.get('increase', 0):.0%}  hold {p.get('hold', 0):.0%}  decrease {p.get('decrease', 0):.0%}")
+        if c.get("guard"):
+            lines.append(f"  safety guard            : {c['guard']}")
+        lines.append(f"  ANSWER                  : {str(out.get('action')).upper()} -> {out.get('suggested_weight')} kg   (source: {out.get('source')})")
+        lines.append(f"  reason shown in the app : {out.get('reason')}")
+        lines.append(bar)
+        print("\n".join(lines), flush=True)
+    except Exception:
+        pass
+
+
+def lan_ip():
+    try:
+        import socket
+        s_ = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s_.connect(("8.8.8.8", 80))
+        ip = s_.getsockname()[0]
+        s_.close()
+        return ip
+    except Exception:
+        return None
+
+
 # ------------------------------------------------------------------ http
 class Handler(BaseHTTPRequestHandler):
     server_version = "GymAI/1.0"
 
     def log_message(self, fmt, *args):
-        sys.stderr.write("%s  %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+        line = fmt % args
+        if "/api/health" in line or "/api/state" in line:  # the app polls these; keep the window readable
+            return
+        sys.stderr.write("%s  %s\n" % (time.strftime("%H:%M:%S"), line))
 
     def _send(self, code, obj):
         data = json.dumps(obj).encode()
@@ -411,7 +450,9 @@ class Handler(BaseHTTPRequestHandler):
                     token = make_token(con, u["id"])
                 return self._send(200, {"token": token, "name": u["name"], "email": email})
             if path == "/api/recommend":
-                return self._send(200, recommend(body))
+                out = recommend(body)
+                print_decision(body, out)
+                return self._send(200, out)
             return self._send(404, {"error": "not found"})
         except (ValueError, TypeError, KeyError) as e:  # bad client input (broken JSON, text instead of numbers)
             return self._send(400, {"error": "Invalid input: " + str(e)})
@@ -425,4 +466,8 @@ if __name__ == "__main__":
     print("Model :", MODEL_INFO)
     print("Groq  :", "key found" if os.environ.get("GROQ_API_KEY") else "no key (optional, put GROQ_API_KEY in backend/.env)")
     print("Data  :", len(EXERCISES), "exercises,", len(FOODS), "foods")
+    ip = lan_ip()
+    if ip:
+        print(f"Phone : the app finds this backend at http://{ip}:8000 (phone and PC on the same Wi-Fi or hotspot)")
+    print("Every AI decision is printed below as it happens.")
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

@@ -101,7 +101,8 @@ const PLAN_NAME = {
 // ---------- pure helpers ----------
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const pad = (n) => (n < 10 ? '0' + n : String(n));
-const hm = (s) => `${Math.floor(s / 3600)}h ${pad(Math.floor((s % 3600) / 60))}m`;
+// live clock: 4:05 under an hour, 1:02:09 after (the old h/m format looked frozen for the first minute)
+const hm = (s) => (s < 3600 ? `${Math.floor(s / 60)}:${pad(s % 60)}` : `${Math.floor(s / 3600)}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`);
 const digits = (v) => v.replace(/[^0-9]/g, '');
 const roundKg = (x) => Math.round(x * 2) / 2;
 const kgText = (k) => String(Math.round(k * 10) / 10);
@@ -541,7 +542,7 @@ function ExerciseClosed({ ex, index, onPress }) {
 
 function Workout({
   active, day, dayName, weekNo, profile, seconds, running, toggleTimer, setEx,
-  onTitle, onFinish, onNext, letter, onAvatar, streak, onAi, weeks, todayIdx,
+  onTitle, onFinish, onNext, letter, onAvatar, streak, onAi, weeks, todayIdx, onResetTimer,
 }) {
   const [open, setOpen] = useState(0);
   useEffect(() => { setOpen(0); }, [day.split]);
@@ -624,9 +625,14 @@ function Workout({
           <StatChip label="SETS"><Text style={s.chipV}>{sets.done}<Text style={s.chipU}>/{sets.total}</Text></Text></StatChip>
           <StatChip label="TIME" onPress={toggleTimer} hot={running}>
             <Text style={s.chipV}>{hm(seconds)}</Text>
-            <Text style={[s.chipS, running && { color: C.lime }]}>{running ? 'tap to pause' : 'tap to start'}</Text>
+            <Text style={[s.chipS, running && { color: C.lime }]}>{running ? '❚❚ tap to pause' : '▶ tap to start'}</Text>
           </StatChip>
         </Reveal>
+      )}
+      {!rest && seconds > 0 && !running && (
+        <PressableScale onPress={onResetTimer} style={[s.btnGhost, { marginBottom: 12, paddingVertical: 8 }]}>
+          <Text style={s.btnGhostTxt}>Reset timer</Text>
+        </PressableScale>
       )}
 
       {rest && (
@@ -1146,6 +1152,7 @@ const SPLIT_SHORT = { Push: 'Push', Pull: 'Pull', Legs: 'Legs', Upper: 'Upper', 
 
 function Profile({ active, profile, onChange, weeks, todayIdx, streak, seconds, running, toggleTimer, onLogout, nut, goal, account, sync, serverUp, apiUrl, onApiUrl }) {
   const [url, setUrl] = useState(apiUrl);
+  const [adv, setAdv] = useState(false);
   const cur = weeks[weeks.length - 1];
   const totalWorkouts = weeks.reduce((a, w) => a + weekFinished(w), 0);
   const kg = benchKg(profile);
@@ -1257,7 +1264,7 @@ function Profile({ active, profile, onChange, weeks, todayIdx, streak, seconds, 
           <PressableScale onPress={toggleTimer} wrapStyle={{ flex: 1 }} to={0.97} style={[s.mini, { marginRight: 0 }, running && { borderColor: C.lime }]}>
             <Text style={s.miniK}>TIME TRAINED</Text>
             <Text style={s.miniV}>{hm(seconds)}</Text>
-            <Text style={[s.miniSub, running && { color: C.lime }]}>{running ? 'Running · tap to pause' : 'Tap to start session'}</Text>
+            <Text style={[s.miniSub, running && { color: C.lime }]}>{running ? '❚❚ Running · tap to pause' : '▶ Tap to start session'}</Text>
           </PressableScale>
         </View>
       </Reveal>
@@ -1265,7 +1272,7 @@ function Profile({ active, profile, onChange, weeks, todayIdx, streak, seconds, 
       <Reveal active={active} delay={440} style={s.card}>
         <Text style={s.cardLab}>DAILY TARGETS</Text>
         <Text style={s.fieldQ}>{fmtInt(goal.kcal)} kcal · P {goal.protein} g · C {goal.carbs} g · F {goal.fat} g</Text>
-        <Text style={s.hint}>Estimated from your sex, weight, height, age and goal.</Text>
+        <Text style={[s.hint, { textAlign: 'left' }]}>How much to eat per day for your goal (Build muscle +250 kcal, Lose fat −400 kcal). The Nutrition tab counts your meals against these numbers. Formula: Mifflin-St Jeor from your sex, weight, height and age.</Text>
       </Reveal>
 
       <Reveal active={active} delay={450} style={s.card}>
@@ -1274,10 +1281,25 @@ function Profile({ active, profile, onChange, weeks, todayIdx, streak, seconds, 
         <Text style={[s.hint, { textAlign: 'left', marginTop: 4 }]}>
           {sync === 'synced' ? 'Saved to the server.' : sync === 'offline' ? 'Server not reachable. Saved on this device, will sync next time.' : 'Saved on this device.'}
         </Text>
-        <Text style={[s.fieldQ, { marginTop: 14 }]}>Server address {serverUp ? '(connected)' : '(not connected)'}</Text>
-        <TextInput style={s.onbInput} value={url} onChangeText={setUrl} autoCapitalize="none" autoCorrect={false} placeholder={DEFAULT_API} placeholderTextColor="#3a4560" />
-        <PressableScale onPress={() => onApiUrl(url)} style={[s.btnPrimary, { marginTop: 10, paddingVertical: 12 }]}><Text style={s.btnPrimaryTxt}>Save and test connection</Text></PressableScale>
-        <Text style={s.hint}>On a real phone use your PC's Wi-Fi address, e.g. http://192.168.1.20:8000</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 14 }}>
+          <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: serverUp ? C.lime : '#f87171', marginRight: 8 }} />
+          <Text style={s.fieldQ}>{serverUp ? 'AI backend connected' : 'AI backend not reachable'}</Text>
+        </View>
+        <Text style={[s.hint, { textAlign: 'left', marginTop: 4 }]}>
+          {serverUp
+            ? 'Your account is saved on the backend and the AI coach (trained on real lifters) gives the weight advice.'
+            : 'Start Start_Backend.bat on the PC. Until then the app saves on this device and uses the simple rule for advice.'}
+        </Text>
+        <PressableScale onPress={() => setAdv((x) => !x)} style={[s.btnGhost, { marginTop: 10, paddingVertical: 8 }]}>
+          <Text style={s.btnGhostTxt}>{adv ? 'Hide connection settings' : 'Connection settings (only if it does not connect)'}</Text>
+        </PressableScale>
+        {adv && (
+          <>
+            <Text style={[s.hint, { textAlign: 'left', marginTop: 10 }]}>Backend address. It is found automatically; change it only if a phone cannot connect (use the PC's Wi-Fi IP, e.g. http://192.168.1.20:8000). Leave it empty to go back to automatic.</Text>
+            <TextInput style={s.onbInput} value={url} onChangeText={setUrl} autoCapitalize="none" autoCorrect={false} placeholder={DEFAULT_API} placeholderTextColor="#3a4560" />
+            <PressableScale onPress={() => onApiUrl(url)} style={[s.btnPrimary, { marginTop: 10, paddingVertical: 12 }]}><Text style={s.btnPrimaryTxt}>Test connection</Text></PressableScale>
+          </>
+        )}
       </Reveal>
 
       <Reveal active={active} delay={460}>
@@ -1531,7 +1553,8 @@ export default function App() {
     (async () => {
       const url = await store.get('gym_api');
       if (url) { setApiBase(url); setApiUrl(url); }
-      const h = await api.health();
+      let h = await api.health();
+      if (!h.ok && url) { setApiBase(DEFAULT_API); setApiUrl(getApiBase()); h = await api.health(); if (h.ok) await store.del('gym_api'); }
       setServerUp(h.ok);
       const sess = await store.get('gym_session');
       if (sess) { setSession(sess); await loadState(sess); }
@@ -1562,8 +1585,14 @@ export default function App() {
     const sess = { email: 'guest', name: 'Guest', token: null };
     await store.set('gym_session', sess); setSession(sess); await loadState(sess);
   };
+  // re-check the backend every 15 s, so starting it after the app still turns the status green
+  useEffect(() => {
+    const id = setInterval(async () => { const h = await api.health(); setServerUp(h.ok); }, 15000);
+    return () => clearInterval(id);
+  }, []);
   const saveApiUrl = async (u) => {
-    setApiBase(u); const nu = getApiBase(); setApiUrl(nu); await store.set('gym_api', nu);
+    setApiBase(u); const nu = getApiBase(); setApiUrl(nu);
+    if (!u || nu === DEFAULT_API) await store.del('gym_api'); else await store.set('gym_api', nu);
     const h = await api.health(); setServerUp(h.ok);
     say(h.ok ? 'Server connected.' : 'Server not reachable. Is RUN_BACKEND.bat running?');
   };
@@ -1689,7 +1718,7 @@ export default function App() {
   const screens = ready ? [
     <Workout
       active={active(0)} day={today} dayName={DAY_NAMES[todayIdx]} weekNo={wk.n} profile={profile}
-      seconds={seconds} running={running} toggleTimer={() => setRunning((r) => !r)} setEx={setEx}
+      seconds={seconds} running={running} toggleTimer={() => setRunning((r) => !r)} setEx={setEx} onResetTimer={() => { setRunning(false); setSeconds(0); }}
       onTitle={() => setSheet(true)} onFinish={finish} onNext={nextDay} letter={letter} onAvatar={openProfile} streak={streak} onAi={setAi}
       weeks={weeks} todayIdx={todayIdx}
     />,
@@ -1783,7 +1812,7 @@ const s = StyleSheet.create({
   },
   aiLab: { color: C.lime, fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
   aiTitle: { color: C.text, fontSize: 18, fontWeight: '800', marginTop: 4, lineHeight: 24 },
-  aiSub: { color: '#9aa38c', fontSize: 13, marginTop: 4, lineHeight: 18 },
+  aiSub: { color: '#c9d1b8', fontSize: 15, marginTop: 6, lineHeight: 21 },
 
   chipRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
   chip: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12, minHeight: 66 },

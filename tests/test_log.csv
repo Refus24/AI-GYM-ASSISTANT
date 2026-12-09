@@ -29,4 +29,4 @@ T28,Safety,Guard G1: a planned set not done -> never add weight,action != increa
 T29,Safety,Guard G2: every set done at usual reps -> never cut weight,action != decrease,"200, hold | guard: every set was done at your usual reps, so the weight is not cut (G2)",PASS
 T30,Invalid,"Broken history rows are skipped, no crash","HTTP 200, history_used=0","200, history_used=0",PASS
 T31,Explainability,The reason quotes the user's own history,reason starts with 'Your last 4 sessions: 60x8 > ...',Your last 4 sessions: 60x8 > 60x8 > 60x8 > 60x8. Same reps as last tim,PASS
-T24,Performance,Average response time over 20 calls,< 200 ms,70.0 ms,PASS
+T24,Performance,Average response time over 20 calls,< 200 ms,39.2 ms,PASS
