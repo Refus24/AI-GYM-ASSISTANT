@@ -34,7 +34,11 @@ def _load_catalogue():
             r["equipment"],
             float(r["weight_step_kg"]),
             _num(r["min_weight_kg"]),
-            (float(r["ratio_beginner"]), float(r["ratio_intermediate"]), float(r["ratio_advanced"])),
+            (
+                float(r["ratio_beginner"]),
+                float(r["ratio_intermediate"]),
+                float(r["ratio_advanced"]),
+            ),
             float(r["female_factor"]),
             r["role"],
             r["muscle"],
@@ -156,7 +160,9 @@ def make_plan(p):
                     sets=set_count(p["level"], role, pos),
                     rep_min=lo,
                     rep_max=hi,
-                    start_weight_kg=start_weight(ex, p["level"], p["sex"], p["age"], p["weight_kg"]),
+                    start_weight_kg=start_weight(
+                        ex, p["level"], p["sex"], p["age"], p["weight_kg"]
+                    ),
                     notes="",
                 )
             )
@@ -193,7 +199,11 @@ def simulate_sessions(p, plan_rows, weeks=12):
     for w in range(1, weeks + 1):
         block = (w - 1) % 5 + 1  # week inside a 5-week block
         is_deload = deloads and block == 5
-        missed_days = {d for d in sorted({r["day"] for r in ex_rows}, key=day_index.get) if random.random() > adherence}
+        missed_days = {
+            d
+            for d in sorted({r["day"] for r in ex_rows}, key=day_index.get)
+            if random.random() > adherence
+        }
         for r in ex_rows:
             if r["day"] in missed_days:
                 continue
@@ -283,7 +293,9 @@ def load_sets(report):
     path = DATA_DIR / "session_logs.csv"
     if not path.exists():
         n, s = generate()
-        report.append(f"generated synthetic data: {n} lifters, {s} session rows (seed {RANDOM_SEED})")
+        report.append(
+            f"generated synthetic data: {n} lifters, {s} session rows (seed {RANDOM_SEED})"
+        )
     logs = pd.read_csv(path)
     reps = logs.reps_per_set.astype(str).str.split("-")
     sets = logs.assign(reps=reps).explode("reps")

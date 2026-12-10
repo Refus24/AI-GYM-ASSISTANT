@@ -40,7 +40,11 @@ def app_catalogue_js():
             e["equipment"],
             float(e["weight_step_kg"]),
             float(e["min_weight_kg"]),
-            [float(e["ratio_beginner"]), float(e["ratio_intermediate"]), float(e["ratio_advanced"])],
+            [
+                float(e["ratio_beginner"]),
+                float(e["ratio_intermediate"]),
+                float(e["ratio_advanced"]),
+            ],
             float(e["female_factor"]),
             e["muscle"],
             e["role"],
@@ -50,7 +54,9 @@ def app_catalogue_js():
     templates = {}
     for r in split_templates():
         if r["day_type"] != "Rest":
-            templates.setdefault(r["level"], {})[r["day_type"]] = [x.strip() for x in r["exercises"].split("|")]
+            templates.setdefault(r["level"], {})[r["day_type"]] = [
+                x.strip() for x in r["exercises"].split("|")
+            ]
     food_rows = [
         [
             f["food"],

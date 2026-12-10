@@ -9,7 +9,12 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
-from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_recall_fscore_support,
+)
 from sklearn.model_selection import GroupKFold, LeaveOneGroupOut
 from sklearn.tree import DecisionTreeClassifier, export_text
 
@@ -41,7 +46,11 @@ def candidates(names=None):
     for d in (6, 10):
         c[f"forest_d{d}"] = lambda d=d: RandomForestClassifier(**{**FOREST_PARAMS, "max_depth": d})
     c["boosting"] = lambda: HistGradientBoostingClassifier(
-        max_depth=4, learning_rate=0.05, max_iter=200, class_weight="balanced", random_state=RANDOM_SEED
+        max_depth=4,
+        learning_rate=0.05,
+        max_iter=200,
+        class_weight="balanced",
+        random_state=RANDOM_SEED,
     )
     return {k: v for k, v in c.items() if names is None or k in names}
 
@@ -53,7 +62,9 @@ def rule_fixed(df):
 
 def rule_personal(df):
     """Personal double progression: more reps than usual -> increase; 3+ fewer -> decrease."""
-    return np.where(df.reps_vs_usual >= 1, "increase", np.where(df.reps_vs_usual <= -3, "decrease", "hold"))
+    return np.where(
+        df.reps_vs_usual >= 1, "increase", np.where(df.reps_vs_usual <= -3, "decrease", "hold")
+    )
 
 
 def score(y, p):
@@ -64,7 +75,11 @@ def score(y, p):
 
 
 def splitter(cfg):
-    return LeaveOneGroupOut() if cfg["cv"] == "leave-one-lifter-out" else GroupKFold(n_splits=cfg["folds"])
+    return (
+        LeaveOneGroupOut()
+        if cfg["cv"] == "leave-one-lifter-out"
+        else GroupKFold(n_splits=cfg["folds"])
+    )
 
 
 def cross_predict(make, X, y, g, cv):
@@ -84,7 +99,9 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
     log(
         f"Dataset '{cfg['name']}': {len(df)} examples, {df.lifter.nunique()} lifters, {df.exercise.nunique()} exercises"
     )
-    log("Label share: " + json.dumps(df.next_action.value_counts(normalize=True).round(3).to_dict()))
+    log(
+        "Label share: " + json.dumps(df.next_action.value_counts(normalize=True).round(3).to_dict())
+    )
     cv = splitter(cfg)
     cands = candidates(cfg.get("candidates"))
 
@@ -94,14 +111,19 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
         if cfg["nested"]:
             inner = {
                 n: f1_score(
-                    y[tr], cross_predict(m, X.iloc[tr], y[tr], g[tr], splitter(cfg)), average="macro", labels=LABELS
+                    y[tr],
+                    cross_predict(m, X.iloc[tr], y[tr], g[tr], splitter(cfg)),
+                    average="macro",
+                    labels=LABELS,
                 )
                 for n, m in cands.items()
             }
             best = max(inner, key=inner.get)
             chosen.append(
                 (
-                    str(g[te][0]) if cfg["cv"] == "leave-one-lifter-out" else f"fold of {len(set(g[te]))} lifters",
+                    str(g[te][0])
+                    if cfg["cv"] == "leave-one-lifter-out"
+                    else f"fold of {len(set(g[te]))} lifters",
                     best,
                     round(inner[best], 4),
                 )
@@ -139,7 +161,9 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
             f"Final model: {final_name}, trained on all {len(df)} examples, saved to {deploy_path.relative_to(deploy_path.parents[2])}"
         )
     else:
-        log(f"Final model: {final_name} (not deployed; only the real-data model is used by the backend)")
+        log(
+            f"Final model: {final_name} (not deployed; only the real-data model is used by the backend)"
+        )
 
     main_p, base_p = pred[AI_ROW], pred[RULE_ROW]
     per = pd.DataFrame(
@@ -158,9 +182,16 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
     if len(per) <= 20:
         log(
             "Per held-out lifter (AI coach vs personal rule, macro-F1):\n"
-            + per[["lifter", "examples", "tree_macro_f1", "rule_macro_f1", "tree_accuracy", "rule_accuracy"]].to_string(
-                index=False
-            )
+            + per[
+                [
+                    "lifter",
+                    "examples",
+                    "tree_macro_f1",
+                    "rule_macro_f1",
+                    "tree_accuracy",
+                    "rule_accuracy",
+                ]
+            ].to_string(index=False)
         )
     log(f"AI coach beats the personal rule on {wins} of {len(per)} held-out lifters (macro-F1)")
 
@@ -185,12 +216,13 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
     )
 
     names = [
-        n.replace("remainder__", "").replace("cat__", "") for n in final.named_steps["pre"].get_feature_names_out()
+        n.replace("remainder__", "").replace("cat__", "")
+        for n in final.named_steps["pre"].get_feature_names_out()
     ]
     est = final.named_steps["model"]
-    imp = pd.Series(getattr(est, "feature_importances_", np.zeros(len(names))), index=names).sort_values(
-        ascending=False
-    )
+    imp = pd.Series(
+        getattr(est, "feature_importances_", np.zeros(len(names))), index=names
+    ).sort_values(ascending=False)
     imp.to_csv(out_dir / "feature_importance.csv", header=["importance"])
     small = make_pipeline(candidates(["tree_d3"])["tree_d3"]()).fit(X, y)
     (out_dir / "tree_rules.txt").write_text(
@@ -236,7 +268,10 @@ def bootstrap_ci(df, y, main_p, base_p, n):
         diffs.append(a - b)
 
     def q(values):
-        return [round(float(np.quantile(values, 0.025)), 4), round(float(np.quantile(values, 0.975)), 4)]
+        return [
+            round(float(np.quantile(values, 0.025)), 4),
+            round(float(np.quantile(values, 0.975)), 4),
+        ]
 
     return {"tree_macro_f1": q(tf), "rule_macro_f1": q(rf), "tree_minus_rule": q(diffs)}
 
@@ -256,7 +291,9 @@ def guard_check(df, cfg, out_dir):
         f"{'threshold':>10} {'changed':>8} {'accuracy':>9} {'macro-F1':>9}",
     ]
     for t in (0.0, 0.35, 0.40, 0.45, 0.50):
-        p = np.array([guards.confidence_guard(a, c, t).action for a, c in zip(pred, conf, strict=True)])
+        p = np.array(
+            [guards.confidence_guard(a, c, t).action for a, c in zip(pred, conf, strict=True)]
+        )
         lines.append(
             f"{t:>10.2f} {int((p != pred).sum()):>8} {accuracy_score(y, p):>9.3f} {f1_score(y, p, average='macro', labels=LABELS):>9.3f}"
         )
@@ -281,14 +318,31 @@ def figures(df, res, per, cm, imp, out_dir, cfg):
 
     keep = ["baseline: always hold", "baseline: rule 8+ reps (proposal)", RULE_ROW, AI_ROW]
     r = res.set_index("method").loc[keep]
-    lab = ["Always hold", "Rule: 8+ reps\n(proposal)", "Personal double\nprogression", "AI coach\n(random forest)"]
+    lab = [
+        "Always hold",
+        "Rule: 8+ reps\n(proposal)",
+        "Personal double\nprogression",
+        "AI coach\n(random forest)",
+    ]
     fig, ax = plt.subplots(figsize=(7.4, 3.6))
     x, w = np.arange(4), 0.36
     ax.bar(x - w / 2, r.accuracy, w, color=["#94a3b8"] * 3 + ["#4d7c0f"], label="Accuracy")
     ax.bar(x + w / 2, r.macro_f1, w, color=["#cbd5e1"] * 3 + ["#84cc16"], label="Macro-F1")
     for i in range(4):
-        ax.text(x[i] - w / 2, r.accuracy.iloc[i] + 0.015, f"{r.accuracy.iloc[i]:.1%}", ha="center", fontsize=8.5)
-        ax.text(x[i] + w / 2, r.macro_f1.iloc[i] + 0.015, f"{r.macro_f1.iloc[i]:.2f}", ha="center", fontsize=8.5)
+        ax.text(
+            x[i] - w / 2,
+            r.accuracy.iloc[i] + 0.015,
+            f"{r.accuracy.iloc[i]:.1%}",
+            ha="center",
+            fontsize=8.5,
+        )
+        ax.text(
+            x[i] + w / 2,
+            r.macro_f1.iloc[i] + 0.015,
+            f"{r.macro_f1.iloc[i]:.2f}",
+            ha="center",
+            fontsize=8.5,
+        )
     ax.set_xticks(x)
     ax.set_xticklabels(lab)
     ax.set_ylim(0, 1)

@@ -38,22 +38,33 @@ def all_sets_done(reps, sets_planned, rep_min):
 def confidence_guard(action, confidence, threshold=CONFIDENCE_THRESHOLD):
     """G3 alone. Needs only the model output, so it can be scored on the public logs."""
     if confidence < threshold and action != "hold":
-        return GuardResult("hold", f"the model was unsure ({int(round(confidence * 100))}%), so the weight stays (G3)")
+        return GuardResult(
+            "hold",
+            f"the model was unsure ({int(round(confidence * 100))}%), so the weight stays (G3)",
+        )
     return GuardResult(action)
 
 
-def apply_guards(action, confidence, reps, sets_planned, rep_min, reps_vs_usual, threshold=CONFIDENCE_THRESHOLD):
+def apply_guards(
+    action, confidence, reps, sets_planned, rep_min, reps_vs_usual, threshold=CONFIDENCE_THRESHOLD
+):
     """Apply G1, G2 and G3 (in that order) to the model's action."""
     done = all_sets_done(reps, sets_planned, rep_min)
     if action == "increase" and not done:
-        return GuardResult("hold", "a set was missed or fell below the rep range, so no weight is added (G1)")
+        return GuardResult(
+            "hold", "a set was missed or fell below the rep range, so no weight is added (G1)"
+        )
     if action == "decrease" and done and reps_vs_usual >= 0:
-        return GuardResult("hold", "every set was done at your usual reps, so the weight is not cut (G2)")
+        return GuardResult(
+            "hold", "every set was done at your usual reps, so the weight is not cut (G2)"
+        )
     return confidence_guard(action, confidence, threshold)
 
 
 def next_weight(weight, action, step, min_weight=0.0, max_step=MAX_STEP_KG):
     """One equipment step at most, never more than max_step, never below the minimum."""
-    new_w = weight + step if action == "increase" else weight - step if action == "decrease" else weight
+    new_w = (
+        weight + step if action == "increase" else weight - step if action == "decrease" else weight
+    )
     new_w = min(weight + max_step, max(weight - max_step, new_w))
     return round(max(min_weight, new_w), 1)

@@ -25,7 +25,10 @@ def explain(exercise, weight, reps, action, new_weight, reason, timeout=8):
                 "temperature": 0.3,
             }
         ).encode(),
-        headers={"Authorization": f"Bearer {settings.GROQ_API_KEY}", "Content-Type": "application/json"},
+        headers={
+            "Authorization": f"Bearer {settings.GROQ_API_KEY}",
+            "Content-Type": "application/json",
+        },
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:

@@ -43,7 +43,9 @@ def setup():
     sh([PY, "-m", "pip", "install", "--quiet", "--upgrade", "pip"])
     sh([PY, "-m", "pip", "install", "--quiet", "-r", ROOT / "requirements-dev.txt"])
     if shutil.which(NPM) is None:
-        sys.exit("Node.js is missing: install the LTS version from https://nodejs.org, then run: python run.py setup")
+        sys.exit(
+            "Node.js is missing: install the LTS version from https://nodejs.org, then run: python run.py setup"
+        )
     sh([NPM, "install", "--no-audit", "--no-fund"], cwd=APP)
     print("\nSetup done. Start everything with: python run.py")
 
@@ -62,7 +64,9 @@ def free_port(port):
             if len(parts) >= 5 and parts[1].endswith(f":{port}") and parts[3] == "LISTENING":
                 subprocess.run(["taskkill", "/PID", parts[4], "/F"], capture_output=True)
     elif shutil.which("lsof"):
-        pids = subprocess.run(["lsof", "-ti", f"tcp:{port}"], capture_output=True, text=True).stdout.split()
+        pids = subprocess.run(
+            ["lsof", "-ti", f"tcp:{port}"], capture_output=True, text=True
+        ).stdout.split()
         for pid in pids:
             subprocess.run(["kill", pid])
 
@@ -108,7 +112,8 @@ def start_all():
     time.sleep(8)
     webbrowser.open("http://localhost:8000/api/health")
     print(
-        "\nBackend: http://localhost:8000/api/health   App: http://localhost:8081   (Ctrl+C stops both)\n", flush=True
+        "\nBackend: http://localhost:8000/api/health   App: http://localhost:8081   (Ctrl+C stops both)\n",
+        flush=True,
     )
     try:
         front.wait()

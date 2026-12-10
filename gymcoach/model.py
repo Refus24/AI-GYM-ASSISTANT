@@ -11,7 +11,15 @@ from .features import CATEGORICAL
 
 def make_pipeline(estimator=None):
     """One-hot encode the equipment column, pass the numeric features through."""
-    pre = ColumnTransformer([("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL)], remainder="passthrough")
+    pre = ColumnTransformer(
+        [("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL)], remainder="passthrough"
+    )
     return Pipeline(
-        [("pre", pre), ("model", estimator if estimator is not None else RandomForestClassifier(**FOREST_PARAMS))]
+        [
+            ("pre", pre),
+            (
+                "model",
+                estimator if estimator is not None else RandomForestClassifier(**FOREST_PARAMS),
+            ),
+        ]
     )

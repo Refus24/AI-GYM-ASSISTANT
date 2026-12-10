@@ -33,7 +33,12 @@ def build_examples(sessions):
     for (lid, ex), g in sessions.groupby(["lifter", "exercise"], sort=False):
         g = g.reset_index(drop=True)
         hist = [
-            {"day": (r.day - g.day[0]).days, "weight": r.weight, "reps": r.reps, "sets_total": r.sets_total}
+            {
+                "day": (r.day - g.day[0]).days,
+                "weight": r.weight,
+                "reps": r.reps,
+                "sets_total": r.sets_total,
+            }
             for r in g.itertuples()
         ]
         for i in range(len(hist) - 1):

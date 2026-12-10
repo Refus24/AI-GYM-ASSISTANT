@@ -69,7 +69,9 @@ def test_same_request_same_answer(client, bench):
 
 def test_probabilities_sum_to_one(client, bench):
     p = client.post("/api/recommend", bench(day=30, history=CLIMB))[1]["coach"]["probabilities"]
-    assert set(p) == {"decrease", "hold", "increase"} and sum(p.values()) == pytest.approx(1, abs=0.01)
+    assert set(p) == {"decrease", "hold", "increase"} and sum(p.values()) == pytest.approx(
+        1, abs=0.01
+    )
 
 
 # ---------- recommend: guards through the API ----------
@@ -81,7 +83,10 @@ def test_g1_through_the_api(client, bench):
 
 
 def test_g2_through_the_api(client, bench):
-    climb = [session(d, w, [8, 8, 8]) for d, w in ((9, 50), (12, 52.5), (16, 55), (19, 57.5), (23, 57.5), (26, 60))]
+    climb = [
+        session(d, w, [8, 8, 8])
+        for d, w in ((9, 50), (12, 52.5), (16, 55), (19, 57.5), (23, 57.5), (26, 60))
+    ]
     assert client.post("/api/recommend", bench(day=30, history=climb))[1]["action"] != "decrease"
 
 
@@ -104,7 +109,13 @@ def test_one_step_at_most(client, bench):
         ({"exercise": "Not A Real Exercise"}, lambda r: r["step"] == 2.5),
         ({"reps": [8] * 10}, lambda r: True),
         (
-            {"history": [{"day": "x", "weight": "heavy"}, None, {"day": 20, "weight": 60, "reps": ["a"]}]},
+            {
+                "history": [
+                    {"day": "x", "weight": "heavy"},
+                    None,
+                    {"day": 20, "weight": 60, "reps": ["a"]},
+                ]
+            },
             lambda r: r["history_used"] == 0,
         ),
     ],
@@ -123,7 +134,9 @@ def test_malformed_json_is_400(client, raw):
     assert status == 400 and "error" in body
 
 
-@pytest.mark.parametrize("kw", [{"reps": ["a", "b"]}, {"weight_kg": "heavy"}, {"reps": "888"}, {"rep_min": "x"}])
+@pytest.mark.parametrize(
+    "kw", [{"reps": ["a", "b"]}, {"weight_kg": "heavy"}, {"reps": "888"}, {"rep_min": "x"}]
+)
 def test_wrong_types_are_400(client, bench, kw):
     status, body = client.post("/api/recommend", bench(**kw))
     assert status == 400 and body["error"].startswith("Invalid input")
@@ -146,7 +159,9 @@ def test_exercise_catalogue(client):
 
 def _register(client, name="T"):
     email = f"user{time.time_ns()}@example.com"
-    status, body = client.post("/api/register", {"email": email, "password": "secret123", "name": name})
+    status, body = client.post(
+        "/api/register", {"email": email, "password": "secret123", "name": name}
+    )
     assert status == 200 and body["token"]
     return email, body["token"]
 
@@ -184,7 +199,11 @@ def test_new_account_has_no_state(client):
 def test_offline_state_is_uploaded_and_read_back(client):
     """The app keeps working offline, then uploads its whole state once the backend is reachable."""
     _, token = _register(client)
-    offline = {"weeks": [{"days": [{"split": "Push", "finished": True}]}], "profile": {"name": "T"}, "meals": {}}
+    offline = {
+        "weeks": [{"days": [{"split": "Push", "finished": True}]}],
+        "profile": {"name": "T"},
+        "meals": {},
+    }
     assert client.put("/api/state", offline, token=token) == (200, {"ok": True})
     status, body = client.get("/api/state", token=token)
     assert status == 200 and body["state"] == offline and body["updated"] > 0
@@ -238,6 +257,8 @@ def test_serves_the_web_app_when_built(client, tmp_path, monkeypatch):
         assert "javascript" in r.headers["Content-Type"]
     with urllib.request.urlopen(client.base + "/some/screen") as r:  # single-page app routes
         assert r.read() == b"<html>app</html>"
-    with urllib.request.urlopen(client.base + "/../../etc/passwd") as r:  # never leaves the build folder
+    with urllib.request.urlopen(
+        client.base + "/../../etc/passwd"
+    ) as r:  # never leaves the build folder
         assert r.read() == b"<html>app</html>"
     assert client.get("/api/health")[1]["ok"] is True  # the API still answers

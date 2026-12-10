@@ -68,12 +68,16 @@ def prepare(cfg, out_dir):
         "Label share (what lifters did next session): "
         + repr(examples.next_action.value_counts(normalize=True).round(3).to_dict()),
     ]
-    (out_dir / "data_report.txt").write_text("\n".join(line for line in report if line is not None) + "\n")
+    (out_dir / "data_report.txt").write_text(
+        "\n".join(line for line in report if line is not None) + "\n"
+    )
     print("\n".join(report))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--dataset", choices=DATASETS, default="real")
     ap.add_argument("--steps", default=",".join(STEPS), help="comma-separated: " + ",".join(STEPS))
     args = ap.parse_args(argv)
@@ -90,7 +94,9 @@ def main(argv=None):
     examples = pd.read_csv(out_dir / "examples.csv")
     if "train" in steps:
         log = training.Log()
-        training.evaluate(examples, cfg, out_dir, log, deploy_path=MODEL_PATH if cfg["deploy"] else None)
+        training.evaluate(
+            examples, cfg, out_dir, log, deploy_path=MODEL_PATH if cfg["deploy"] else None
+        )
         (out_dir / "training_log.txt").write_text("\n".join(log.lines) + "\n")
     if "guards" in steps:
         training.guard_check(examples, cfg, out_dir)

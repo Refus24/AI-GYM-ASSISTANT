@@ -8,38 +8,38 @@ LB = 0.45359237
 
 
 def strong(path, lifter, unit):
-    d = pd.read_csv(path)
-    w = pd.to_numeric(d["Weight"], errors="coerce") * (LB if unit == "lb" else 1.0)
+    raw = pd.read_csv(path)
+    weight_kg = pd.to_numeric(raw["Weight"], errors="coerce") * (LB if unit == "lb" else 1.0)
     return pd.DataFrame(
         {
             "lifter": lifter,
-            "date": pd.to_datetime(d["Date"], errors="coerce"),
-            "exercise": d["Exercise Name"].astype(str).str.strip(),
+            "date": pd.to_datetime(raw["Date"], errors="coerce"),
+            "exercise": raw["Exercise Name"].astype(str).str.strip(),
             "set_type": "normal",
-            "weight_kg": w,
-            "reps": pd.to_numeric(d["Reps"], errors="coerce"),
+            "weight_kg": weight_kg,
+            "reps": pd.to_numeric(raw["Reps"], errors="coerce"),
         }
     )
 
 
 def hevy(path, lifter, weight_col, unit, date_fmt=None):
-    d = pd.read_csv(path)
-    if "start_time" not in d.columns and "workout_start_time" in d.columns:
-        d = d.rename(columns={"workout_start_time": "start_time"})
-    w = pd.to_numeric(d[weight_col], errors="coerce") * (LB if unit == "lb" else 1.0)
+    raw = pd.read_csv(path)
+    if "start_time" not in raw.columns and "workout_start_time" in raw.columns:
+        raw = raw.rename(columns={"workout_start_time": "start_time"})
+    weight_kg = pd.to_numeric(raw[weight_col], errors="coerce") * (LB if unit == "lb" else 1.0)
     date = (
-        pd.to_datetime(d["start_time"], format=date_fmt, errors="coerce")
+        pd.to_datetime(raw["start_time"], format=date_fmt, errors="coerce")
         if date_fmt
-        else pd.to_datetime(d["start_time"], errors="coerce")
+        else pd.to_datetime(raw["start_time"], errors="coerce")
     )
     return pd.DataFrame(
         {
             "lifter": lifter,
             "date": date,
-            "exercise": d["exercise_title"].astype(str).str.strip(),
-            "set_type": d["set_type"].astype(str).str.lower(),
-            "weight_kg": w,
-            "reps": pd.to_numeric(d["reps"], errors="coerce"),
+            "exercise": raw["exercise_title"].astype(str).str.strip(),
+            "set_type": raw["set_type"].astype(str).str.lower(),
+            "weight_kg": weight_kg,
+            "reps": pd.to_numeric(raw["reps"], errors="coerce"),
         }
     )
 
@@ -101,16 +101,18 @@ WARMUP = ["warmup", "warm_up", "warm up"]
 def load_sets(report):
     """Working sets of all 7 lifters in the common format, with a line per source in the report."""
     frames = []
-    for lid, desc, loader in SOURCES:
-        d = loader()
-        n0 = len(d)
-        d = d[~d["set_type"].isin(WARMUP)]
-        d = d.dropna(subset=["date", "weight_kg", "reps"])
-        d = d[(d.weight_kg > 0) & (d.reps >= 1) & (d.reps <= 50) & (d.weight_kg < 500)]
-        frames.append(d)
+    for lifter, source, loader in SOURCES:
+        sets = loader()
+        rows_in_file = len(sets)
+        sets = sets[~sets["set_type"].isin(WARMUP)]
+        sets = sets.dropna(subset=["date", "weight_kg", "reps"])
+        sets = sets[
+            (sets.weight_kg > 0) & (sets.reps >= 1) & (sets.reps <= 50) & (sets.weight_kg < 500)
+        ]
+        frames.append(sets)
         report.append(
-            f"{lid}  {desc}: {n0} rows -> {len(d)} working sets kept "
-            f"({d.exercise.nunique()} exercises, {d.date.dt.date.nunique()} training days, "
-            f"{d.date.min():%Y-%m-%d} to {d.date.max():%Y-%m-%d})"
+            f"{lifter}  {source}: {rows_in_file} rows -> {len(sets)} working sets kept "
+            f"({sets.exercise.nunique()} exercises, {sets.date.dt.date.nunique()} training days, "
+            f"{sets.date.min():%Y-%m-%d} to {sets.date.max():%Y-%m-%d})"
         )
     return pd.concat(frames, ignore_index=True)

@@ -23,7 +23,8 @@ def test_empty_body_is_an_empty_object():
 
 
 @pytest.mark.parametrize(
-    "body", [{"reps": ["a"]}, {"weight_kg": "heavy"}, {"reps": "888"}, {"rep_min": "x"}, {"day": "monday"}]
+    "body",
+    [{"reps": ["a"]}, {"weight_kg": "heavy"}, {"reps": "888"}, {"rep_min": "x"}, {"day": "monday"}],
 )
 def test_recommend_rejects_wrong_types(body):
     with pytest.raises(ValidationError):
@@ -32,7 +33,14 @@ def test_recommend_rejects_wrong_types(body):
 
 def test_recommend_defaults():
     r = parse_recommend({"reps": [8, 8]})
-    assert (r.weight_kg, r.rep_min, r.rep_max, r.sets_planned, r.day, r.history) == (0.0, 8, 12, 2, None, [])
+    assert (r.weight_kg, r.rep_min, r.rep_max, r.sets_planned, r.day, r.history) == (
+        0.0,
+        8,
+        12,
+        2,
+        None,
+        [],
+    )
 
 
 def test_broken_history_rows_are_skipped():
@@ -52,14 +60,18 @@ def test_history_is_sorted_and_limited():
     assert len(out) == 40 and [r["day"] for r in out] == sorted(r["day"] for r in out)
 
 
-@pytest.mark.parametrize("body", [{"email": "bad", "password": "123456"}, {"email": "a@b.co", "password": "123"}])
+@pytest.mark.parametrize(
+    "body", [{"email": "bad", "password": "123456"}, {"email": "a@b.co", "password": "123"}]
+)
 def test_register_rules(body):
     with pytest.raises(ValidationError):
         parse_register(body)
 
 
 def test_register_normalises_email():
-    assert parse_register({"email": "  A@B.Co ", "password": "secret1", "name": "x" * 99})[0:1] == ("a@b.co",)
+    assert parse_register({"email": "  A@B.Co ", "password": "secret1", "name": "x" * 99})[0:1] == (
+        "a@b.co",
+    )
 
 
 def test_food_limit_must_be_a_number():

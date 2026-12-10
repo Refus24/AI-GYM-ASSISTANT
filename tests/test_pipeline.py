@@ -23,14 +23,23 @@ def _sets(rows):
 
 
 def test_session_keeps_top_weight_and_its_reps():
-    _, sessions = build_sessions(_sets([("2026-01-01", 40, 10), ("2026-01-01", 60, 8), ("2026-01-01", 60, 7)]))
+    _, sessions = build_sessions(
+        _sets([("2026-01-01", 40, 10), ("2026-01-01", 60, 8), ("2026-01-01", 60, 7)])
+    )
     row = sessions.iloc[0]
     assert (row.weight, row.reps, row.sets_total) == (60, [8, 7], 3)
 
 
 def test_label_is_what_happened_next():
     _, sessions = build_sessions(
-        _sets([("2026-01-01", 60, 8), ("2026-01-04", 62.5, 8), ("2026-01-08", 62.5, 6), ("2026-01-11", 60, 8)])
+        _sets(
+            [
+                ("2026-01-01", 60, 8),
+                ("2026-01-04", 62.5, 8),
+                ("2026-01-08", 62.5, 6),
+                ("2026-01-11", 60, 8),
+            ]
+        )
     )
     ex = build_examples(sessions)
     assert ex.next_action.tolist() == ["increase", "hold", "decrease"]
@@ -39,6 +48,11 @@ def test_label_is_what_happened_next():
 
 def test_long_breaks_are_not_coaching_decisions():
     _, sessions = build_sessions(
-        _sets([("2026-01-01", 60, 8), (pd.Timestamp("2026-01-01") + pd.Timedelta(days=MAX_GAP_DAYS + 1), 62.5, 8)])
+        _sets(
+            [
+                ("2026-01-01", 60, 8),
+                (pd.Timestamp("2026-01-01") + pd.Timedelta(days=MAX_GAP_DAYS + 1), 62.5, 8),
+            ]
+        )
     )
     assert build_examples(sessions).empty

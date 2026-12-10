@@ -1,0 +1,33 @@
+{
+  // Hide generated and local-only folders so the Explorer shows only the project's own files.
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ipynb_checkpoints": true,
+    "**/.venv": true,
+    "**/node_modules": true,
+    "app/.expo": true,
+    "app/dist": true,
+    "app/dist-android": true,
+    "results/*/generated": true,
+    "results/*/sets.csv": true,
+    "results/*/sessions.csv": true,
+    "results/*/examples.csv": true,
+    "build": true,
+    "**/*.db": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.rulers": [100]
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.rulers": [100]
+  },
+  "editor.formatOnSave": true
+}

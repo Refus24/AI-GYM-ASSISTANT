@@ -49,7 +49,9 @@ def health(_req):
 
 def search_foods(req):
     term, limit = parse_food_query(req.query)
-    hits = [f for f in catalogue.foods() if term in f["food"].lower() or term in f["category"].lower()]
+    hits = [
+        f for f in catalogue.foods() if term in f["food"].lower() or term in f["category"].lower()
+    ]
     return 200, hits[:limit]
 
 
@@ -67,7 +69,11 @@ def _require_user(req):
 def get_state(req):
     user = _require_user(req)
     state, updated = db.load_state(user["id"])
-    return 200, {"state": state, "updated": updated, "user": {"email": user["email"], "name": user["name"]}}
+    return 200, {
+        "state": state,
+        "updated": updated,
+        "user": {"email": user["email"], "name": user["name"]},
+    }
 
 
 def put_state(req):
@@ -161,14 +167,20 @@ class Handler(BaseHTTPRequestHandler):
             file = root / "index.html"
         data = file.read_bytes()
         self.send_response(200)
-        self.send_header("Content-Type", mimetypes.guess_type(file.name)[0] or "application/octet-stream")
+        self.send_header(
+            "Content-Type", mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+        )
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
 
     def _dispatch(self, method):
         req = Request(self)
-        if method == "GET" and not req.path.startswith("/api/") and (WEB_DIR / "index.html").exists():
+        if (
+            method == "GET"
+            and not req.path.startswith("/api/")
+            and (WEB_DIR / "index.html").exists()
+        ):
             return self._static(req.path)
         route = ROUTES.get((method, req.path))
         if route is None:

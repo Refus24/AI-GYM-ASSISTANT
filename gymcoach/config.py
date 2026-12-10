@@ -24,7 +24,12 @@ RANDOM_SEED = 42
 
 # Model chosen by the leave-one-lifter-out search (see results/real/training_log.txt).
 FOREST_PARAMS = dict(
-    n_estimators=200, max_depth=10, min_samples_leaf=10, class_weight="balanced", random_state=RANDOM_SEED, n_jobs=-1
+    n_estimators=200,
+    max_depth=10,
+    min_samples_leaf=10,
+    class_weight="balanced",
+    random_state=RANDOM_SEED,
+    n_jobs=-1,
 )
 
 # Safety rules (see gymcoach/guards.py).

@@ -22,11 +22,18 @@ def main():
     db.init_db()
     print(f"AI Gym Assistant backend on http://localhost:{settings.PORT}")
     print("Model :", inference.MODEL_INFO)
-    print("Groq  :", "key found" if settings.GROQ_API_KEY else "no key (optional, put GROQ_API_KEY in backend/.env)")
+    print(
+        "Groq  :",
+        "key found"
+        if settings.GROQ_API_KEY
+        else "no key (optional, put GROQ_API_KEY in backend/.env)",
+    )
     print("Data  :", len(catalogue.exercises()), "exercises,", len(catalogue.foods()), "foods")
     ip = lan_ip()
     if ip:
-        print(f"Phone : the app finds this backend at http://{ip}:{settings.PORT} (same Wi-Fi or hotspot)")
+        print(
+            f"Phone : the app finds this backend at http://{ip}:{settings.PORT} (same Wi-Fi or hotspot)"
+        )
     print("Every AI decision is printed below as it happens.", flush=True)
     ThreadingHTTPServer(("0.0.0.0", settings.PORT), Handler).serve_forever()
 

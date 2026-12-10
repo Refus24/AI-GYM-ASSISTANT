@@ -59,25 +59,25 @@ def parse_recommend(body: dict) -> RecommendRequest:
 
 def clean_history(raw, limit=40):
     """History rows for one exercise, oldest first. Broken rows are skipped, never fatal."""
-    out = []
-    for h in (raw or [])[-limit:]:
+    rows = []
+    for item in (raw or [])[-limit:]:
         try:
-            w = float(h.get("weight"))
-            reps = [int(r) for r in h.get("reps", []) if 0 < int(r) <= 50]
-            if w <= 0 or not reps:
+            weight = float(item.get("weight"))
+            reps = [int(r) for r in item.get("reps", []) if 0 < int(r) <= 50]
+            if weight <= 0 or not reps:
                 continue
-            out.append(
+            rows.append(
                 {
-                    "day": float(h.get("day", len(out) * 3)),
-                    "weight": w,
+                    "day": float(item.get("day", len(rows) * 3)),
+                    "weight": weight,
                     "reps": reps,
-                    "sets_total": int(h.get("sets_total") or len(reps)),
+                    "sets_total": int(item.get("sets_total") or len(reps)),
                 }
             )
         except (TypeError, ValueError, AttributeError):
             continue
-    out.sort(key=lambda x: x["day"])
-    return out
+    rows.sort(key=lambda x: x["day"])
+    return rows
 
 
 def parse_register(body: dict):
