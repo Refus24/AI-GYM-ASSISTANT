@@ -16,7 +16,7 @@ import { CATALOGUE, DAY_TEMPLATES, FOODS, FOOD_CATEGORIES } from './gymData';
    All data is local demo data for now (database comes later).
    ===================================================================== */
 
-// ---------- theme (colors from the video) ----------
+// theme (colors from the video)
 const C = {
   bg: '#090d15', card: '#101725', row: '#0c1220', line: '#1b2435',
   text: '#f4f6fb', muted: '#8a93a8', dim: '#566079',
@@ -32,7 +32,7 @@ const noCollapse = (Comp) => React.forwardRef(({ collapsable, ...props }, ref) =
 const AnimatedPath = Animated.createAnimatedComponent(Platform.OS === 'web' ? noCollapse(Path) : Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Platform.OS === 'web' ? noCollapse(Circle) : Circle);
 
-// ---------- demo constants ----------
+// demo constants
 const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const DAY_SHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const START_WEEK = 6;
@@ -98,7 +98,7 @@ const PLAN_NAME = {
   2: 'Full body', 3: 'Full body', 4: 'Upper / Lower', 5: 'Push / Pull / Legs / Upper / Lower', 6: 'Push / Pull / Legs',
 };
 
-// ---------- pure helpers ----------
+// pure helpers
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const pad = (n) => (n < 10 ? '0' + n : String(n));
 // live clock: 4:05 under an hour, 1:02:09 after (the old h/m format looked frozen for the first minute)
@@ -1534,7 +1534,7 @@ export default function App() {
     },
   );
 
-  // ----- account, saving, server -----
+  // account, saving, server
   const applyState = (st) => {
     setProfile(st.profile); setWeeks(st.weeks); setTodayIdx(st.todayIdx); setStreak(st.streak);
     const same = st.mealsDate === todayKey();
@@ -1615,7 +1615,7 @@ export default function App() {
   const removeFood = (id) => setMeals((m) => m.filter((x) => x.id !== id));
   const setAi = (i, ai) => updateToday((d) => ({ ...d, ex: d.ex.map((e, k) => (k === i ? { ...e, ai } : e)) }));
 
-  // ----- app logic -----
+  // app logic
   const startApp = (p) => {
     setProfile(p);
     setWeeks(seedWeeks(p));
@@ -1698,7 +1698,7 @@ export default function App() {
     }
   };
 
-  // ----- layout -----
+  // layout
   const barW = width - 24;
   const tabW = (barW - 16) / PAGES.length;
   const indicatorX = scrollX.interpolate({

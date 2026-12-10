@@ -1,28 +1,10 @@
-"""
-AI Gym Assistant - backend (Python, standard library + scikit-learn).
-
-What it does
-  POST /api/register  {email, password, name}   create account, returns a token
-  POST /api/login     {email, password}         returns a token
-  GET  /api/state                               load the saved app data of this user   (Bearer token)
-  PUT  /api/state     {...}                     save the app data of this user         (Bearer token)
-  POST /api/recommend {...}                     next-weight advice for one exercise
-  GET  /api/foods?q=beans                       search the food table
-  GET  /api/exercises                           exercise catalogue
-  GET  /api/health                              status of the server and the model
-
-Recommendation = 3 layers
-  1. rule baseline (double progression)          always available (also the offline fallback in the app)
-  2. AI coach: random forest trained on REAL workout logs of 7 lifters (ml/real_data/).
-     The app sends this user's own history for the exercise; coach_features.py turns it into
-     the same 21 numbers the model was trained on (reps vs usual, sessions at this weight, ...).
-  3. Groq LLM, guarded                           optional, only rewrites the explanation sentence.
-     The weight and the action always come from code (steps are limited), never from the LLM.
-
-Run:  python server.py        (default http://0.0.0.0:8000)
-Data is stored in gym.db (SQLite) next to this file. Passwords are stored as PBKDF2 hashes.
-Training data: real public workout logs (see ml/real_data/SOURCES.md). Food values are approximate.
-"""
+# AI Gym Assistant - backend
+# Refik Saliji, SEEU, Intro to AI
+#
+# Run: python server.py  ->  http://localhost:8000
+# The app calls POST /api/recommend with the workout history,
+# and the random forest (trained on real logs, see ml/real_data) decides
+# increase / hold / decrease. Other routes: login, register, state, foods, exercises, health.
 import csv
 import hashlib
 import hmac
@@ -57,7 +39,7 @@ MAX_STEP_KG = 5.0          # guard: advice never moves more than this in one ste
 
 
 def load_env():
-    """Tiny .env reader (no extra package). Keys never go in the code."""
+    # read backend/.env (the Groq key stays there, not in the code)
     for path in (os.path.join(HERE, ".env"), os.path.join(HERE, "..", ".env")):
         if os.path.exists(path):
             for line in open(path, encoding="utf-8"):
@@ -69,7 +51,7 @@ def load_env():
 
 load_env()
 
-# ------------------------------------------------------------------ data tables
+# DATA tables
 def read_csv(name):
     for base in (os.path.join(HERE, "data"), os.path.join(HERE, "..", "data")):
         p = os.path.join(base, name)
@@ -82,7 +64,7 @@ EXERCISES = read_csv("exercise_catalogue.csv")
 FOODS = read_csv("foods.csv")
 EX_BY_NAME = {e["exercise"]: e for e in EXERCISES}
 
-# ------------------------------------------------------------------ model
+# MODEL
 # The coach model is trained on REAL workout logs of 7 lifters (Kaggle + GitHub exports) by
 # ml/real_data/train_real_coach.py. Features come from coach_features.py, the SAME file the
 # training uses, so the app's history is turned into numbers exactly like the training data.
@@ -96,8 +78,7 @@ EXAMPLES_PATH = os.path.join(HERE, "..", "ml", "real_data", "output", "real_exam
 
 
 def load_model():
-    """Load the real-data coach. If the saved file cannot be read (for example another
-    scikit-learn version), retrain the same model from real_examples.csv (a few seconds)."""
+    # load the trained model, if it fails retrain it from real_examples.csv
     global MODEL, MODEL_INFO
     try:
         import joblib
@@ -133,7 +114,7 @@ def load_model():
 
 load_model()
 
-# ------------------------------------------------------------------ database
+# DATABASE
 def db():
     con = sqlite3.connect(DB_PATH)
     con.row_factory = sqlite3.Row
@@ -166,9 +147,9 @@ def user_from_token(handler):
     return r
 
 
-# ------------------------------------------------------------------ recommendation
+# RECOMMENDATION
 def rule_action(reps, rep_min, rep_max):
-    """Double progression: every set at the top of the range -> increase; a set below the bottom -> decrease."""
+    # simple rule: all sets at top reps -> go up, a set below range -> go down
     if not reps:
         return "hold", "No sets logged yet."
     if min(reps) >= rep_max:
@@ -179,8 +160,7 @@ def rule_action(reps, rep_min, rep_max):
 
 
 def clean_history(raw, limit=40):
-    """History sent by the app for ONE exercise: [{day, weight, reps:[...], sets_total}], oldest first.
-    Bad rows are skipped, so a broken entry can never crash the advice."""
+    # history for one exercise from the app, oldest first. skip bad rows
     out = []
     for h in (raw or [])[-limit:]:
         try:
@@ -201,7 +181,7 @@ def _kg(x):
 
 
 def coach_reason(ex, sessions, action, conf, new_w):
-    """Coach-style explanation that quotes the lifter's OWN history (what the model looked at)."""
+    # the sentence shown in the app, uses the user's own numbers
     cur, prev = sessions[-1], sessions[:-1]
     r = round(sum(cur["reps"]) / len(cur["reps"]))
     parts = []
@@ -300,7 +280,7 @@ def recommend(body):
 
 
 def explain_with_groq(ex, weight, reps, action, new_w, why):
-    """Optional. The LLM only phrases the advice; it cannot change the action or the weight."""
+    # optional: groq only rewrites the sentence, never the weight
     key = os.environ.get("GROQ_API_KEY", "").strip()
     if not key:
         return None
@@ -321,7 +301,7 @@ def explain_with_groq(ex, weight, reps, action, new_w, why):
 
 
 def print_decision(body, out):
-    """Prints what the AI did for one request, so it can be shown live in the backend window."""
+    # print each decision in the backend window (for the demo)
     try:
         c = out.get("coach") or {}
         bar = "-" * 72
@@ -356,7 +336,7 @@ def lan_ip():
         return None
 
 
-# ------------------------------------------------------------------ http
+# HTTP
 class Handler(BaseHTTPRequestHandler):
     server_version = "GymAI/1.0"
 
