@@ -39,6 +39,10 @@ so I switched to real data.
 
 ## How to run it (Windows)
 
+Easiest: double-click `START_DEMO.bat` (starts the backend and the app, opens Chrome). `STOP_ALL.bat` stops both.
+
+Or step by step:
+
 1. `Start_Backend.bat` (keep the window open, it shows every AI decision)
 2. Check http://localhost:8000/api/health
 3. `app/RUN_APP.bat` opens the app in the browser
