@@ -1,134 +1,137 @@
-<<<<<<< HEAD
 # AI Gym Assistant
 
-A workout app that tells you whether to **increase, hold or decrease** the weight next session, using a model trained on real lifting logs.
+[![CI](https://github.com/Refus24/AI-GYM-ASSISTANT/actions/workflows/ci.yml/badge.svg)](https://github.com/Refus24/AI-GYM-ASSISTANT/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.13-blue)
+![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58-000020)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-Built for *Introduction to Artificial Intelligence* at South East European University (Prof. Azir Aliu).
-Refik Saliji, 132024.
+A workout app that decides whether to **increase, hold or decrease** the weight of an exercise next session.
+The decision comes from a random forest trained on **real training logs of 7 lifters** and is checked by explicit
+safety rules. It reads the user's own history for that exercise and explains its advice with the user's own numbers.
+
+Refik Saliji (132024) · *Introduction to Artificial Intelligence* · South East European University · Prof. Azir Aliu
 
 <p>
-  <img src="docs/screenshots/screen_07_ai_after_sets.png" width="230">
-  <img src="docs/screenshots/21_ai_coach_banner.png" width="230">
-  <img src="docs/screenshots/screen_08_Progress.png" width="230">
+  <img src="docs/screenshots/screen_06_workout.png" width="220">
+  <img src="docs/screenshots/screen_07_ai_after_sets.png" width="220">
+  <img src="docs/screenshots/screen_08_Progress.png" width="220">
 </p>
+
+## Download
+
+**Windows:** download `AI-Gym-Assistant.exe` from the [latest release](https://github.com/Refus24/AI-GYM-ASSISTANT/releases/latest)
+and double-click it. The app opens in your browser and the AI runs on your own computer; nothing needs to be installed.
+Your data is saved in `%APPDATA%\AI Gym Assistant`.
+
+## Results
+
+Every lifter is tested on a model that never saw them (leave-one-lifter-out). The model's settings are also chosen
+without the test lifter (nested selection over 5 decision trees, 2 random forests and gradient boosting).
+
+| Method | Accuracy | Macro-F1 |
+|---|---|---|
+| **AI coach (random forest, 200 trees)** | **51.2 %** | **0.500** |
+| Personal double progression (best rule) | 44.2 % | 0.369 |
+| Rule from the proposal (8+ reps → increase) | 39.0 % | 0.285 |
+| Always hold | 45.7 % | 0.209 |
+
+- Better than the best rule on 6 of 7 lifters (one tie). 95 % bootstrap CI of the macro-F1 gain: **+0.106 to +0.155**.
+- When the model is at least 60 % sure it is right 70 % of the time; under 40 % it is right 37 % of the time,
+  so in that case the app keeps the weight (guard G3).
+- On the synthetic data of weeks 2–4 the same pipeline reaches 0.75 macro-F1. That is not a better result:
+  the simulated lifters follow the rules that generated them, which is why the project moved to real data.
+
+Full log, per-lifter table, confusion matrix and figures: [`ml/output/real/`](ml/output/real/) ·
+step-by-step notebook with outputs: [`ml/AI_Gym_Walkthrough.ipynb`](ml/AI_Gym_Walkthrough.ipynb)
+
+<img src="ml/output/real/results.png" width="640">
 
 ## How it works
 
 ```
-App (React Native / Expo)  ──POST /api/recommend──►  Backend (Python)  ──►  Random forest (scikit-learn)
-       localhost:8081            your sets + history        localhost:8000          backend/model/coach_model_real.joblib
+App (React Native / Expo) ──POST /api/recommend──► backend (Python) ──► gymcoach: features → random forest → guards
+   today's sets + history                            routes → validation → inference          G1 G2 G3, one step max
 ```
 
-1. You finish all sets of an exercise. The app sends today's sets and your history for that exercise.
-2. `backend/coach_features.py` turns the history into 21 numbers (reps vs your usual, sessions at this weight, days since last time, ...).
-3. The random forest predicts increase / hold / decrease with a probability.
-4. Safety rules check it: no increase after a missed set, hold when the model is unsure (< 40%), max one weight step.
-5. The app shows the next weight and a reason that quotes your own numbers.
+1. When the last set of an exercise is ticked, the app sends today's sets and the user's history for that exercise.
+2. `gymcoach/features.py` turns the history into 21 numbers (reps compared to the user's usual, sessions at this
+   weight, last weight change, estimated 1RM compared to recent sessions, …) plus the equipment type.
+3. The random forest gives probabilities for decrease / hold / increase.
+4. Safety rules in `gymcoach/guards.py`: **G1** no increase after a missed set, **G2** no cut after a complete session
+   at the usual reps, **G3** keep the weight when the model is under 40 % sure; the weight moves one equipment step at most.
+5. The app shows the next weight and a sentence that quotes the user's last sessions.
+   An optional language model (Groq) can reword that sentence but can never change the action or the weight.
 
-If the backend is off, the app falls back to a simple rule (double progression).
+Without the backend the app still works offline with the double-progression rule. Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+design decisions and their reasons: [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Data
 
-Real workout logs from **7 lifters**, exported from the Strong and Hevy apps and published on Kaggle and GitHub.
-Sources and licenses: [`ml/real_data/SOURCES.md`](ml/real_data/SOURCES.md).
+Public Strong and Hevy exports of 7 lifters from Kaggle (6) and GitHub (1); links and licenses in
+[`ml/real_data/SOURCES.md`](ml/real_data/SOURCES.md).
 
-| Step | Result |
+28,690 working sets → 8,592 exercise sessions → **7,032 training examples**. The label of each example is what
+that lifter actually did the next time (hold 45.7 %, increase 33.7 %, decrease 20.6 %).
+
+## Run it from source
+
+Requirements: Python 3.11+ and Node.js 20+.
+
+```bash
+git clone https://github.com/Refus24/AI-GYM-ASSISTANT.git
+cd AI-GYM-ASSISTANT
+python run.py setup     # .venv + pinned Python packages + npm packages
+python run.py           # backend on :8000 and the app on :8081
+```
+
+| Command | What it does |
 |---|---|
-| Raw sets | 28,690 |
-| Sessions | 8,592 |
-| Training examples (one per exercise, per session) | 7,032 |
-| Label | what the lifter actually did next session: hold 45.7%, increase 33.7%, decrease 20.6% |
+| `python run.py backend` | Backend only. Check http://localhost:8000/api/health |
+| `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
+| `python run.py test` | 101 tests (pytest) |
+| `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
+| `python run.py build` | Build the web app; `python run.py backend` then serves app + API from one port |
+| `python run.py package` | Build the single-file desktop app |
+| `python run.py catalogue` | Regenerate the app's catalogue after editing `data/catalogue/*.csv` |
 
-Cleaning: [`ml/real_data/prepare_real_data.py`](ml/real_data/prepare_real_data.py)
+The ML pipeline also runs directly: `python ml/pipeline.py --dataset real|synthetic [--steps prepare,train,guards]`.
 
-## Training and results
-
-Training: [`ml/real_data/train_real_coach.py`](ml/real_data/train_real_coach.py) · Log: [`ml/real_data/output/training_log.txt`](ml/real_data/output/training_log.txt)
-
-Evaluation is **leave-one-lifter-out**: train on 6 people, test on the 7th, repeat for all 7.
-The model settings are chosen only on the 6 training people each time (5 decision trees, 2 random forests and gradient boosting were compared).
-
-| Method | Accuracy | Macro-F1 |
-|---|---|---|
-| **AI coach (random forest, 200 trees)** | **51.2%** | **0.50** |
-| Personal double progression (best rule) | 44.2% | 0.37 |
-| Rule from my proposal (8+ reps → increase) | 39.0% | 0.29 |
-| Always hold | 45.7% | 0.21 |
-
-The model is better than the best rule on 6 of the 7 lifters (one tie). When it is 60%+ sure, it is right about 70% of the time.
-
-<img src="ml/real_data/output/real_results.png" width="620">
-
-The whole process step by step, with the output of every step: [`ml/AI_Gym_Walkthrough.ipynb`](ml/AI_Gym_Walkthrough.ipynb)
-
-> Weeks 2–4 used generated data and reached 96.5%, but only because the model learned the rules I used to generate it. That is why I moved to real data. The old files are kept in `ml/archive_weeks2-4_synthetic/`.
-
-## Installation
-
-**Prerequisites:** Windows, Python 3.10+, Node.js 18+
-
-**Steps**
-
-```bash
-git clone https://github.com/<your-username>/AI-Gym-Assistant.git
-cd AI-Gym-Assistant
-```
-
-Then double-click `START_DEMO.bat`. It starts the backend and the app and opens the browser. `STOP_ALL.bat` stops both.
-The first start installs the Python and Node packages.
-
-Manual start:
-
-```bash
-# backend
-cd backend
-pip install -r requirements.txt
-python server.py            # http://localhost:8000/api/health
-
-# app (second terminal)
-cd app
-npm install
-npx expo start --web        # http://localhost:8081
-```
-
-**Optional:** the Groq API key (only rewrites the explanation sentence, never the weight) goes in `backend/.env`.
-Copy `backend/.env.example` to `backend/.env` and paste the key. `.env` is in `.gitignore`.
-
-**Tests**
-
-```bash
-python tests/run_tests.py   # 31 tests
-```
-
-## Features
-
-- 🏋️ Workout plans by level and split, set logging, rest timer
-- 🤖 Next-weight advice from a model trained on real data, with a reason based on your own history
-- 🛡️ Safety rules on top of the model, and an offline fallback rule
-- 🍽️ Nutrition tracking with 177 foods and daily targets
-- 📈 Progress charts
-- 🔐 Accounts with hashed passwords (PBKDF2), data saved in SQLite
+The Groq key is optional. Copy `backend/.env.example` to `backend/.env` and paste the key; `.env` is never committed.
 
 ## Project structure
 
 ```
-app/        React Native (Expo) app
-backend/    Python server, feature code and the trained model
-ml/         real data, training scripts, notebook (old synthetic work in archive_weeks2-4_synthetic/)
-  real_data/  real logs, scripts and outputs (log, tables, charts)
-tests/      31 backend tests
-docs/       screenshots, figures, architecture
-scripts/    helper .bat files (phone / QR, firewall, VS Code, notebook)
+gymcoach/        shared core: features, safety rules, model definition, settings, catalogue
+backend/         HTTP API: routes, validation, inference, database, optional LLM
+ml/              one pipeline for both datasets
+  datasets/        real (7 lifters), synthetic (weeks 2-4), common steps
+  training.py      model selection, evaluation, report, figures
+  real_data/       raw CSV exports + SOURCES.md
+  output/          logs, tables and figures of each run
+app/             React Native (Expo SDK 58)
+  src/screens/     Workout, Progress, Nutrition, Profile, Auth, Onboarding, Splash
+  src/components/  reusable UI, charts
+  src/domain/      plans, statistics, the history sent to the coach
+  src/services/    backend client, offline storage
+  src/data/        catalogue.js (generated from data/catalogue/)
+data/catalogue/  exercises, foods, split templates: the only copy
+desktop/         single-file desktop build (PyInstaller)
+tests/           pytest: features, guards, validation, API, pipeline, catalogue
+.github/         CI on every push; a release builds the Windows download
 ```
+
+## Limits
+
+- 7 lifters is a small sample, and they are app users who chose to publish their logs.
+- The label is what lifters did, not what an expert coach would advise.
+- The logs have no body weight, age or effort ratings, so the model does not use them.
+- Training advice only, not medical advice. Food values are approximate.
 
 ## AI use
 
-I used AI tools (Claude) to help write and check parts of the code and documents. The project idea, decisions and testing are mine.
+I used AI assistants (Claude) to help write and review parts of the code and the documents.
+The project idea, the decisions, the data choice and the evaluation are mine.
 
 ## License
 
 MIT, see [`LICENSE`](LICENSE). The datasets keep their own licenses (see `ml/real_data/SOURCES.md`).
-=======
-# AI-GYM-ASSISTANT
-AI, gym app to help you with training 
->>>>>>> a068f7ac3efb00dc7035bea0a736912cfb5e5a5b
