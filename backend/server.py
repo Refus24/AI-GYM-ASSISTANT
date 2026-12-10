@@ -37,6 +37,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# If someone starts server.py with a Python that lacks the AI libraries (for example by
+# double-clicking it or pressing Run in VS Code), restart it with the project's own Python
+# in backend/.venv, so the real-data AI coach always loads.
+try:
+    import joblib  # noqa: F401
+    import sklearn  # noqa: F401
+except Exception:
+    _venv = os.path.join(HERE, ".venv", "Scripts" if os.name == "nt" else "bin", "python.exe" if os.name == "nt" else "python")
+    if os.path.exists(_venv) and os.path.abspath(sys.executable).lower() != os.path.abspath(_venv).lower() and not os.environ.get("GYM_NO_REEXEC"):
+        import subprocess
+        os.environ["GYM_NO_REEXEC"] = "1"
+        print("This Python has no scikit-learn/joblib; restarting with", _venv)
+        sys.exit(subprocess.call([_venv, os.path.abspath(__file__)] + sys.argv[1:]))
 DB_PATH = os.environ.get("GYM_DB") or os.path.join(HERE, "gym.db")
 PORT = int(os.environ.get("PORT", "8000"))
 MAX_STEP_KG = 5.0          # guard: advice never moves more than this in one step
