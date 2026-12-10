@@ -1,7 +1,21 @@
 # AI Gym Assistant
 
+![Python](https://img.shields.io/badge/Python-3-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-random%20forest-orange) ![React Native](https://img.shields.io/badge/React%20Native-Expo-61dafb) ![Data](https://img.shields.io/badge/data-7%20real%20lifters-green)
+
 My project for Introduction to Artificial Intelligence (SEEU, Prof. Azir Aliu).
 Refik Saliji, 132024.
+
+<p>
+  <img src="docs/screenshots/21_ai_coach_banner.png" width="260">
+  <img src="ml/real_data/output/real_results.png" width="520">
+</p>
+
+| Method (tested on people the model never saw) | Accuracy | Macro-F1 |
+|---|---|---|
+| **AI coach (random forest)** | **51.2%** | **0.50** |
+| Best simple rule (double progression) | 44.2% | 0.37 |
+| Rule from my proposal (8+ reps) | 39.0% | 0.29 |
+| Always keep the same weight | 45.7% | 0.21 |
 
 ## What it does
 
@@ -64,3 +78,20 @@ Needs Python 3 and Node.js. The first start installs the packages.
 I used Claude (AI assistant) to help with parts of the code and documents. The model inside the app is
 the random forest described above. Groq is optional and only rewrites the explanation sentence.
 This is advice only, not medical advice.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/screen_06_workout.png" width="230">
+  <img src="docs/screenshots/screen_07_ai_after_sets.png" width="230">
+  <img src="docs/screenshots/screen_08_Progress.png" width="230">
+</p>
+
+What the model looks at most:
+
+<img src="ml/real_data/output/feature_importance_real.png" width="560">
+
+## API key
+
+The Groq key (optional, only rewrites the explanation sentence) goes in `backend/.env`.
+Copy `backend/.env.example` to `.env` and paste the key. `.env` is in `.gitignore`, so it never goes to GitHub.
