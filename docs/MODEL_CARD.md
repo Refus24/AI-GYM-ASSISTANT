@@ -28,7 +28,7 @@ Only sessions up to today are read (a test checks that later sessions cannot cha
 ## Evaluation
 
 Leave-one-lifter-out: each lifter is predicted by a model trained on the other six. Settings are chosen inside each fold
-on the training lifters only (5 trees, 2 forests, gradient boosting compared). The forest won in every fold.
+on the training lifters only (5 trees, 2 forests, gradient boosting compared). A random forest won in every fold (depth 10 in five folds, depth 6 in two).
 
 | Method | Accuracy | Macro-F1 |
 |---|---|---|
