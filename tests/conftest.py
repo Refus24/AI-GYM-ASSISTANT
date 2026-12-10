@@ -51,7 +51,11 @@ class Client:
 
 
 @pytest.fixture(scope="session")
-def client():
+def client(tmp_path_factory):
+    # tests must not depend on whether the app's web build exists on this machine
+    from backend import routes
+
+    routes.WEB_DIR = tmp_path_factory.mktemp("no-web-build")
     db.init_db()
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
