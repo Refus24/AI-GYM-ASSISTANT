@@ -1,13 +1,13 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { Animated, Easing, Text, View, useAnimatedValue } from 'react-native';
 import { USE_NATIVE_DRIVER } from '../components/animation';
 import { styles } from '../styles';
 
 // Animated title card shown while the saved data loads.
 
 export function Splash({ onDone }) {
-  const anim = useRef(new Animated.Value(0)).current;
-  const out = useRef(new Animated.Value(1)).current;
+  const anim = useAnimatedValue(0);
+  const out = useAnimatedValue(1);
   useEffect(() => {
     Animated.sequence([
       Animated.timing(anim, {
@@ -19,7 +19,8 @@ export function Splash({ onDone }) {
       Animated.delay(900),
       Animated.timing(out, { toValue: 0, duration: 450, useNativeDriver: USE_NATIVE_DRIVER }),
     ]).start(() => onDone());
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- plays once when the app opens
+  }, [anim, out]);
   return (
     <Animated.View style={[styles.splash, { opacity: out }]} pointerEvents="none">
       <Animated.View

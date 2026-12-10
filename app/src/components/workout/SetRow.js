@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { Animated, Text, View, useAnimatedValue } from 'react-native';
 import { STEP } from '../../constants';
 import { styles } from '../../styles';
 import { colors } from '../../theme';
@@ -8,14 +8,14 @@ import { PressableScale } from '../animation';
 import { CheckBox } from '../CheckBox';
 
 export function SetRow({ index, row, reps, step = STEP, onChange, onReps }) {
-  const doneAnim = useRef(new Animated.Value(row.done ? 1 : 0)).current;
+  const doneAnim = useAnimatedValue(row.done ? 1 : 0);
   useEffect(() => {
     Animated.timing(doneAnim, {
       toValue: row.done ? 1 : 0,
       duration: 240,
       useNativeDriver: false,
     }).start();
-  }, [row.done]);
+  }, [row.done, doneAnim]);
   const bump = (d) => onChange({ ...row, kg: Math.max(0, Math.round((row.kg + d) * 10) / 10) });
   return (
     <Animated.View

@@ -6,7 +6,7 @@
  * and the backend client and offline storage in src/services/api.js.
  * Swipe between Workout, Progress, Nutrition and Profile.
  */
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Keyboard,
@@ -16,6 +16,7 @@ import {
   StatusBar,
   Text,
   View,
+  useAnimatedValue,
   useWindowDimensions,
 } from 'react-native';
 import { USE_NATIVE_DRIVER } from './src/components/animation';
@@ -56,7 +57,7 @@ if (Platform.OS === 'web' && typeof document !== 'undefined') {
 export default function App() {
   const { width: windowWidth } = useWindowDimensions();
   const width = Platform.OS === 'web' ? Math.min(windowWidth, 460) : windowWidth; // phone-width column when opened in a browser
-  const scrollX = useRef(new Animated.Value(0)).current;
+  const scrollX = useAnimatedValue(0);
   const pager = useRef(null);
   const pageRef = useRef(0);
   const [page, setPage] = useState(0);
@@ -107,16 +108,23 @@ export default function App() {
     [width],
   );
 
-  const onScroll = Animated.event([{ nativeEvent: { contentOffset: { x: scrollX } } }], {
-    useNativeDriver: USE_NATIVE_DRIVER,
-    listener: (e) => {
-      const pageIndex = Math.round(e.nativeEvent.contentOffset.x / width);
-      if (pageIndex !== pageRef.current && pageIndex >= 0 && pageIndex < PAGES.length) {
-        pageRef.current = pageIndex;
-        setPage(pageIndex);
-      }
-    },
-  });
+  // Created once per page width. The listener reads pageRef only while the user swipes, not
+  // during render; the lint rule cannot see that through Animated.event.
+  const onScroll = useMemo(
+    () =>
+      // eslint-disable-next-line react-hooks/refs
+      Animated.event([{ nativeEvent: { contentOffset: { x: scrollX } } }], {
+        useNativeDriver: USE_NATIVE_DRIVER,
+        listener: (e) => {
+          const pageIndex = Math.round(e.nativeEvent.contentOffset.x / width);
+          if (pageIndex !== pageRef.current && pageIndex >= 0 && pageIndex < PAGES.length) {
+            pageRef.current = pageIndex;
+            setPage(pageIndex);
+          }
+        },
+      }),
+    [scrollX, width],
+  );
 
   // account, saving, server
   const applyState = (st) => {
@@ -165,6 +173,7 @@ export default function App() {
       }
       setBoot(false);
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once at start-up
   }, []);
   const handleAuth = async (mode, { email, password, name }) => {
     const cleanEmail = email.trim().toLowerCase();
@@ -427,14 +436,14 @@ export default function App() {
     outputRange: [0, tabW * (PAGES.length - 1)],
     extrapolate: 'clamp',
   });
-  const kbAnim = useRef(new Animated.Value(0)).current;
+  const kbAnim = useAnimatedValue(0);
   useEffect(() => {
     Animated.timing(kbAnim, {
       toValue: keyboardOpen ? 1 : 0,
       duration: 180,
       useNativeDriver: USE_NATIVE_DRIVER,
     }).start();
-  }, [keyboardOpen]);
+  }, [keyboardOpen, kbAnim]);
 
   const ready = !!weeks && !!profile;
   const letter = ready ? profile.name.charAt(0).toUpperCase() || 'R' : 'R';

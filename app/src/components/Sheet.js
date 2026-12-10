@@ -1,11 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, View, useWindowDimensions } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import {
+  Animated,
+  Easing,
+  Pressable,
+  View,
+  useAnimatedValue,
+  useWindowDimensions,
+} from 'react-native';
 import { styles } from '../styles';
 import { USE_NATIVE_DRIVER } from './animation';
 
 export function Sheet({ visible, onClose, children }) {
   const { height } = useWindowDimensions();
-  const slide = useRef(new Animated.Value(0)).current;
+  const slide = useAnimatedValue(0);
   const [mounted, setMounted] = useState(visible);
   if (visible && !mounted) setMounted(true);
   useEffect(() => {
@@ -25,7 +32,7 @@ export function Sheet({ visible, onClose, children }) {
         if (finished) setMounted(false);
       });
     }
-  }, [visible]);
+  }, [visible, slide]);
   if (!mounted) return null;
   return (
     <View style={styles.sheetRoot}>

@@ -1,12 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Animated, Pressable, Text, View, useAnimatedValue } from 'react-native';
 import { styles } from '../styles';
 import { USE_NATIVE_DRIVER } from './animation';
 
 export function Segmented({ options, value, onChange }) {
   const [width, setWidth] = useState(0);
   const idx = Math.max(0, options.indexOf(value));
-  const slide = useRef(new Animated.Value(0)).current;
+  const slide = useAnimatedValue(0);
   const segW = width / options.length;
   useEffect(() => {
     Animated.spring(slide, {
@@ -15,7 +15,7 @@ export function Segmented({ options, value, onChange }) {
       speed: 14,
       useNativeDriver: USE_NATIVE_DRIVER,
     }).start();
-  }, [idx, segW]);
+  }, [idx, segW, slide]);
   return (
     <View style={styles.segmented} onLayout={(e) => setWidth(e.nativeEvent.layout.width - 8)}>
       {width > 0 && (

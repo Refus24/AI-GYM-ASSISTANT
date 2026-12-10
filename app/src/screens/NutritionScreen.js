@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Pressable, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { Animated, Pressable, Text, View, useAnimatedValue } from 'react-native';
 import { USE_NATIVE_DRIVER, PressableScale, Reveal } from '../components/animation';
 import { MacroBar } from '../components/charts/MacroBar';
 import { Ring } from '../components/charts/Ring';
@@ -29,7 +29,7 @@ function nutritionTip(tipText, g, any) {
 }
 
 export function Nutrition({ active, dayName, letter, onAvatar, meals, goal, onOpen, onRemove }) {
-  const tip = useRef(new Animated.Value(0)).current;
+  const tip = useAnimatedValue(0);
   useEffect(() => {
     if (!active) return undefined;
     tip.setValue(0);
@@ -41,7 +41,7 @@ export function Nutrition({ active, dayName, letter, onAvatar, meals, goal, onOp
     });
     tween.start();
     return () => tween.stop();
-  }, [active]);
+  }, [active, tip]);
   const sum = (k) => meals.reduce((tween, m) => tween + m[k], 0);
   const NUT = { kcal: sum('kcal'), protein: sum('protein'), carbs: sum('carbs'), fat: sum('fat') };
   const tipText = nutritionTip(NUT, goal, meals.length > 0);

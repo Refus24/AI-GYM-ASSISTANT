@@ -91,6 +91,7 @@ export function Workout({
           });
         }
       });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ask the coach once when the last set of an exercise is ticked
   }, [allSetsDone, currentKg, current && current.name]);
 
   let banner;

@@ -1,14 +1,14 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Text } from 'react-native';
+import React, { useEffect } from 'react';
+import { Animated, Text, useAnimatedValue } from 'react-native';
 import { styles } from '../styles';
 import { colors } from '../theme';
 import { PressableScale } from './animation';
 
 export function CheckBox({ on, onPress, size = 44 }) {
-  const col = useRef(new Animated.Value(on ? 1 : 0)).current;
+  const col = useAnimatedValue(on ? 1 : 0);
   useEffect(() => {
     Animated.timing(col, { toValue: on ? 1 : 0, duration: 220, useNativeDriver: false }).start();
-  }, [on]);
+  }, [on, col]);
   return (
     <PressableScale onPress={onPress} to={0.86}>
       <Animated.View

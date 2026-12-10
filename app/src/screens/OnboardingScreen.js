@@ -1,5 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, ScrollView, Text, TextInput, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import {
+  Animated,
+  Easing,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  useAnimatedValue,
+} from 'react-native';
 import { USE_NATIVE_DRIVER, PressableScale } from '../components/animation';
 import { Pill } from '../components/Pill';
 import { BodyField } from '../components/profile/BodyField';
@@ -33,7 +41,7 @@ export function Onboarding({ onDone, name: initName }) {
     if (step < 2) setStep(step + 1);
     else onDone({ ...form, name: form.name.trim() });
   };
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useAnimatedValue(0);
   useEffect(() => {
     anim.setValue(0);
     Animated.timing(anim, {
@@ -42,7 +50,7 @@ export function Onboarding({ onDone, name: initName }) {
       easing: Easing.out(Easing.cubic),
       useNativeDriver: USE_NATIVE_DRIVER,
     }).start();
-  }, [step]);
+  }, [step, anim]);
   return (
     <View style={styles.onboarding}>
       <ScrollView

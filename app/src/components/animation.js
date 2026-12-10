@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, Pressable, Text } from 'react-native';
+import { Animated, Easing, Platform, Pressable, Text, useAnimatedValue } from 'react-native';
 import { Circle, Path } from 'react-native-svg';
 import { fmtInt } from '../utils/format';
 
@@ -27,7 +27,7 @@ export const AnimatedCircle = Animated.createAnimatedComponent(
 // Animation helpers shared by the screens.
 
 export function useTween(target, active, duration = 900, delay = 0) {
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useAnimatedValue(0);
   const was = useRef(false);
   useEffect(() => {
     if (!active) {
@@ -45,7 +45,8 @@ export function useTween(target, active, duration = 900, delay = 0) {
     });
     tween.start();
     return () => tween.stop();
-  }, [target, active]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restart only when the target or visibility changes
+  }, [target, active, anim]);
   return anim;
 }
 
@@ -55,7 +56,8 @@ export function CountUp({ value, active, style, prefix = '', suffix = '', format
   useEffect(() => {
     const id = anim.addListener(({ value: n }) => setTxt(format(n)));
     return () => anim.removeListener(id);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- subscribe once; format is a fixed function
+  }, [anim]);
   return (
     <Text style={style}>
       {prefix}
@@ -66,7 +68,7 @@ export function CountUp({ value, active, style, prefix = '', suffix = '', format
 }
 
 export function Reveal({ active, delay = 0, children, style }) {
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useAnimatedValue(0);
   useEffect(() => {
     if (!active) return undefined;
     anim.setValue(0);
@@ -79,7 +81,8 @@ export function Reveal({ active, delay = 0, children, style }) {
     });
     tween.start();
     return () => tween.stop();
-  }, [active]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- play again only when it becomes visible
+  }, [active, anim]);
   return (
     <Animated.View
       style={[
@@ -98,7 +101,7 @@ export function Reveal({ active, delay = 0, children, style }) {
 }
 
 export function usePop(trigger, from = 0.94) {
-  const pop = useRef(new Animated.Value(1)).current;
+  const pop = useAnimatedValue(1);
   const first = useRef(true);
   useEffect(() => {
     if (first.current) {
@@ -112,7 +115,8 @@ export function usePop(trigger, from = 0.94) {
       speed: 12,
       useNativeDriver: USE_NATIVE_DRIVER,
     }).start();
-  }, [trigger]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pop only when the trigger changes
+  }, [trigger, pop]);
   return pop;
 }
 
@@ -126,7 +130,7 @@ export function PressableScale({
   hitSlop,
   disabled,
 }) {
-  const scale = useRef(new Animated.Value(1)).current;
+  const scale = useAnimatedValue(1);
   const pin = () =>
     Animated.spring(scale, {
       toValue: to,
