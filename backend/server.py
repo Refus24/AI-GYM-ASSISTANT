@@ -377,7 +377,7 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = parse_qs(u.query)
         try:
-            if u.path == "/api/health":
+            if u.path in ("/", "/api/health"):
                 return self._send(200, {"ok": True, "model": MODEL_INFO, "groq": bool(os.environ.get("GROQ_API_KEY")),
                                         "foods": len(FOODS), "exercises": len(EXERCISES)})
             if u.path == "/api/foods":
