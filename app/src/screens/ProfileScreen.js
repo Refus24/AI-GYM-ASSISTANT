@@ -159,7 +159,7 @@ export function Profile({ active, profile, onChange, weeks, todayIdx, streak, se
         </PressableScale>
         {adv && (
           <>
-            <Text style={[s.hint, { textAlign: 'left', marginTop: 10 }]}>Backend address. It is found automatically; change it only if a phone cannot connect (use the PC's Wi-Fi IP, e.g. http://192.168.1.20:8000). Leave it empty to go back to automatic.</Text>
+            <Text style={[s.hint, { textAlign: 'left', marginTop: 10 }]}>{"Backend address. It is found automatically; change it only if a phone cannot connect (use the PC's Wi-Fi IP, e.g. http://192.168.1.20:8000). Leave it empty to go back to automatic."}</Text>
             <TextInput style={s.onbInput} value={url} onChangeText={setUrl} autoCapitalize="none" autoCorrect={false} placeholder={DEFAULT_API} placeholderTextColor="#3a4560" />
             <PressableScale onPress={() => onApiUrl(url)} style={[s.btnPrimary, { marginTop: 10, paddingVertical: 12 }]}><Text style={s.btnPrimaryTxt}>Test connection</Text></PressableScale>
           </>

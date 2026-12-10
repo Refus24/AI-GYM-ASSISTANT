@@ -14,22 +14,22 @@ const SPLIT_TYPES = {
 
 const LEVEL_IDX = { Beginner: 0, Intermediate: 1, Advanced: 2 };
 
-const ageFactor = (age) => Math.max(0.8, 1 - 0.005 * Math.max(0, (parseFloat(age) || 30) - 35));
+export const ageFactor = (age) => Math.max(0.8, 1 - 0.005 * Math.max(0, (parseFloat(age) || 30) - 35));
 
 export const nthOf = (splits, i) => splits.slice(0, i).filter((x) => x === splits[i]).length;
 
 // working weight = body weight x strength ratio of the level x sex factor x age factor, rounded to the machine step
-const startKg = (name, profile, level) => {
+export const startKg = (name, profile, level) => {
   const c = CATALOGUE[name];
   const lv = level || profile.level;
   const raw = (parseFloat(profile.weight) || 75) * c[3][LEVEL_IDX[lv]] * (profile.sex === 'Female' ? c[4] : 1) * ageFactor(profile.age);
   return Math.max(c[2], Math.round(raw / c[1]) * c[1]);
 };
 
-const repsFor = (name, level) => (CATALOGUE[name][6] === 'compound' ? [10, 8, 6][LEVEL_IDX[level]] : [12, 12, 10][LEVEL_IDX[level]]);
+export const repsFor = (name, level) => (CATALOGUE[name][6] === 'compound' ? [10, 8, 6][LEVEL_IDX[level]] : [12, 12, 10][LEVEL_IDX[level]]);
 
 // -> [{ name, reps, base (kg), step }]
-function templateFor(split, profile, nth) {
+export function templateFor(split, profile, nth) {
   if (split === 'Rest') return [];
   const types = SPLIT_TYPES[split][profile.level];
   const type = types[nth % types.length];

@@ -42,7 +42,7 @@ export function Nutrition({ active, dayName, letter, onAvatar, meals, goal, onOp
       </Reveal>
 
       <Reveal active={active} delay={180} style={s.card}>
-        <Text style={s.cardLab}>TODAY'S MEALS</Text>
+        <Text style={s.cardLab}>{"TODAY'S MEALS"}</Text>
         {MEAL_TYPES.map((type, ti) => {
           const items = meals.filter((m) => m.type === type);
           return (

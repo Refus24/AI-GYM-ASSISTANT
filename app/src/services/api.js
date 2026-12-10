@@ -5,9 +5,9 @@ import { Platform, NativeModules } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const store = {
-  get: async (k) => { try { const v = await AsyncStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
-  set: async (k, v) => { try { await AsyncStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
-  del: async (k) => { try { await AsyncStorage.removeItem(k); } catch (e) { /* ignore */ } },
+  get: async (k) => { try { const v = await AsyncStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } },
+  set: async (k, v) => { try { await AsyncStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } },
+  del: async (k) => { try { await AsyncStorage.removeItem(k); } catch { /* ignore */ } },
 };
 
 // Where is the Python backend? Found automatically, nothing to type:
@@ -24,7 +24,7 @@ function autoApi() {
     const url = (NativeModules && NativeModules.SourceCode && NativeModules.SourceCode.scriptURL) || '';
     const m = url.match(/^https?:\/\/([^/:]+)/);
     if (m && m[1] && m[1] !== 'localhost' && m[1] !== '127.0.0.1') return `http://${m[1]}:8000`;
-  } catch (e) { /* fall through */ }
+  } catch { /* fall through */ }
   return Platform.OS === 'android' ? 'http://10.0.2.2:8000' : 'http://localhost:8000';
 }
 export const DEFAULT_API = autoApi();
@@ -44,7 +44,7 @@ async function call(path, { method = 'GET', body, token, timeout = 5000 } = {}) 
     });
     const data = await res.json().catch(() => ({}));
     return { ok: res.ok, status: res.status, data };
-  } catch (e) {
+  } catch {
     return { ok: false, offline: true, data: {} };
   } finally {
     if (timer) clearTimeout(timer);

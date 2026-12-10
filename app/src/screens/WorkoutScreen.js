@@ -141,7 +141,7 @@ export function Workout({
             <Text style={s.btnGhostTxt}>Next day ›</Text>
           </PressableScale>
         </View>
-        <Text style={s.hint}>Demo: "Next day" moves the calendar forward. Skip a training day and the streak resets.</Text>
+        <Text style={s.hint}>{'Demo: "Next day" moves the calendar forward. Skip a training day and the streak resets.'}</Text>
       </Reveal>
     </>
   );

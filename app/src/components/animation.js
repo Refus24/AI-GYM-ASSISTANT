@@ -7,7 +7,12 @@ import { fmtInt } from '../utils/format';
 // the 'collapsable' prop that Animated adds (it would end up as an invalid DOM attribute).
 export const ND = Platform.OS !== 'web';
 
-const noCollapse = (Comp) => React.forwardRef(({ collapsable, ...props }, ref) => <Comp ref={ref} {...props} />);
+// react-native-svg on the web must not receive the 'collapsable' prop that Animated adds
+const noCollapse = (Comp) => {
+  const Wrapped = React.forwardRef(({ collapsable, ...props }, ref) => <Comp ref={ref} {...props} />);
+  Wrapped.displayName = `NoCollapse(${Comp.displayName || Comp.name || 'Component'})`;
+  return Wrapped;
+};
 
 export const AnimatedPath = Animated.createAnimatedComponent(Platform.OS === 'web' ? noCollapse(Path) : Path);
 

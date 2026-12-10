@@ -8,7 +8,8 @@ python run.py phone      start the app for Expo Go on a phone (same Wi-Fi or hot
 python run.py phone --tunnel   same, through a tunnel when the phone cannot see the PC
 python run.py build      build the web app; then `python run.py backend` serves app + API on :8000
 python run.py package    build the single-file desktop app (dist/AI-Gym-Assistant[.exe])
-python run.py test       run the test suite
+python run.py test       run the Python tests (pytest) and the app tests (Jest)
+python run.py lint       ruff + mypy for Python, ESLint for the app
 python run.py train      rebuild the real-data examples and retrain the model
 python run.py catalogue  regenerate app/src/data/catalogue.js from data/catalogue/*.csv
 """
@@ -123,11 +124,12 @@ COMMANDS = {
         sh([PY, "-m", "pip", "install", "--quiet", "pyinstaller==6.22.3"]),
         sh([PY, "-m", "PyInstaller", "desktop/ai-gym-assistant.spec", "--noconfirm"]),
     ),
-    "test": lambda: sh([PY, "-m", "pytest"]),
+    "test": lambda: (sh([PY, "-m", "pytest"]), sh([NPM, "test", "--", "--ci"], cwd=APP)),
     "lint": lambda: (
         sh([PY, "-m", "ruff", "check", "."]),
         sh([PY, "-m", "ruff", "format", "--check", "."]),
         sh([PY, "-m", "mypy"]),
+        sh([NPM, "run", "lint"], cwd=APP),
     ),
     "train": lambda: sh([PY, "ml/pipeline.py", "--dataset", "real"]),
     "catalogue": catalogue_js,

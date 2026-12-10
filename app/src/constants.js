@@ -11,16 +11,14 @@ export const DAY_SHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export const START_WEEK = 6;
 
-export const START_DAY = 3;
+export const START_DAY = 3; // Thursday, like the video
 
-// Thursday, like the video
 export const START_STREAK = 9;
 
 export const BENCH = 'Barbell Bench Press';
 
-export const BENCH_WEEKS = [70, 72.5, 75, 75, 77.5];
+export const BENCH_WEEKS = [70, 72.5, 75, 75, 77.5]; // bench kg of weeks 1..5 (week 6 = today's plan)
 
-// bench kg of weeks 1..5 (week 6 = today's plan)
 export const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 
 export const MEAL_COLOR = { Breakfast: C.orange, Lunch: C.lime, Dinner: '#a78bfa', Snack: C.cyan };

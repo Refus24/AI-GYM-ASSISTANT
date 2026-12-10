@@ -282,15 +282,15 @@ export default function App() {
 
   const screens = ready ? [
     <Workout
-      active={active(0)} day={today} dayName={DAY_NAMES[todayIdx]} weekNo={wk.n} profile={profile}
+      key="workout" active={active(0)} day={today} dayName={DAY_NAMES[todayIdx]} weekNo={wk.n} profile={profile}
       seconds={seconds} running={running} toggleTimer={() => setRunning((r) => !r)} setEx={setEx} onResetTimer={() => { setRunning(false); setSeconds(0); }}
       onTitle={() => setSheet(true)} onFinish={finish} onNext={nextDay} letter={letter} onAvatar={openProfile} streak={streak} onAi={setAi}
       weeks={weeks} todayIdx={todayIdx}
     />,
-    <Progress active={active(1)} weeks={weeks} todayIdx={todayIdx} streak={streak} letter={letter} onAvatar={openProfile} />,
-    <Nutrition active={active(2)} dayName={DAY_NAMES[todayIdx]} letter={letter} onAvatar={openProfile} meals={mealsDate === todayKey() ? meals : []} goal={goal} onOpen={setFoodSlot} onRemove={removeFood} />,
+    <Progress key="progress" active={active(1)} weeks={weeks} todayIdx={todayIdx} streak={streak} letter={letter} onAvatar={openProfile} />,
+    <Nutrition key="nutrition" active={active(2)} dayName={DAY_NAMES[todayIdx]} letter={letter} onAvatar={openProfile} meals={mealsDate === todayKey() ? meals : []} goal={goal} onOpen={setFoodSlot} onRemove={removeFood} />,
     <Profile
-      active={active(3)} profile={profile} onChange={changeProfile} weeks={weeks} todayIdx={todayIdx} streak={streak}
+      key="profile" active={active(3)} profile={profile} onChange={changeProfile} weeks={weeks} todayIdx={todayIdx} streak={streak}
       seconds={seconds} running={running} toggleTimer={() => setRunning((r) => !r)} onLogout={logout}
       nut={{ kcal: meals.reduce((a, m) => a + m.kcal, 0) }} goal={goal} account={session || {}} sync={sync} serverUp={serverUp} apiUrl={apiUrl} onApiUrl={saveApiUrl}
     />,

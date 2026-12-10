@@ -11,7 +11,6 @@ import { usePop } from '../animation';
 export function DayDetail({ week, idx, isCurrent, todayIdx }) {
   const d = week.days[idx];
   const st = dayStatus(week, idx, isCurrent, todayIdx);
-  const live = isCurrent && idx === todayIdx;
   const sets = daySets(d);
   const stColor = st === 'Done' ? C.lime : st === 'Missed' ? C.red : st === 'Today' ? C.lime : C.muted;
   const kcal = dayCalories(week.n, idx);
