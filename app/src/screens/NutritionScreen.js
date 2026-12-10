@@ -1,6 +1,11 @@
 import React, { useEffect } from 'react';
-import { Animated, Pressable, Text, View, useAnimatedValue } from 'react-native';
-import { USE_NATIVE_DRIVER, PressableScale, Reveal } from '../components/animation';
+import { Animated, Pressable, Text, View } from 'react-native';
+import {
+  PressableScale,
+  Reveal,
+  USE_NATIVE_DRIVER,
+  useAnimatedValue,
+} from '../components/animation';
 import { MacroBar } from '../components/charts/MacroBar';
 import { Ring } from '../components/charts/Ring';
 import { Header } from '../components/Header';

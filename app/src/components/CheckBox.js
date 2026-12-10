@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Animated, Text, useAnimatedValue } from 'react-native';
+import { Animated, Text } from 'react-native';
 import { styles } from '../styles';
 import { colors } from '../theme';
-import { PressableScale } from './animation';
+import { PressableScale, useAnimatedValue } from './animation';
 
 export function CheckBox({ on, onPress, size = 44 }) {
   const col = useAnimatedValue(on ? 1 : 0);

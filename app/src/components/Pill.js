@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Animated, Text, useAnimatedValue } from 'react-native';
+import { Animated, Text } from 'react-native';
 import { styles } from '../styles';
 import { colors } from '../theme';
-import { PressableScale } from './animation';
+import { PressableScale, useAnimatedValue } from './animation';
 
 export function Pill({ label, on, onPress, flex = true }) {
   const col = useAnimatedValue(on ? 1 : 0);

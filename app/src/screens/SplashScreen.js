@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { Animated, Easing, Text, View, useAnimatedValue } from 'react-native';
-import { USE_NATIVE_DRIVER } from '../components/animation';
+import { Animated, Easing, Text, View } from 'react-native';
+import { USE_NATIVE_DRIVER, useAnimatedValue } from '../components/animation';
 import { styles } from '../styles';
 
 // Animated title card shown while the saved data loads.

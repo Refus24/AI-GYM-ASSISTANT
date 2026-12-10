@@ -16,10 +16,9 @@ import {
   StatusBar,
   Text,
   View,
-  useAnimatedValue,
   useWindowDimensions,
 } from 'react-native';
-import { USE_NATIVE_DRIVER } from './src/components/animation';
+import { USE_NATIVE_DRIVER, useAnimatedValue } from './src/components/animation';
 import { FoodSheet } from './src/components/nutrition/FoodSheet';
 import { Toast } from './src/components/Toast';
 import { SplitSheet } from './src/components/workout/SplitSheet';

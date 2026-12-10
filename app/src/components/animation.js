@@ -1,11 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, Pressable, Text, useAnimatedValue } from 'react-native';
+import { Animated, Easing, Platform, Pressable, Text } from 'react-native';
 import { Circle, Path } from 'react-native-svg';
 import { fmtInt } from '../utils/format';
 
 // In the browser there is no native animation driver, and react-native-svg must not receive
 // the 'collapsable' prop that Animated adds (it would end up as an invalid DOM attribute).
 export const USE_NATIVE_DRIVER = Platform.OS !== 'web';
+
+// One Animated.Value per component, created on the first render and kept for its lifetime.
+// (React Native's own useAnimatedValue is not available in react-native-web.)
+export function useAnimatedValue(initial) {
+  const [value] = useState(() => new Animated.Value(initial));
+  return value;
+}
 
 // react-native-svg on the web must not receive the 'collapsable' prop that Animated adds
 const noCollapse = (Comp) => {

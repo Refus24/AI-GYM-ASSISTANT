@@ -1,14 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Animated,
-  Easing,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-  useAnimatedValue,
-} from 'react-native';
-import { USE_NATIVE_DRIVER, PressableScale } from '../components/animation';
+import { Animated, Easing, ScrollView, Text, TextInput, View } from 'react-native';
+import { PressableScale, USE_NATIVE_DRIVER, useAnimatedValue } from '../components/animation';
 import { Pill } from '../components/Pill';
 import { BodyField } from '../components/profile/BodyField';
 import { Segmented } from '../components/Segmented';

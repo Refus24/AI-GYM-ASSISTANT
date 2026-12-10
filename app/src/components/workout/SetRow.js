@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
-import { Animated, Text, View, useAnimatedValue } from 'react-native';
+import { Animated, Text, View } from 'react-native';
 import { STEP } from '../../constants';
 import { styles } from '../../styles';
 import { colors } from '../../theme';
 import { kgText } from '../../utils/format';
-import { PressableScale } from '../animation';
+import { PressableScale, useAnimatedValue } from '../animation';
 import { CheckBox } from '../CheckBox';
 
 export function SetRow({ index, row, reps, step = STEP, onChange, onReps }) {

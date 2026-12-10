@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import { Animated, Text, useAnimatedValue } from 'react-native';
+import { Animated, Text } from 'react-native';
 import { styles } from '../styles';
-import { USE_NATIVE_DRIVER } from './animation';
+import { USE_NATIVE_DRIVER, useAnimatedValue } from './animation';
 
 export function Toast({ toast }) {
   const slide = useAnimatedValue(0);

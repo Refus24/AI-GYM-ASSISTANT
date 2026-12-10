@@ -1,14 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Animated,
-  Easing,
-  Pressable,
-  View,
-  useAnimatedValue,
-  useWindowDimensions,
-} from 'react-native';
+import { Animated, Easing, Pressable, View, useWindowDimensions } from 'react-native';
 import { styles } from '../styles';
-import { USE_NATIVE_DRIVER } from './animation';
+import { USE_NATIVE_DRIVER, useAnimatedValue } from './animation';
 
 export function Sheet({ visible, onClose, children }) {
   const { height } = useWindowDimensions();
