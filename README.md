@@ -35,7 +35,8 @@ without the test lifter (nested selection over 5 decision trees, 2 random forest
 | Rule from the proposal (8+ reps → increase) | 39.0 % | 0.285 |
 | Always hold | 45.7 % | 0.209 |
 
-- Better than the best rule on 6 of 7 lifters (one tie). 95 % bootstrap CI of the macro-F1 gain: **+0.106 to +0.155**.
+- Better than the best rule on 6 of 7 lifters; on the smallest one (L4, 272 examples) both are about equal (0.33 vs 0.34).
+  95 % bootstrap CI of the macro-F1 gain: **+0.106 to +0.155**.
 - When the model is at least 60 % sure it is right 70 % of the time; under 40 % it is right 37 % of the time,
   so in that case the app keeps the weight (guard G3).
 - On the synthetic data of weeks 2–4 the same pipeline reaches 0.75 macro-F1. That is not a better result:
@@ -63,7 +64,7 @@ App (React Native / Expo) ──POST /api/recommend──► backend (Python) �
    An optional language model (Groq) can reword that sentence but can never change the action or the weight.
 
 Without the backend the app still works offline with the double-progression rule. Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
-design decisions and their reasons: [`docs/DESIGN.md`](docs/DESIGN.md).
+design decisions and their reasons: [`docs/DESIGN.md`](docs/DESIGN.md), model card: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), data card: [`docs/DATA_CARD.md`](docs/DATA_CARD.md).
 
 ## Data
 
@@ -88,7 +89,8 @@ python run.py           # backend on :8000 and the app on :8081
 |---|---|
 | `python run.py backend` | Backend only. Check http://localhost:8000/api/health |
 | `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
-| `python run.py test` | 101 tests (pytest) |
+| `python run.py test` | 101 Python tests (pytest) and 30 app tests (Jest) |
+| `python run.py lint` | ruff + mypy (Python), ESLint (app) |
 | `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
 | `python run.py build` | Build the web app; `python run.py backend` then serves app + API from one port |
 | `python run.py package` | Build the single-file desktop app |
@@ -117,7 +119,8 @@ app/             React Native (Expo SDK 58)
 data/catalogue/  exercises, foods, split templates: the only copy
 desktop/         single-file desktop build (PyInstaller)
 tests/           pytest: features, guards, validation, API, pipeline, catalogue
-.github/         CI on every push; a release builds the Windows download
+app/__tests__/   Jest: plan, history, statistics, storage, backend client, app render
+.github/         CI (lint, tests, builds) on every push; a release builds the Windows download
 ```
 
 ## Limits
