@@ -1,97 +1,129 @@
 # AI Gym Assistant
 
-![Python](https://img.shields.io/badge/Python-3-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-random%20forest-orange) ![React Native](https://img.shields.io/badge/React%20Native-Expo-61dafb) ![Data](https://img.shields.io/badge/data-7%20real%20lifters-green)
+A workout app that tells you whether to **increase, hold or decrease** the weight next session, using a model trained on real lifting logs.
 
-My project for Introduction to Artificial Intelligence (SEEU, Prof. Azir Aliu).
+Built for *Introduction to Artificial Intelligence* at South East European University (Prof. Azir Aliu).
 Refik Saliji, 132024.
 
 <p>
-  <img src="docs/screenshots/21_ai_coach_banner.png" width="260">
-  <img src="ml/real_data/output/real_results.png" width="520">
-</p>
-
-| Method (tested on people the model never saw) | Accuracy | Macro-F1 |
-|---|---|---|
-| **AI coach (random forest)** | **51.2%** | **0.50** |
-| Best simple rule (double progression) | 44.2% | 0.37 |
-| Rule from my proposal (8+ reps) | 39.0% | 0.29 |
-| Always keep the same weight | 45.7% | 0.21 |
-
-## What it does
-
-When you train alone you log your sets, but you still have to guess when to put more weight on the bar.
-This app decides it for you. After you finish all sets of an exercise, it tells you to **increase, hold or decrease**
-the weight next time, and why.
-
-The decision comes from a model I trained on **real workout logs of 7 people** (Strong and Hevy app exports
-from Kaggle and GitHub). Before deciding, the app sends your own history for that exercise, so the advice is based on you.
-
-## How it works
-
-1. The app (React Native with Expo) sends today's sets and your history to the backend: `POST /api/recommend`.
-2. The backend (Python) turns the history into 21 numbers with `backend/coach_features.py`.
-3. A random forest (scikit-learn) gives increase / hold / decrease with a probability.
-4. Some simple safety rules check it: no increase after a missed set, keep the weight if the model is unsure, max one step.
-5. The app shows the next weight and the reason.
-
-If the backend is off, the app still works with a simple rule.
-
-## The data and the model
-
-- Sources and licenses: `ml/real_data/SOURCES.md`
-- Cleaning: `ml/real_data/prepare_real_data.py` (28,690 sets → 7,032 decisions)
-- Training and testing: `ml/real_data/train_real_coach.py`
-- Results: `ml/real_data/output/` (log, tables, charts)
-- Step by step with charts: `ml/AI_Gym_Walkthrough.ipynb`
-
-I tested it by training on 6 people and testing on the 7th, for every person.
-The model gets macro-F1 0.50 (about 51% accuracy). The best simple rule gets 0.37 (44%).
-It is better on 6 of the 7 people. It is not perfect, because real people don't always follow a pattern.
-
-At first (weeks 2-4) I used generated data. That got 96.5%, but only because the model learned my own rules,
-so I switched to real data.
-
-## How to run it (Windows)
-
-Easiest: double-click `START_DEMO.bat` (starts the backend and the app, opens Chrome). `STOP_ALL.bat` stops both.
-
-Or step by step:
-
-1. `Start_Backend.bat` (keep the window open, it shows every AI decision)
-2. Check http://localhost:8000/api/health
-3. `app/RUN_APP.bat` opens the app in the browser
-4. Phone: `Start_Phone_QR.bat` and scan with Expo Go (same Wi-Fi or hotspot)
-5. Tests: `python tests/run_tests.py` (31 tests)
-
-Needs Python 3 and Node.js. The first start installs the packages.
-
-## Folders
-
-- `app/` the mobile app
-- `backend/` the Python server and the trained model
-- `ml/` data, training scripts, notebook
-- `tests/` tests
-- `docs/` screenshots and figures
-
-## Note
-
-I used Claude (AI assistant) to help with parts of the code and documents. The model inside the app is
-the random forest described above. Groq is optional and only rewrites the explanation sentence.
-This is advice only, not medical advice.
-
-## Screenshots
-
-<p>
-  <img src="docs/screenshots/screen_06_workout.png" width="230">
   <img src="docs/screenshots/screen_07_ai_after_sets.png" width="230">
+  <img src="docs/screenshots/21_ai_coach_banner.png" width="230">
   <img src="docs/screenshots/screen_08_Progress.png" width="230">
 </p>
 
-What the model looks at most:
+## How it works
 
-<img src="ml/real_data/output/feature_importance_real.png" width="560">
+```
+App (React Native / Expo)  ──POST /api/recommend──►  Backend (Python)  ──►  Random forest (scikit-learn)
+       localhost:8081            your sets + history        localhost:8000          backend/model/coach_model_real.joblib
+```
 
-## API key
+1. You finish all sets of an exercise. The app sends today's sets and your history for that exercise.
+2. `backend/coach_features.py` turns the history into 21 numbers (reps vs your usual, sessions at this weight, days since last time, ...).
+3. The random forest predicts increase / hold / decrease with a probability.
+4. Safety rules check it: no increase after a missed set, hold when the model is unsure (< 40%), max one weight step.
+5. The app shows the next weight and a reason that quotes your own numbers.
 
-The Groq key (optional, only rewrites the explanation sentence) goes in `backend/.env`.
-Copy `backend/.env.example` to `.env` and paste the key. `.env` is in `.gitignore`, so it never goes to GitHub.
+If the backend is off, the app falls back to a simple rule (double progression).
+
+## Data
+
+Real workout logs from **7 lifters**, exported from the Strong and Hevy apps and published on Kaggle and GitHub.
+Sources and licenses: [`ml/real_data/SOURCES.md`](ml/real_data/SOURCES.md).
+
+| Step | Result |
+|---|---|
+| Raw sets | 28,690 |
+| Sessions | 8,592 |
+| Training examples (one per exercise, per session) | 7,032 |
+| Label | what the lifter actually did next session: hold 45.7%, increase 33.7%, decrease 20.6% |
+
+Cleaning: [`ml/real_data/prepare_real_data.py`](ml/real_data/prepare_real_data.py)
+
+## Training and results
+
+Training: [`ml/real_data/train_real_coach.py`](ml/real_data/train_real_coach.py) · Log: [`ml/real_data/output/training_log.txt`](ml/real_data/output/training_log.txt)
+
+Evaluation is **leave-one-lifter-out**: train on 6 people, test on the 7th, repeat for all 7.
+The model settings are chosen only on the 6 training people each time (5 decision trees, 2 random forests and gradient boosting were compared).
+
+| Method | Accuracy | Macro-F1 |
+|---|---|---|
+| **AI coach (random forest, 200 trees)** | **51.2%** | **0.50** |
+| Personal double progression (best rule) | 44.2% | 0.37 |
+| Rule from my proposal (8+ reps → increase) | 39.0% | 0.29 |
+| Always hold | 45.7% | 0.21 |
+
+The model is better than the best rule on 6 of the 7 lifters (one tie). When it is 60%+ sure, it is right about 70% of the time.
+
+<img src="ml/real_data/output/real_results.png" width="620">
+
+The whole process step by step, with the output of every step: [`ml/AI_Gym_Walkthrough.ipynb`](ml/AI_Gym_Walkthrough.ipynb)
+
+> Weeks 2–4 used generated data and reached 96.5%, but only because the model learned the rules I used to generate it. That is why I moved to real data. The old notebook is kept in `ml/AI_Gym_Walkthrough_synthetic_weeks2-4.ipynb`.
+
+## Installation
+
+**Prerequisites:** Windows, Python 3.10+, Node.js 18+
+
+**Steps**
+
+```bash
+git clone https://github.com/<your-username>/AI-Gym-Assistant.git
+cd AI-Gym-Assistant
+```
+
+Then double-click `START_DEMO.bat`. It starts the backend and the app and opens the browser. `STOP_ALL.bat` stops both.
+The first start installs the Python and Node packages.
+
+Manual start:
+
+```bash
+# backend
+cd backend
+pip install -r requirements.txt
+python server.py            # http://localhost:8000/api/health
+
+# app (second terminal)
+cd app
+npm install
+npx expo start --web        # http://localhost:8081
+```
+
+**Optional:** the Groq API key (only rewrites the explanation sentence, never the weight) goes in `backend/.env`.
+Copy `backend/.env.example` to `backend/.env` and paste the key. `.env` is in `.gitignore`.
+
+**Tests**
+
+```bash
+python tests/run_tests.py   # 31 tests
+```
+
+## Features
+
+- 🏋️ Workout plans by level and split, set logging, rest timer
+- 🤖 Next-weight advice from a model trained on real data, with a reason based on your own history
+- 🛡️ Safety rules on top of the model, and an offline fallback rule
+- 🍽️ Nutrition tracking with 177 foods and daily targets
+- 📈 Progress charts
+- 🔐 Accounts with hashed passwords (PBKDF2), data saved in SQLite
+
+## Project structure
+
+```
+app/        React Native (Expo) app
+backend/    Python server, feature code and the trained model
+ml/         data, cleaning and training scripts, notebooks
+  real_data/  real logs, scripts and outputs (log, tables, charts)
+tests/      31 backend tests
+docs/       screenshots, figures, architecture
+scripts/    helper .bat files (phone / QR, firewall, VS Code, notebook)
+```
+
+## AI use
+
+I used AI tools (Claude) to help write and check parts of the code and documents. The project idea, decisions and testing are mine.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). The datasets keep their own licenses (see `ml/real_data/SOURCES.md`).

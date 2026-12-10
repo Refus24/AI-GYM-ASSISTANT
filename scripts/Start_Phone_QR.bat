@@ -1,6 +1,6 @@
 @echo off
 title AI Gym Assistant - phone (Expo Go)
-cd /d "%~dp0app"
+cd /d "%~dp0..\app"
 if not exist node_modules\expo\package.json (
   echo The app packages are not installed yet. Run app\RUN_APP.bat once first.
   pause
