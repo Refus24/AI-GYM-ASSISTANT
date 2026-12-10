@@ -1,0 +1,130 @@
+{
+  "dataset": "synthetic",
+  "seed": 42,
+  "examples": 107187,
+  "lifters": 400,
+  "test": "group-k-fold",
+  "final_model": "forest_d10",
+  "chosen_per_fold": [
+    [
+      "fold of 80 lifters",
+      "forest_d10",
+      null
+    ],
+    [
+      "fold of 80 lifters",
+      "forest_d10",
+      null
+    ],
+    [
+      "fold of 80 lifters",
+      "forest_d10",
+      null
+    ],
+    [
+      "fold of 80 lifters",
+      "forest_d10",
+      null
+    ],
+    [
+      "fold of 80 lifters",
+      "forest_d10",
+      null
+    ]
+  ],
+  "results": [
+    {
+      "method": "AI coach (chosen per fold)",
+      "accuracy": 0.7923,
+      "macro_f1": 0.752
+    },
+    {
+      "method": "tree_d3",
+      "accuracy": 0.4722,
+      "macro_f1": 0.5098
+    },
+    {
+      "method": "tree_d6",
+      "accuracy": 0.7722,
+      "macro_f1": 0.7187
+    },
+    {
+      "method": "forest_d10",
+      "accuracy": 0.7923,
+      "macro_f1": 0.752
+    },
+    {
+      "method": "baseline: always hold",
+      "accuracy": 0.6544,
+      "macro_f1": 0.2637
+    },
+    {
+      "method": "baseline: rule 8+ reps (proposal)",
+      "accuracy": 0.2854,
+      "macro_f1": 0.193
+    },
+    {
+      "method": "baseline: personal double progression",
+      "accuracy": 0.6663,
+      "macro_f1": 0.3944
+    }
+  ],
+  "per_class_tree": {
+    "decrease": {
+      "precision": 0.435,
+      "recall": 0.92,
+      "f1": 0.591,
+      "support": 12051
+    },
+    "hold": {
+      "precision": 0.932,
+      "recall": 0.761,
+      "f1": 0.838,
+      "support": 70140
+    },
+    "increase": {
+      "precision": 0.836,
+      "recall": 0.819,
+      "f1": 0.827,
+      "support": 24996
+    }
+  },
+  "confusion_tree": [
+    [
+      11081,
+      751,
+      219
+    ],
+    [
+      12956,
+      53377,
+      3807
+    ],
+    [
+      1415,
+      3118,
+      20463
+    ]
+  ],
+  "ci95": {
+    "tree_macro_f1": [
+      0.7491,
+      0.7553
+    ],
+    "rule_macro_f1": [
+      0.3917,
+      0.3966
+    ],
+    "tree_minus_rule": [
+      0.3541,
+      0.3616
+    ]
+  },
+  "lifters_where_tree_beats_rule": 392,
+  "label_share": {
+    "hold": 0.6544,
+    "increase": 0.2332,
+    "decrease": 0.1124
+  },
+  "runtime_seconds": 246.7
+}

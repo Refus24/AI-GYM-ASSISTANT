@@ -1,0 +1,24 @@
+Readable depth-3 tree (for explanation only; the app uses the final model: forest_d10)
+
+|--- weight_vs_best <= 0.98
+|   |--- days_since_last <= 5.50
+|   |   |--- sessions_at_weight <= 1.50
+|   |   |   |--- class: hold
+|   |   |--- sessions_at_weight >  1.50
+|   |   |   |--- class: increase
+|   |--- days_since_last >  5.50
+|   |   |--- hist_decrease_rate <= 0.21
+|   |   |   |--- class: increase
+|   |   |--- hist_decrease_rate >  0.21
+|   |   |   |--- class: increase
+|--- weight_vs_best >  0.98
+|   |--- reps_min <= 14.50
+|   |   |--- hist_decrease_rate <= 0.15
+|   |   |   |--- class: decrease
+|   |   |--- hist_decrease_rate >  0.15
+|   |   |   |--- class: hold
+|   |--- reps_min >  14.50
+|   |   |--- n_prev_sessions <= 1.50
+|   |   |   |--- class: increase
+|   |   |--- n_prev_sessions >  1.50
+|   |   |   |--- class: increase

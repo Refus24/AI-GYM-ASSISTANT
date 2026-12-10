@@ -1,0 +1,5 @@
+synthetic: 117560 session rows -> 408371 sets from 400 simulated lifters
+
+TOTAL: 408371 working sets, 117560 exercise sessions, 107187 training examples from 400 lifters
+
+Label share (what lifters did next session): {'hold': 0.654, 'increase': 0.233, 'decrease': 0.112}

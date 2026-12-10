@@ -1,0 +1,13 @@
+group-k-fold, final model setting (forest, depth 10), dataset 'synthetic'
+
+ threshold  changed  accuracy  macro-F1
+      0.00        0     0.792     0.752
+      0.35        3     0.792     0.752
+      0.40      175     0.793     0.752
+      0.45     1432     0.797     0.756
+      0.50     5930     0.818     0.774
+
+top probability 0.0-0.4:   280 cases, right 0.329
+top probability 0.4-0.5:  9422 cases, right 0.424
+top probability 0.5-0.6: 16307 cases, right 0.499
+top probability 0.6-1.0: 81178 cases, right 0.896

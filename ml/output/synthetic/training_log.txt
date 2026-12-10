@@ -1,0 +1,21 @@
+[2026-12-10 12:17:04] Python 3.13.18 | scikit-learn 1.9.1 | pandas 3.0.5 | seed 42
+[2026-12-10 12:17:04] Dataset 'synthetic': 107187 examples, 400 lifters, 47 exercises
+[2026-12-10 12:17:04] Label share: {"hold": 0.654, "increase": 0.233, "decrease": 0.112}
+[2026-12-10 12:17:40] held-out fold of 80 lifters: setting chosen on the other lifters = forest_d10
+[2026-12-10 12:17:40] held-out fold of 80 lifters: setting chosen on the other lifters = forest_d10
+[2026-12-10 12:17:40] held-out fold of 80 lifters: setting chosen on the other lifters = forest_d10
+[2026-12-10 12:17:40] held-out fold of 80 lifters: setting chosen on the other lifters = forest_d10
+[2026-12-10 12:17:40] held-out fold of 80 lifters: setting chosen on the other lifters = forest_d10
+[2026-12-10 12:18:20] AI coach (chosen per fold)               accuracy=0.792  macro-F1=0.752
+[2026-12-10 12:18:20] tree_d3                                  accuracy=0.472  macro-F1=0.510
+[2026-12-10 12:18:21] tree_d6                                  accuracy=0.772  macro-F1=0.719
+[2026-12-10 12:18:21] forest_d10                               accuracy=0.792  macro-F1=0.752
+[2026-12-10 12:18:21] baseline: always hold                    accuracy=0.654  macro-F1=0.264
+[2026-12-10 12:18:22] baseline: rule 8+ reps (proposal)        accuracy=0.285  macro-F1=0.193
+[2026-12-10 12:18:22] baseline: personal double progression    accuracy=0.666  macro-F1=0.394
+[2026-12-10 12:18:33] Final model: forest_d10 (not deployed; only the real-data model is used by the backend)
+[2026-12-10 12:18:43] AI coach beats the personal rule on 392 of 400 held-out lifters (macro-F1)
+[2026-12-10 12:21:10] 95% CI (bootstrap over lifter-exercise series): tree [0.7491, 0.7553], rule [0.3917, 0.3966], difference [0.3541, 0.3616]
+[2026-12-10 12:21:10] Confusion matrix of the AI coach (rows = what the lifter did, columns = predicted): {"decrease": [11081, 751, 219], "hold": [12956, 53377, 3807], "increase": [1415, 3118, 20463]}
+[2026-12-10 12:21:11] Top features: {"hist_decrease_rate": 0.123, "reps_min": 0.106, "weight_vs_best": 0.104, "n_prev_sessions": 0.091, "last_change_pct": 0.078, "sessions_at_weight": 0.069}
+[2026-12-10 12:21:11] Done in 247.2 s
