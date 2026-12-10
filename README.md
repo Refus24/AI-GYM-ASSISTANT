@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Gym Assistant
 
 A workout app that tells you whether to **increase, hold or decrease** the weight next session, using a model trained on real lifting logs.
@@ -127,3 +128,7 @@ I used AI tools (Claude) to help write and check parts of the code and documents
 ## License
 
 MIT, see [`LICENSE`](LICENSE). The datasets keep their own licenses (see `ml/real_data/SOURCES.md`).
+=======
+# AI-GYM-ASSISTANT
+AI, gym app to help you with training 
+>>>>>>> a068f7ac3efb00dc7035bea0a736912cfb5e5a5b
