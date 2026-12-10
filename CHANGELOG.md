@@ -11,10 +11,17 @@ Restructured after the professor's review.
 - **One ML pipeline**: `python ml/pipeline.py --dataset real|synthetic`; real results reproduced exactly.
 - **Single source of truth** for exercises, foods and split templates in `data/catalogue/`; the app's copy is generated.
 - **App** split from one 2,000-line `App.js` into screens, components, domain logic and services; Expo SDK 58.
-- **Tests**: 101 pytest tests and 30 Jest tests; ruff, mypy and ESLint; GitHub Actions CI.
+- **Tests**: 101 pytest tests and 31 Jest tests; ruff, mypy and ESLint; GitHub Actions CI.
 - **Distribution**: `python run.py` replaces 12 `.bat` files; a release tag builds a single-file Windows app.
 - **Repository**: generated data, archives, video and duplicate models removed (also from history); pinned requirements.
 - Docs: architecture, design decisions, model card, data card.
+- **Clean layout**: `data/lifters/` (one CSV per lifter), `models/`, `results/`, `notebooks/` at the top level
+  instead of deep download folders inside `ml/`.
+- **Readable code**: descriptive names instead of one-letter ones, small functions (`features()`,
+  `training.evaluate()` split into named steps), Prettier and ruff formatting at 100 columns.
+  Every training number and the saved model were checked to be identical after the rewrite.
+- **App lint clean**: 0 errors and 0 warnings with the default React rules; a test checks that the app only
+  uses React Native features that also exist on the web.
 
 ## 1.x (October–November 2026, weeks 1–6)
 
