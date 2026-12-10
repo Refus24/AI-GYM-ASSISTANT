@@ -91,145 +91,41 @@ def cross_predict(make, X, y, g, cv):
 
 def evaluate(df, cfg, out_dir, log, deploy_path=None):
     """Compare candidates and baselines on unseen lifters, save the final model and the report."""
-    t0 = time.time()
+    start = time.time()
     log(
-        f"Python {platform.python_version()} | scikit-learn {sklearn.__version__} | pandas {pd.__version__} | seed {RANDOM_SEED}"
+        f"Python {platform.python_version()} | scikit-learn {sklearn.__version__} "
+        f"| pandas {pd.__version__} | seed {RANDOM_SEED}"
     )
-    X, y, g = df[NUMERIC + CATEGORICAL], df.next_action.values, df.lifter.values
+    X, y, groups = df[NUMERIC + CATEGORICAL], df.next_action.values, df.lifter.values
     log(
-        f"Dataset '{cfg['name']}': {len(df)} examples, {df.lifter.nunique()} lifters, {df.exercise.nunique()} exercises"
+        f"Dataset '{cfg['name']}': {len(df)} examples, {df.lifter.nunique()} lifters, "
+        f"{df.exercise.nunique()} exercises"
     )
-    log(
-        "Label share: " + json.dumps(df.next_action.value_counts(normalize=True).round(3).to_dict())
-    )
-    cv = splitter(cfg)
+    label_share = df.next_action.value_counts(normalize=True)
+    log("Label share: " + json.dumps(label_share.round(3).to_dict()))
     cands = candidates(cfg.get("candidates"))
 
-    # nested selection: for each held-out group, choose the setting using only the other groups
-    pred, chosen = {AI_ROW: np.empty(len(df), dtype=object)}, []
-    for tr, te in cv.split(X, y, g):
-        if cfg["nested"]:
-            inner = {
-                n: f1_score(
-                    y[tr],
-                    cross_predict(m, X.iloc[tr], y[tr], g[tr], splitter(cfg)),
-                    average="macro",
-                    labels=LABELS,
-                )
-                for n, m in cands.items()
-            }
-            best = max(inner, key=inner.get)
-            chosen.append(
-                (
-                    str(g[te][0])
-                    if cfg["cv"] == "leave-one-lifter-out"
-                    else f"fold of {len(set(g[te]))} lifters",
-                    best,
-                    round(inner[best], 4),
-                )
-            )
-        else:
-            best = cfg["default_model"]
-            chosen.append((f"fold of {len(set(g[te]))} lifters", best, None))
-        pred[AI_ROW][te] = make_pipeline(cands[best]()).fit(X.iloc[tr], y[tr]).predict(X.iloc[te])
-    for held_out, best, f in chosen:
-        log(
-            f"held-out {held_out}: setting chosen on the other lifters = {best}"
-            + (f" (inner macro-F1 {f})" if f is not None else "")
-        )
-
-    for name, make in cands.items():
-        pred[name] = cross_predict(make, X, y, g, cv)
-    pred["baseline: always hold"] = np.array(["hold"] * len(df))
-    pred["baseline: rule 8+ reps (proposal)"] = rule_fixed(df)
-    pred[RULE_ROW] = rule_personal(df)
-
-    rows = []
-    for name, p in pred.items():
-        s = score(y, p)
-        rows.append({"method": name, **s})
-        log(f"{name:40s} accuracy={s['accuracy']:.3f}  macro-F1={s['macro_f1']:.3f}")
-    res = pd.DataFrame(rows).sort_values("macro_f1", ascending=False)
-    res.to_csv(out_dir / "results_table.csv", index=False)
+    ai_pred, chosen = _nested_selection(X, y, groups, cfg, cands, log)
+    pred = _all_predictions(df, X, y, groups, cfg, cands, ai_pred)
+    rows, table = _results_table(y, pred, out_dir, log)
 
     final_name = pd.Series([c[1] for c in chosen]).mode()[0]
     final = make_pipeline(cands[final_name]()).fit(X, y)
-    if deploy_path is not None:
-        deploy_path.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(final, deploy_path, compress=3)
-        log(
-            f"Final model: {final_name}, trained on all {len(df)} examples, saved to {deploy_path.relative_to(deploy_path.parents[2])}"
-        )
-    else:
-        log(
-            f"Final model: {final_name} (not deployed; only the real-data model is used by the backend)"
-        )
+    _save_final_model(final, final_name, len(df), deploy_path, log)
 
-    main_p, base_p = pred[AI_ROW], pred[RULE_ROW]
-    per = pd.DataFrame(
-        [
-            {
-                "lifter": lid,
-                "examples": int((g == lid).sum()),
-                **{f"tree_{k}": v for k, v in score(y[g == lid], main_p[g == lid]).items()},
-                **{f"rule_{k}": v for k, v in score(y[g == lid], base_p[g == lid]).items()},
-            }
-            for lid in sorted(df.lifter.unique())
-        ]
-    )
-    per.to_csv(out_dir / "per_lifter.csv", index=False)
-    wins = int((per.tree_macro_f1 > per.rule_macro_f1).sum())
-    if len(per) <= 20:
-        log(
-            "Per held-out lifter (AI coach vs personal rule, macro-F1):\n"
-            + per[
-                [
-                    "lifter",
-                    "examples",
-                    "tree_macro_f1",
-                    "rule_macro_f1",
-                    "tree_accuracy",
-                    "rule_accuracy",
-                ]
-            ].to_string(index=False)
-        )
-    log(f"AI coach beats the personal rule on {wins} of {len(per)} held-out lifters (macro-F1)")
-
-    ci = bootstrap_ci(df, y, main_p, base_p, cfg["bootstrap"])
+    per_lifter, wins = _per_lifter(df, y, groups, pred[AI_ROW], pred[RULE_ROW], out_dir, log)
+    ci = bootstrap_ci(df, y, pred[AI_ROW], pred[RULE_ROW], cfg["bootstrap"])
     log(
-        f"95% CI (bootstrap over lifter-exercise series): tree {ci['tree_macro_f1']}, rule {ci['rule_macro_f1']}, difference {ci['tree_minus_rule']}"
+        f"95% CI (bootstrap over lifter-exercise series): tree {ci['tree_macro_f1']}, "
+        f"rule {ci['rule_macro_f1']}, difference {ci['tree_minus_rule']}"
     )
-    pr, rc, f1, sup = precision_recall_fscore_support(y, main_p, labels=LABELS, zero_division=0)
-    per_class = {
-        lab: {
-            "precision": round(float(a), 3),
-            "recall": round(float(b), 3),
-            "f1": round(float(c), 3),
-            "support": int(s),
-        }
-        for lab, a, b, c, s in zip(LABELS, pr, rc, f1, sup, strict=True)
-    }
-    cm = confusion_matrix(y, main_p, labels=LABELS)
+    per_class = _per_class(y, pred[AI_ROW])
+    cm = confusion_matrix(y, pred[AI_ROW], labels=LABELS)
     log(
         "Confusion matrix of the AI coach (rows = what the lifter did, columns = predicted): "
         + json.dumps(dict(zip(LABELS, cm.tolist(), strict=True)))
     )
-
-    names = [
-        n.replace("remainder__", "").replace("cat__", "")
-        for n in final.named_steps["pre"].get_feature_names_out()
-    ]
-    est = final.named_steps["model"]
-    imp = pd.Series(
-        getattr(est, "feature_importances_", np.zeros(len(names))), index=names
-    ).sort_values(ascending=False)
-    imp.to_csv(out_dir / "feature_importance.csv", header=["importance"])
-    small = make_pipeline(candidates(["tree_d3"])["tree_d3"]()).fit(X, y)
-    (out_dir / "tree_rules.txt").write_text(
-        f"Readable depth-3 tree (for explanation only; the app uses the final model: {final_name})\n\n"
-        + export_text(small.named_steps["model"], feature_names=names)
-    )
-    log("Top features: " + json.dumps(imp.head(6).round(3).to_dict()))
+    importance = _explain(final, final_name, X, y, out_dir, log)
 
     results = {
         "dataset": cfg["name"],
@@ -244,13 +140,157 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
         "confusion_tree": cm.tolist(),
         "ci95": ci,
         "lifters_where_tree_beats_rule": wins,
-        "label_share": df.next_action.value_counts(normalize=True).round(4).to_dict(),
-        "runtime_seconds": round(time.time() - t0, 1),
+        "label_share": label_share.round(4).to_dict(),
+        "runtime_seconds": round(time.time() - start, 1),
     }
     (out_dir / "results.json").write_text(json.dumps(results, indent=2))
-    figures(df, res, per, cm, imp, out_dir, cfg)
-    log(f"Done in {time.time() - t0:.1f} s")
+    figures(df, table, per_lifter, cm, importance, out_dir, cfg)
+    log(f"Done in {time.time() - start:.1f} s")
     return results
+
+
+def _nested_selection(X, y, groups, cfg, cands, log):
+    """For each held-out group, choose the model setting using only the other groups.
+
+    Returns the AI coach's prediction for every example (each made by a model that never
+    saw that lifter) and the setting chosen in each fold.
+    """
+    ai_pred = np.empty(len(y), dtype=object)
+    chosen = []
+    for train, test in splitter(cfg).split(X, y, groups):
+        if cfg["nested"]:
+            inner = {
+                name: f1_score(
+                    y[train],
+                    cross_predict(make, X.iloc[train], y[train], groups[train], splitter(cfg)),
+                    average="macro",
+                    labels=LABELS,
+                )
+                for name, make in cands.items()
+            }
+            best = max(inner, key=inner.get)
+            if cfg["cv"] == "leave-one-lifter-out":
+                held_out = str(groups[test][0])
+            else:
+                held_out = f"fold of {len(set(groups[test]))} lifters"
+            chosen.append((held_out, best, round(inner[best], 4)))
+        else:
+            best = cfg["default_model"]
+            chosen.append((f"fold of {len(set(groups[test]))} lifters", best, None))
+        model = make_pipeline(cands[best]()).fit(X.iloc[train], y[train])
+        ai_pred[test] = model.predict(X.iloc[test])
+    for held_out, best, inner_f1 in chosen:
+        note = f" (inner macro-F1 {inner_f1})" if inner_f1 is not None else ""
+        log(f"held-out {held_out}: setting chosen on the other lifters = {best}{note}")
+    return ai_pred, chosen
+
+
+def _all_predictions(df, X, y, groups, cfg, cands, ai_pred):
+    """Predictions of the AI coach, every single candidate and the three baselines."""
+    pred = {AI_ROW: ai_pred}
+    cv = splitter(cfg)
+    for name, make in cands.items():
+        pred[name] = cross_predict(make, X, y, groups, cv)
+    pred["baseline: always hold"] = np.array(["hold"] * len(df))
+    pred["baseline: rule 8+ reps (proposal)"] = rule_fixed(df)
+    pred[RULE_ROW] = rule_personal(df)
+    return pred
+
+
+def _results_table(y, pred, out_dir, log):
+    rows = []
+    for name, predicted in pred.items():
+        scores = score(y, predicted)
+        rows.append({"method": name, **scores})
+        log(f"{name:40s} accuracy={scores['accuracy']:.3f}  macro-F1={scores['macro_f1']:.3f}")
+    table = pd.DataFrame(rows).sort_values("macro_f1", ascending=False)
+    table.to_csv(out_dir / "results_table.csv", index=False)
+    return rows, table
+
+
+def _save_final_model(final, final_name, n_examples, deploy_path, log):
+    if deploy_path is None:
+        log(
+            f"Final model: {final_name} "
+            "(not deployed; only the real-data model is used by the backend)"
+        )
+        return
+    deploy_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(final, deploy_path, compress=3)
+    shown = deploy_path.relative_to(deploy_path.parents[1])
+    log(f"Final model: {final_name}, trained on all {n_examples} examples, saved to {shown}")
+
+
+def _per_lifter(df, y, groups, ai_pred, rule_pred, out_dir, log):
+    """AI coach vs the personal rule on each held-out lifter."""
+    rows = []
+    for lifter in sorted(df.lifter.unique()):
+        mask = groups == lifter
+        tree = score(y[mask], ai_pred[mask])
+        rule = score(y[mask], rule_pred[mask])
+        rows.append(
+            {
+                "lifter": lifter,
+                "examples": int(mask.sum()),
+                **{f"tree_{k}": v for k, v in tree.items()},
+                **{f"rule_{k}": v for k, v in rule.items()},
+            }
+        )
+    per_lifter = pd.DataFrame(rows)
+    per_lifter.to_csv(out_dir / "per_lifter.csv", index=False)
+    wins = int((per_lifter.tree_macro_f1 > per_lifter.rule_macro_f1).sum())
+    if len(per_lifter) <= 20:
+        columns = [
+            "lifter",
+            "examples",
+            "tree_macro_f1",
+            "rule_macro_f1",
+            "tree_accuracy",
+            "rule_accuracy",
+        ]
+        log(
+            "Per held-out lifter (AI coach vs personal rule, macro-F1):\n"
+            + per_lifter[columns].to_string(index=False)
+        )
+    log(
+        f"AI coach beats the personal rule on {wins} of {len(per_lifter)} "
+        "held-out lifters (macro-F1)"
+    )
+    return per_lifter, wins
+
+
+def _per_class(y, ai_pred):
+    precision, recall, f1, support = precision_recall_fscore_support(
+        y, ai_pred, labels=LABELS, zero_division=0
+    )
+    return {
+        label: {
+            "precision": round(float(p), 3),
+            "recall": round(float(r), 3),
+            "f1": round(float(f), 3),
+            "support": int(n),
+        }
+        for label, p, r, f, n in zip(LABELS, precision, recall, f1, support, strict=True)
+    }
+
+
+def _explain(final, final_name, X, y, out_dir, log):
+    """Feature importance of the final model and a small readable tree for the report."""
+    names = [
+        n.replace("remainder__", "").replace("cat__", "")
+        for n in final.named_steps["pre"].get_feature_names_out()
+    ]
+    estimator = final.named_steps["model"]
+    values = getattr(estimator, "feature_importances_", np.zeros(len(names)))
+    importance = pd.Series(values, index=names).sort_values(ascending=False)
+    importance.to_csv(out_dir / "feature_importance.csv", header=["importance"])
+    small = make_pipeline(candidates(["tree_d3"])["tree_d3"]()).fit(X, y)
+    (out_dir / "tree_rules.txt").write_text(
+        "Readable depth-3 tree (for explanation only; the app uses the final model: "
+        f"{final_name})\n\n" + export_text(small.named_steps["model"], feature_names=names)
+    )
+    log("Top features: " + json.dumps(importance.head(6).round(3).to_dict()))
+    return importance
 
 
 def bootstrap_ci(df, y, main_p, base_p, n):
