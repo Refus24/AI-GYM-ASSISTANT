@@ -1,16 +1,13 @@
-"""
-AI Gym Assistant - shared feature code for the REAL-DATA coach model.
+"""Feature engineering for the next-weight coach.
 
-The same function is used in two places, so training and the live app compute features
-in exactly the same way:
-  1. ml/real_data/prepare_real_data.py + train_real_coach.py - on real workout logs (Kaggle / GitHub)
-  2. backend/server.py                 - on the user's own history sent by the app
+One function, ``features()``, turns the sessions of one exercise into the 21 numbers the
+model reads. It is used by the training pipeline (``ml/pipeline.py``) and by the live
+backend (``backend/inference.py``), so offline evaluation and live inference compute
+exactly the same inputs.
 
-Input for one exercise of one lifter: the sessions in time order, each
-    {"day": <days as a number>, "weight": <top working weight in kg>, "reps": [reps of the sets at that weight],
-     "sets_total": <working sets of the exercise that day>}
-The LAST session in the list is the one that was just finished. Only that session and the
-sessions before it are used, so nothing from the future can leak into a decision.
+A session is ``{"day": float, "weight": kg, "reps": [reps per set], "sets_total": int}``.
+The last session in the list is the one that was just finished; only it and the sessions
+before it are read, so nothing from the future leaks into a decision.
 """
 import math
 import re
