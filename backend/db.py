@@ -5,6 +5,7 @@ import json
 import secrets
 import sqlite3
 import time
+from contextlib import contextmanager
 
 from backend.settings import DB_PATH
 
@@ -13,10 +14,16 @@ class EmailTaken(Exception):
     pass
 
 
+@contextmanager
 def connect():
+    """One transaction: committed on success, rolled back on error, always closed."""
     con = sqlite3.connect(DB_PATH)
     con.row_factory = sqlite3.Row
-    return con
+    try:
+        with con:
+            yield con
+    finally:
+        con.close()
 
 
 def init_db():

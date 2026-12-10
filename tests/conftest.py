@@ -57,6 +57,7 @@ def client():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield Client(f"http://127.0.0.1:{port}")
     server.shutdown()
+    server.server_close()
 
 
 def session(day, weight, reps, sets_total=None):
