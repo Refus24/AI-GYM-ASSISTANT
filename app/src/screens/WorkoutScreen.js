@@ -19,7 +19,9 @@ export function Workout({
   onTitle, onFinish, onNext, letter, onAvatar, streak, onAi, weeks, todayIdx, onResetTimer,
 }) {
   const [open, setOpen] = useState(0);
-  useEffect(() => { setOpen(0); }, [day.split]);
+  // open the first exercise again when the day's workout changes (adjust state during render, no effect)
+  const [openFor, setOpenFor] = useState(day.split);
+  if (openFor !== day.split) { setOpenFor(day.split); setOpen(0); }
   const ex = day.ex || [];
   const rest = day.split === 'Rest';
   const sets = daySets(day);

@@ -10,7 +10,6 @@ module.exports = defineConfig([
       // Animated values are kept in refs (useRef(new Animated.Value(0)).current) and read while
       // rendering: the documented React Native pattern. Kept visible as warnings, not errors.
       'react-hooks/refs': 'warn',
-      'react-hooks/set-state-in-effect': 'warn',
     },
   },
   {

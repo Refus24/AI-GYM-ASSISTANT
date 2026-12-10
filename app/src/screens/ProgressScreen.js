@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { CountUp, Reveal } from '../components/animation';
 import { LineChart } from '../components/charts/LineChart';
@@ -16,7 +16,9 @@ export function Progress({ active, weeks, todayIdx, streak, letter, onAvatar }) 
   const curI = weeks.length - 1;
   const [selW, setSelW] = useState(curI);
   const [selD, setSelD] = useState(todayIdx);
-  useEffect(() => { setSelW(weeks.length - 1); setSelD(todayIdx); }, [weeks.length, todayIdx]);
+  // jump back to the current week and day when the calendar moves
+  const [shownFor, setShownFor] = useState(`${weeks.length}:${todayIdx}`);
+  if (shownFor !== `${weeks.length}:${todayIdx}`) { setShownFor(`${weeks.length}:${todayIdx}`); setSelW(weeks.length - 1); setSelD(todayIdx); }
 
   const startI = Math.max(0, weeks.length - 8);
   const shown = weeks.slice(startI);

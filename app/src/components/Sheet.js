@@ -7,9 +7,9 @@ export function Sheet({ visible, onClose, children }) {
   const { height } = useWindowDimensions();
   const t = useRef(new Animated.Value(0)).current;
   const [mounted, setMounted] = useState(visible);
+  if (visible && !mounted) setMounted(true);
   useEffect(() => {
     if (visible) {
-      setMounted(true);
       Animated.timing(t, { toValue: 1, duration: 280, easing: Easing.out(Easing.cubic), useNativeDriver: ND }).start();
     } else {
       Animated.timing(t, { toValue: 0, duration: 200, useNativeDriver: ND }).start(({ finished }) => { if (finished) setMounted(false); });

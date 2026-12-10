@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { DAY_NAMES, DAY_SHORT, SPLITS, SPLIT_DESC, SPLIT_SHORT, SPLIT_TITLE } from '../../constants';
 import { s } from '../../styles';
@@ -10,7 +10,10 @@ import { Sheet } from '../Sheet';
 export function SplitSheet({ visible, onClose, weeks, todayIdx, onPick }) {
   const cur = weeks[weeks.length - 1];
   const [selDay, setSelDay] = useState(todayIdx);
-  useEffect(() => { if (visible) setSelDay(todayIdx); }, [visible, todayIdx]);
+  // select today again each time the sheet opens
+  const [shownFor, setShownFor] = useState(visible ? todayIdx : null);
+  const key = visible ? todayIdx : null;
+  if (key !== shownFor) { setShownFor(key); if (visible) setSelDay(todayIdx); }
   const day = cur.days[selDay];
   return (
     <Sheet visible={visible} onClose={onClose}>
