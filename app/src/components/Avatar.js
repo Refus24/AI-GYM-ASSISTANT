@@ -1,16 +1,25 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
-import { C } from '../theme';
+import { colors } from '../theme';
 
 export function Avatar({ letter, size = 38, ring = false }) {
   const inner = (
-    <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        overflow: 'hidden',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="av" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={C.lime} />
-            <Stop offset="1" stopColor={C.cyan} />
+            <Stop offset="0" stopColor={colors.lime} />
+            <Stop offset="1" stopColor={colors.cyan} />
           </LinearGradient>
         </Defs>
         <Circle cx={size / 2} cy={size / 2} r={size / 2} fill="url(#av)" />
@@ -20,7 +29,14 @@ export function Avatar({ letter, size = 38, ring = false }) {
   );
   if (!ring) return inner;
   return (
-    <View style={{ padding: 4, borderRadius: (size + 16) / 2, borderWidth: 2, borderColor: 'rgba(163,230,53,0.55)' }}>
+    <View
+      style={{
+        padding: 4,
+        borderRadius: (size + 16) / 2,
+        borderWidth: 2,
+        borderColor: 'rgba(163,230,53,0.55)',
+      }}
+    >
       {inner}
     </View>
   );

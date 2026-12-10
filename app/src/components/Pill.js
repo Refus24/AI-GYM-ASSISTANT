@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Text } from 'react-native';
-import { s } from '../styles';
-import { C } from '../theme';
+import { styles } from '../styles';
+import { colors } from '../theme';
 import { PressableScale } from './animation';
 
 export function Pill({ label, on, onPress, flex = true }) {
@@ -12,12 +12,23 @@ export function Pill({ label, on, onPress, flex = true }) {
   return (
     <PressableScale onPress={onPress} wrapStyle={flex ? { flex: 1 } : undefined} to={0.93}>
       <Animated.View
-        style={[s.pill, {
-          backgroundColor: col.interpolate({ inputRange: [0, 1], outputRange: [C.bg, C.lime] }),
-          borderColor: col.interpolate({ inputRange: [0, 1], outputRange: [C.line, C.lime] }),
-        }]}
+        style={[
+          styles.pill,
+          {
+            backgroundColor: col.interpolate({
+              inputRange: [0, 1],
+              outputRange: [colors.bg, colors.lime],
+            }),
+            borderColor: col.interpolate({
+              inputRange: [0, 1],
+              outputRange: [colors.line, colors.lime],
+            }),
+          },
+        ]}
       >
-        <Text style={[s.pillTxt, on && { color: '#0b1204' }]} numberOfLines={1}>{label}</Text>
+        <Text style={[styles.pillText, on && { color: '#0b1204' }]} numberOfLines={1}>
+          {label}
+        </Text>
       </Animated.View>
     </PressableScale>
   );

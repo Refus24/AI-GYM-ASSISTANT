@@ -9,7 +9,7 @@ python run.py phone --tunnel   same, through a tunnel when the phone cannot see 
 python run.py build      build the web app; then `python run.py backend` serves app + API on :8000
 python run.py package    build the single-file desktop app (dist/AI-Gym-Assistant[.exe])
 python run.py test       run the Python tests (pytest) and the app tests (Jest)
-python run.py lint       ruff + mypy for Python, ESLint for the app
+python run.py lint       ruff + mypy for Python, ESLint + Prettier for the app
 python run.py train      rebuild the real-data examples and retrain the model
 python run.py catalogue  regenerate app/src/data/catalogue.js from data/catalogue/*.csv
 """

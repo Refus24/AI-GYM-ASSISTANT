@@ -65,7 +65,15 @@ def app_catalogue_js():
     ]
     categories = sorted({f["category"] for f in foods()})
 
-    def dump(value):
+    def dump(value, indent=""):
+        """One entry per line (nested dicts are expanded), so the generated file is easy to read."""
+        inner = indent + "  "
+        if isinstance(value, dict):
+            items = [f"{inner}{json.dumps(k)}: {dump(v, inner)}" for k, v in value.items()]
+            return "{\n" + ",\n".join(items) + f",\n{indent}}}"
+        if isinstance(value, list) and value and isinstance(value[0], list):
+            rows = [f"{inner}{json.dumps(v, ensure_ascii=False)}" for v in value]
+            return "[\n" + ",\n".join(rows) + f",\n{indent}]"
         return json.dumps(value, ensure_ascii=False)
 
     return "\n".join(

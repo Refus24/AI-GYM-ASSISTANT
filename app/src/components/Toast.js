@@ -1,26 +1,34 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Text } from 'react-native';
-import { s } from '../styles';
-import { ND } from './animation';
+import { styles } from '../styles';
+import { USE_NATIVE_DRIVER } from './animation';
 
 export function Toast({ toast }) {
-  const t = useRef(new Animated.Value(0)).current;
+  const slide = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!toast) return;
-    t.setValue(0);
+    slide.setValue(0);
     Animated.sequence([
-      Animated.timing(t, { toValue: 1, duration: 220, useNativeDriver: ND }),
+      Animated.timing(slide, { toValue: 1, duration: 220, useNativeDriver: USE_NATIVE_DRIVER }),
       Animated.delay(2000),
-      Animated.timing(t, { toValue: 0, duration: 260, useNativeDriver: ND }),
+      Animated.timing(slide, { toValue: 0, duration: 260, useNativeDriver: USE_NATIVE_DRIVER }),
     ]).start();
   }, [toast && toast.key]);
   if (!toast) return null;
   return (
     <Animated.View
       pointerEvents="none"
-      style={[s.toast, { opacity: t, transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [-24, 0] }) }] }]}
+      style={[
+        styles.toast,
+        {
+          opacity: slide,
+          transform: [
+            { translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [-24, 0] }) },
+          ],
+        },
+      ]}
     >
-      <Text style={s.toastTxt}>{toast.msg}</Text>
+      <Text style={styles.toastText}>{toast.msg}</Text>
     </Animated.View>
   );
 }

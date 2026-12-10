@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-android/
+.expo/
+package-lock.json
+src/data/catalogue.js
