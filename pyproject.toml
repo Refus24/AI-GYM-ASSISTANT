@@ -3,7 +3,7 @@ name = "ai-gym-assistant"
 version = "2.0.0"
 description = "AI coach that decides the next training weight, trained on real workout logs"
 authors = [{ name = "Refik Saliji" }]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 
 [tool.setuptools]
@@ -16,7 +16,7 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 120
-target-version = "py311"
+target-version = "py312"
 extend-exclude = ["app", "ml/AI_Gym_Walkthrough.ipynb"]
 
 [tool.ruff.lint]
@@ -33,6 +33,6 @@ ignore = ["E501"]
 known-first-party = ["gymcoach", "backend", "ml", "tests"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 ignore_missing_imports = true
 files = ["gymcoach", "backend"]

@@ -1,7 +1,7 @@
 # AI Gym Assistant
 
 [![CI](https://github.com/Refus24/AI-GYM-ASSISTANT/actions/workflows/ci.yml/badge.svg)](https://github.com/Refus24/AI-GYM-ASSISTANT/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.11%20%7C%203.13-blue)
+![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
 ![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58-000020)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -76,7 +76,7 @@ that lifter actually did the next time (hold 45.7 %, increase 33.7 %, decrease 2
 
 ## Run it from source
 
-Requirements: Python 3.11+ and Node.js 20+.
+Requirements: Python 3.12+ and Node.js 20+.
 
 ```bash
 git clone https://github.com/Refus24/AI-GYM-ASSISTANT.git
