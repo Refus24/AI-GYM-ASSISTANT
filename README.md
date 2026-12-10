@@ -61,7 +61,7 @@ The model is better than the best rule on 6 of the 7 lifters (one tie). When it 
 
 The whole process step by step, with the output of every step: [`ml/AI_Gym_Walkthrough.ipynb`](ml/AI_Gym_Walkthrough.ipynb)
 
-> Weeks 2–4 used generated data and reached 96.5%, but only because the model learned the rules I used to generate it. That is why I moved to real data. The old notebook is kept in `ml/AI_Gym_Walkthrough_synthetic_weeks2-4.ipynb`.
+> Weeks 2–4 used generated data and reached 96.5%, but only because the model learned the rules I used to generate it. That is why I moved to real data. The old files are kept in `ml/archive_weeks2-4_synthetic/`.
 
 ## Installation
 
@@ -114,7 +114,7 @@ python tests/run_tests.py   # 31 tests
 ```
 app/        React Native (Expo) app
 backend/    Python server, feature code and the trained model
-ml/         data, cleaning and training scripts, notebooks
+ml/         real data, training scripts, notebook (old synthetic work in archive_weeks2-4_synthetic/)
   real_data/  real logs, scripts and outputs (log, tables, charts)
 tests/      31 backend tests
 docs/       screenshots, figures, architecture

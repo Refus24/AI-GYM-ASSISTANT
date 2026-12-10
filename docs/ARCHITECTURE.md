@@ -10,10 +10,10 @@ Phone / browser (React Native + Expo)
 
 ## Next-weight advice: three layers
 1. **Rule baseline** (double progression): all sets at the top of the rep range -> increase, otherwise hold.
-2. **Decision tree** (scikit-learn, depth 8) trained by `AI_Gym_Assistant_Live_Proof/train_model.py` on synthetic sessions. Used when `gym_next_action_model.joblib` is found.
-3. **Groq LLM** (optional, guarded): writes only the explanation sentence. The action and the weight change come from code and are step-limited (+2.5 kg cap).
+2. **AI coach** (scikit-learn random forest, 200 trees) trained by `ml/real_data/train_real_coach.py` on real logs of 7 lifters. Loaded from `backend/model/coach_model_real.joblib`. Guard rules on top: no increase after a missed set, hold when the model is under 40% sure, max one weight step.
+3. **Groq LLM** (optional, key in `backend/.env`): writes only the explanation sentence. The action and the weight change come from code.
 
-Model inputs: age, body kg, weight kg, weight-to-body ratio, rep min/max, min reps, average reps, RIR, sessions at weight, week in block, sex, level, goal, role, equipment.
+Model inputs: 21 numbers built from the user's own history by `backend/coach_features.py` (reps vs usual, sessions at this weight, days since last session, recent weight change, e1RM vs best, ...) plus equipment.
 
 ## Start weights
 body kg x level ratio x sex factor x age factor (-0.5 percent per year after 35, minimum 0.8), rounded to the equipment step, with a minimum weight.
