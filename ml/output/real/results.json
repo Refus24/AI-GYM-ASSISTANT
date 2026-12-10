@@ -85,8 +85,8 @@
     },
     {
       "method": "boosting",
-      "accuracy": 0.4869,
-      "macro_f1": 0.4767
+      "accuracy": 0.4854,
+      "macro_f1": 0.4752
     },
     {
       "method": "baseline: always hold",
@@ -161,5 +161,5 @@
     "increase": 0.3373,
     "decrease": 0.2061
   },
-  "runtime_seconds": 173.8
+  "runtime_seconds": 222.4
 }

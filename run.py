@@ -73,8 +73,23 @@ def backend(wait=True):
     return proc.wait() if wait else proc
 
 
+def node_modules_stale():
+    """True when app/node_modules is missing or does not match package-lock.json (e.g. after an Expo upgrade)."""
+    import json
+
+    installed = APP / "node_modules" / ".package-lock.json"
+    if not installed.exists():
+        return True
+    want = json.loads((APP / "package-lock.json").read_text(encoding="utf-8"))["packages"]
+    have = json.loads(installed.read_text(encoding="utf-8"))["packages"]
+    return any(
+        have.get(k, {}).get("version") != want.get(k, {}).get("version")
+        for k in ("node_modules/expo", "node_modules/react-native", "node_modules/react")
+    )
+
+
 def app(mode="web", wait=True):
-    if not (APP / "node_modules").exists():
+    if node_modules_stale():
         sh([NPM, "install", "--no-audit", "--no-fund"], cwd=APP)
     free_port(8081 if mode == "web" else 8090)
     args = {

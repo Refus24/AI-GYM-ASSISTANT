@@ -2,7 +2,7 @@ method,accuracy,macro_f1
 forest_d6,0.5102,0.4999
 AI coach (chosen per fold),0.5117,0.4996
 forest_d10,0.5109,0.4989
-boosting,0.4869,0.4767
+boosting,0.4854,0.4752
 tree_d4,0.4703,0.4553
 tree_d3,0.4764,0.4548
 tree_d5,0.4563,0.4499
