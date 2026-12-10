@@ -1,4 +1,5 @@
 """Backend settings, read from the environment and backend/.env."""
+
 import os
 from pathlib import Path
 

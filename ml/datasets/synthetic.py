@@ -4,6 +4,7 @@ Generated, not measured. Kept so the old synthetic experiment can be re-run thro
 pipeline as the real data (``python ml/pipeline.py --dataset synthetic``). Exercises and split
 templates are read from data/catalogue/, the same files the backend and the app use.
 """
+
 import csv
 import math
 import random
@@ -29,9 +30,15 @@ def _load_catalogue():
     """E[name] = (equipment, step, min, (ratios), female_factor, role, muscle); T = templates; SPLITS."""
     e = {}
     for r in catalogue.exercises():
-        e[r["exercise"]] = (r["equipment"], float(r["weight_step_kg"]), _num(r["min_weight_kg"]),
-                            (float(r["ratio_beginner"]), float(r["ratio_intermediate"]), float(r["ratio_advanced"])),
-                            float(r["female_factor"]), r["role"], r["muscle"])
+        e[r["exercise"]] = (
+            r["equipment"],
+            float(r["weight_step_kg"]),
+            _num(r["min_weight_kg"]),
+            (float(r["ratio_beginner"]), float(r["ratio_intermediate"]), float(r["ratio_advanced"])),
+            float(r["female_factor"]),
+            r["role"],
+            r["muscle"],
+        )
     t, splits = {}, defaultdict(dict)
     for r in catalogue.split_templates():
         if r["day_type"] != "Rest":
@@ -41,6 +48,7 @@ def _load_catalogue():
 
 
 E, T, SPLITS = _load_catalogue()
+
 
 def round_step(x, step, minimum):
     """Round to the machine's real weight step (half up); never below the minimum."""
@@ -57,7 +65,7 @@ def start_weight(ex, level, sex, age, body_kg):
     equip, step, minimum, ratios, f_factor = E[ex][:5]
     ratio = ratios[LEVELS.index(level)]
     sex_f = f_factor if sex == "F" else 1.0
-    raw = body_kg * ratio * sex_f * age_factor(age) * 0.90   # week 1 starts at 90% of working weight
+    raw = body_kg * ratio * sex_f * age_factor(age) * 0.90  # week 1 starts at 90% of working weight
     return round_step(raw, step, minimum)
 
 
@@ -77,13 +85,24 @@ def make_profiles(n=400):
         level = "beginner" if years < 1 else ("intermediate" if years < 3 else "advanced")
         days = random.choice(DAYS_BY_LEVEL[level])
         goal = random.choice(["muscle", "strength", "fat_loss"])
-        rows.append(dict(profile_id=pid, sex=sex, age=age, height_cm=height, weight_kg=weight,
-                         years_training=years, level=level, days_per_week=days, goal=goal))
+        rows.append(
+            dict(
+                profile_id=pid,
+                sex=sex,
+                age=age,
+                height_cm=height,
+                weight_kg=weight,
+                years_training=years,
+                level=level,
+                days_per_week=days,
+                goal=goal,
+            )
+        )
     return rows
 
 
 def rep_range(role, goal, level):
-    if level == "beginner":                    # lighter loads and technique first
+    if level == "beginner":  # lighter loads and technique first
         return (8, 12) if goal == "strength" else (10, 15)
     if goal == "strength":
         return (4, 6) if role == "compound" else (8, 12)
@@ -98,7 +117,7 @@ def set_count(level, role, position):
         return 3
     if level == "intermediate":
         return 4 if role == "compound" else 3
-    return (5 if position == 0 else 4) if role == "compound" else 3   # advanced
+    return (5 if position == 0 else 4) if role == "compound" else 3  # advanced
 
 
 def make_plan(p):
@@ -106,18 +125,41 @@ def make_plan(p):
     split = SPLITS[(p["level"], p["days_per_week"])]
     for d, name in enumerate(DAYS):
         if d not in split:
-            rows.append(dict(profile_id=p["profile_id"], day=name, day_type="Rest", exercise="",
-                             equipment="", muscle="", sets="", rep_min="", rep_max="", start_weight_kg="",
-                             notes="Rest, or an easy 20-30 minute walk"))
+            rows.append(
+                dict(
+                    profile_id=p["profile_id"],
+                    day=name,
+                    day_type="Rest",
+                    exercise="",
+                    equipment="",
+                    muscle="",
+                    sets="",
+                    rep_min="",
+                    rep_max="",
+                    start_weight_kg="",
+                    notes="Rest, or an easy 20-30 minute walk",
+                )
+            )
             continue
         tpl = split[d]
         for pos, ex in enumerate(T[tpl]):
             equip, step, minimum, ratios, ff, role, muscle = E[ex]
             lo, hi = rep_range(role, p["goal"], p["level"])
-            rows.append(dict(
-                profile_id=p["profile_id"], day=name, day_type=tpl, exercise=ex, equipment=equip,
-                muscle=muscle, sets=set_count(p["level"], role, pos), rep_min=lo, rep_max=hi,
-                start_weight_kg=start_weight(ex, p["level"], p["sex"], p["age"], p["weight_kg"]), notes=""))
+            rows.append(
+                dict(
+                    profile_id=p["profile_id"],
+                    day=name,
+                    day_type=tpl,
+                    exercise=ex,
+                    equipment=equip,
+                    muscle=muscle,
+                    sets=set_count(p["level"], role, pos),
+                    rep_min=lo,
+                    rep_max=hi,
+                    start_weight_kg=start_weight(ex, p["level"], p["sex"], p["age"], p["weight_kg"]),
+                    notes="",
+                )
+            )
     return rows
 
 
@@ -134,6 +176,7 @@ def simulate_sessions(p, plan_rows, weeks=12):
     """Simulate a lifter's logbook: real dates, missed days, a deload every 5th week for
     intermediate and advanced lifters, per-set reps. One row per exercise per session."""
     import datetime
+
     out = []
     ex_rows = [r for r in plan_rows if r["exercise"]]
     cap, load, at_weight = {}, {}, {}
@@ -143,12 +186,12 @@ def simulate_sessions(p, plan_rows, weeks=12):
         at_weight[r["exercise"]] = 0
     growth = {"beginner": 0.018, "intermediate": 0.008, "advanced": 0.003}[p["level"]]
     start = datetime.date(2025, 9, 1) + datetime.timedelta(days=7 * random.randint(0, 30))
-    start -= datetime.timedelta(days=start.weekday())            # a Monday
+    start -= datetime.timedelta(days=start.weekday())  # a Monday
     adherence = {"beginner": 0.86, "intermediate": 0.91, "advanced": 0.95}[p["level"]]
     deloads = p["level"] != "beginner"
     day_index = {d: i for i, d in enumerate(DAYS)}
     for w in range(1, weeks + 1):
-        block = (w - 1) % 5 + 1                                   # week inside a 5-week block
+        block = (w - 1) % 5 + 1  # week inside a 5-week block
         is_deload = deloads and block == 5
         missed_days = {d for d in sorted({r["day"] for r in ex_rows}, key=day_index.get) if random.random() > adherence}
         for r in ex_rows:
@@ -168,29 +211,50 @@ def simulate_sessions(p, plan_rows, weeks=12):
             rir = max(0, min(4, int(round(random.gauss((1.2 - 3 * (rel - 0.85)), 0.8)))))
             mn, avg = min(sets), sum(sets) / len(sets)
             if block == 4 and deloads:
-                label = "decrease"                                # planned deload next week
+                label = "decrease"  # planned deload next week
             elif is_deload:
-                label = "increase"                                # back to the pre-deload weight
+                label = "increase"  # back to the pre-deload weight
             else:
                 label = reference_label(mn, avg, rir, lo, hi)
-            if random.random() < 0.05:                            # 5% coach disagreement noise
+            if random.random() < 0.05:  # 5% coach disagreement noise
                 label = random.choice(["increase", "hold", "decrease"])
             date = start + datetime.timedelta(days=7 * (w - 1) + day_index[r["day"]])
-            out.append(dict(profile_id=p["profile_id"], date=date.isoformat(), week=w, weekday=r["day"],
-                            week_in_block=block, deload_week=int(is_deload), sex=p["sex"], age=p["age"],
-                            body_kg=p["weight_kg"], level=p["level"], goal=p["goal"], exercise=ex,
-                            equipment=equip, role=role, weight_kg=work,
-                            weight_to_body_ratio=round(work / p["weight_kg"], 3),
-                            rep_min=lo, rep_max=hi, sets_done=len(sets), reps_per_set="-".join(map(str, sets)),
-                            min_reps=mn, avg_reps=round(avg, 2), rir=rir,
-                            sessions_at_weight=at_weight[ex] + 1, next_action=label))
+            out.append(
+                dict(
+                    profile_id=p["profile_id"],
+                    date=date.isoformat(),
+                    week=w,
+                    weekday=r["day"],
+                    week_in_block=block,
+                    deload_week=int(is_deload),
+                    sex=p["sex"],
+                    age=p["age"],
+                    body_kg=p["weight_kg"],
+                    level=p["level"],
+                    goal=p["goal"],
+                    exercise=ex,
+                    equipment=equip,
+                    role=role,
+                    weight_kg=work,
+                    weight_to_body_ratio=round(work / p["weight_kg"], 3),
+                    rep_min=lo,
+                    rep_max=hi,
+                    sets_done=len(sets),
+                    reps_per_set="-".join(map(str, sets)),
+                    min_reps=mn,
+                    avg_reps=round(avg, 2),
+                    rir=rir,
+                    sessions_at_weight=at_weight[ex] + 1,
+                    next_action=label,
+                )
+            )
             if is_deload:
-                pass                                              # load stays at the pre-deload weight
+                pass  # load stays at the pre-deload weight
             elif label == "increase":
                 load[ex] = round_step(load[ex] + step, step, minimum)
                 at_weight[ex] = 0
             elif label == "decrease":
-                at_weight[ex] = 0                                 # next week is the deload; load itself is kept
+                at_weight[ex] = 0  # next week is the deload; load itself is kept
             else:
                 at_weight[ex] += 1
     return out
@@ -223,8 +287,17 @@ def load_sets(report):
     logs = pd.read_csv(path)
     reps = logs.reps_per_set.astype(str).str.split("-")
     sets = logs.assign(reps=reps).explode("reps")
-    out = pd.DataFrame({"lifter": "S" + sets.profile_id.astype(str), "date": pd.to_datetime(sets.date),
-                        "exercise": sets.exercise, "set_type": "normal", "weight_kg": sets.weight_kg.astype(float),
-                        "reps": pd.to_numeric(sets.reps, errors="coerce")}).reset_index(drop=True)
-    report.append(f"synthetic: {len(logs)} session rows -> {len(out)} sets from {out.lifter.nunique()} simulated lifters")
+    out = pd.DataFrame(
+        {
+            "lifter": "S" + sets.profile_id.astype(str),
+            "date": pd.to_datetime(sets.date),
+            "exercise": sets.exercise,
+            "set_type": "normal",
+            "weight_kg": sets.weight_kg.astype(float),
+            "reps": pd.to_numeric(sets.reps, errors="coerce"),
+        }
+    ).reset_index(drop=True)
+    report.append(
+        f"synthetic: {len(logs)} session rows -> {len(out)} sets from {out.lifter.nunique()} simulated lifters"
+    )
     return out

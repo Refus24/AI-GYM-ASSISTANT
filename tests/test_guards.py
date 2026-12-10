@@ -1,4 +1,5 @@
 """gymcoach.guards: safety rules applied on top of the model (live and offline)."""
+
 import pytest
 
 from gymcoach import guards
@@ -44,16 +45,23 @@ def test_empty_session_counts_as_not_done():
     assert not guards.all_sets_done([], 3, 6)
 
 
-@pytest.mark.parametrize("weight,action,step,minimum,expected", [
-    (60, "increase", 2.5, 0, 62.5), (60, "decrease", 2.5, 0, 57.5), (60, "hold", 2.5, 0, 60),
-    (60, "increase", 20, 0, 60 + MAX_STEP_KG),   # never more than one capped step
-    (0, "hold", 2.5, 20, 20),                     # never below the bar / machine minimum
-    (-20, "decrease", 2.5, 0, 0),                 # never negative
-])
+@pytest.mark.parametrize(
+    "weight,action,step,minimum,expected",
+    [
+        (60, "increase", 2.5, 0, 62.5),
+        (60, "decrease", 2.5, 0, 57.5),
+        (60, "hold", 2.5, 0, 60),
+        (60, "increase", 20, 0, 60 + MAX_STEP_KG),  # never more than one capped step
+        (0, "hold", 2.5, 20, 20),  # never below the bar / machine minimum
+        (-20, "decrease", 2.5, 0, 0),  # never negative
+    ],
+)
 def test_next_weight_is_bounded(weight, action, step, minimum, expected):
     assert guards.next_weight(weight, action, step, minimum) == expected
 
 
-@pytest.mark.parametrize("reps,expected", [([12, 12, 12], "increase"), ([12, 10, 9], "hold"), ([9, 7, 7], "decrease"), ([], "hold")])
+@pytest.mark.parametrize(
+    "reps,expected", [([12, 12, 12], "increase"), ([12, 10, 9], "hold"), ([9, 7, 7], "decrease"), ([], "hold")]
+)
 def test_rule_baseline(reps, expected):
     assert guards.rule_action(reps, 8, 12)[0] == expected

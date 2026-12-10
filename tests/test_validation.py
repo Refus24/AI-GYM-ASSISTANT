@@ -1,7 +1,15 @@
 """backend.validation: bad input becomes a clear 400, never a crash."""
+
 import pytest
 
-from backend.validation import ValidationError, clean_history, parse_food_query, parse_json, parse_recommend, parse_register
+from backend.validation import (
+    ValidationError,
+    clean_history,
+    parse_food_query,
+    parse_json,
+    parse_recommend,
+    parse_register,
+)
 
 
 @pytest.mark.parametrize("raw", [b"{not json", b"[]", b"null", b"\xff\xfe"])
@@ -14,7 +22,9 @@ def test_empty_body_is_an_empty_object():
     assert parse_json(b"") == {}
 
 
-@pytest.mark.parametrize("body", [{"reps": ["a"]}, {"weight_kg": "heavy"}, {"reps": "888"}, {"rep_min": "x"}, {"day": "monday"}])
+@pytest.mark.parametrize(
+    "body", [{"reps": ["a"]}, {"weight_kg": "heavy"}, {"reps": "888"}, {"rep_min": "x"}, {"day": "monday"}]
+)
 def test_recommend_rejects_wrong_types(body):
     with pytest.raises(ValidationError):
         parse_recommend(body)
@@ -26,8 +36,13 @@ def test_recommend_defaults():
 
 
 def test_broken_history_rows_are_skipped():
-    rows = [{"day": "x", "weight": "heavy"}, None, {"day": 20, "weight": 60, "reps": ["a"]}, {"day": 1, "weight": 0, "reps": [8]},
-            {"day": 3, "weight": 60, "reps": [8, 0, 99]}]
+    rows = [
+        {"day": "x", "weight": "heavy"},
+        None,
+        {"day": 20, "weight": 60, "reps": ["a"]},
+        {"day": 1, "weight": 0, "reps": [8]},
+        {"day": 3, "weight": 60, "reps": [8, 0, 99]},
+    ]
     assert clean_history(rows) == [{"day": 3.0, "weight": 60.0, "reps": [8], "sets_total": 1}]
 
 

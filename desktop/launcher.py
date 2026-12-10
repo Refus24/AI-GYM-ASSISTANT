@@ -3,6 +3,7 @@
 Built into a single Windows .exe by .github/workflows/release.yml (PyInstaller, see
 desktop/ai-gym-assistant.spec). Data is kept in the user's own folder, not next to the .exe.
 """
+
 import os
 import socket
 import sys

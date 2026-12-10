@@ -1,4 +1,5 @@
 """HTTP layer: maps each route to validation -> service -> JSON response."""
+
 import json
 import mimetypes
 import sys
@@ -6,16 +7,24 @@ import time
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
-from gymcoach import catalogue
-from gymcoach.config import WEB_DIR
 from backend import db, inference, llm, settings
 from backend.console import print_decision
-from backend.validation import (ValidationError, parse_food_query, parse_json, parse_login,
-                                parse_recommend, parse_register)
+from backend.validation import (
+    ValidationError,
+    parse_food_query,
+    parse_json,
+    parse_login,
+    parse_recommend,
+    parse_register,
+)
+from gymcoach import catalogue
+from gymcoach.config import WEB_DIR
 
-CORS = {"Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "Content-Type, Authorization",
-        "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS"}
+CORS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+}
 QUIET_PATHS = ("/api/health", "/api/state")  # polled by the app; kept out of the log
 
 
@@ -27,9 +36,15 @@ class HttpError(Exception):
 
 # ---------- route handlers: each returns (status, payload) ----------
 
+
 def health(_req):
-    return 200, {"ok": True, "model": inference.MODEL_INFO, "groq": bool(settings.GROQ_API_KEY),
-                 "foods": len(catalogue.foods()), "exercises": len(catalogue.exercises())}
+    return 200, {
+        "ok": True,
+        "model": inference.MODEL_INFO,
+        "groq": bool(settings.GROQ_API_KEY),
+        "foods": len(catalogue.foods()),
+        "exercises": len(catalogue.exercises()),
+    }
 
 
 def search_foods(req):
@@ -65,8 +80,8 @@ def register(req):
     email, password, name = parse_register(req.json())
     try:
         token = db.register(email, password, name)
-    except db.EmailTaken:
-        raise HttpError(409, "This email already has an account. Log in instead.")
+    except db.EmailTakenError:
+        raise HttpError(409, "This email already has an account. Log in instead.") from None
     return 200, {"token": token, "name": name, "email": email}
 
 
@@ -82,7 +97,9 @@ def login(req):
 def recommend(req):
     rec = parse_recommend(req.json())
     out = inference.recommend(rec)
-    out["llm"] = llm.explain(rec.exercise, rec.weight_kg, rec.reps, out["action"], out["suggested_weight"], out["reason"])
+    out["llm"] = llm.explain(
+        rec.exercise, rec.weight_kg, rec.reps, out["action"], out["suggested_weight"], out["reason"]
+    )
     print_decision(rec, out)
     return 200, out
 
@@ -124,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         line = fmt % args
         if not any(p in line for p in QUIET_PATHS):
-            sys.stderr.write("%s  %s\n" % (time.strftime("%H:%M:%S"), line))
+            sys.stderr.write(f"{time.strftime('%H:%M:%S')}  {line}\n")
 
     def _send(self, status, payload):
         data = json.dumps(payload).encode()

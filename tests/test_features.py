@@ -1,4 +1,5 @@
 """gymcoach.features: the numbers the model reads, shared by training and the backend."""
+
 import math
 
 import pytest
@@ -46,14 +47,30 @@ def test_no_nan_or_inf():
     assert all(not (isinstance(v, float) and (math.isnan(v) or math.isinf(v))) for v in f.values())
 
 
-@pytest.mark.parametrize("name,kind", [("Barbell Bench Press", "barbell"), ("Lat Pulldown (Cable)", "cable"),
-                                       ("Smith Machine Squat", "machine"), ("Pull Up", "bodyweight"), ("Yoga", "other")])
+@pytest.mark.parametrize(
+    "name,kind",
+    [
+        ("Barbell Bench Press", "barbell"),
+        ("Lat Pulldown (Cable)", "cable"),
+        ("Smith Machine Squat", "machine"),
+        ("Pull Up", "bodyweight"),
+        ("Yoga", "other"),
+    ],
+)
 def test_equipment_from_name(name, kind):
     assert equipment_of(name) == kind
 
 
-@pytest.mark.parametrize("cur,nxt,expected", [(60, 62.5, "increase"), (60, 60.4, "hold"), (60, 57.5, "decrease"),
-                                              (200, 201.9, "hold"), (200, 202.5, "increase")])
+@pytest.mark.parametrize(
+    "cur,nxt,expected",
+    [
+        (60, 62.5, "increase"),
+        (60, 60.4, "hold"),
+        (60, 57.5, "decrease"),
+        (200, 201.9, "hold"),
+        (200, 202.5, "increase"),
+    ],
+)
 def test_label_tolerance_is_half_kg_or_one_percent(cur, nxt, expected):
     assert label(cur, nxt) == expected
 

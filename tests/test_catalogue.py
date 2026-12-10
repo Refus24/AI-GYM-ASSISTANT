@@ -1,4 +1,5 @@
 """data/catalogue/ is the only copy of the catalogue; the app's file is generated from it."""
+
 from gymcoach import catalogue
 from gymcoach.config import ROOT
 
@@ -9,8 +10,12 @@ def test_app_catalogue_is_up_to_date():
 
 
 def test_no_other_copies_of_the_catalogue():
-    copies = [p for name in ("exercise_catalogue.csv", "foods.csv", "split_templates.csv")
-              for p in ROOT.rglob(name) if "node_modules" not in p.parts and ".venv" not in p.parts]
+    copies = [
+        p
+        for name in ("exercise_catalogue.csv", "foods.csv", "split_templates.csv")
+        for p in ROOT.rglob(name)
+        if "node_modules" not in p.parts and ".venv" not in p.parts
+    ]
     assert sorted(p.parent.relative_to(ROOT).as_posix() for p in copies) == ["data/catalogue"] * 3
 
 

@@ -8,8 +8,8 @@ G2  never cut weight after a session where every set was done in range and
     the reps were not below the lifter's usual
 G3  if the model is unsure (top probability under the threshold), keep the weight
 """
+
 from dataclasses import dataclass
-from typing import Optional
 
 from .config import CONFIDENCE_THRESHOLD, MAX_STEP_KG
 
@@ -17,7 +17,7 @@ from .config import CONFIDENCE_THRESHOLD, MAX_STEP_KG
 @dataclass(frozen=True)
 class GuardResult:
     action: str
-    guard: Optional[str] = None
+    guard: str | None = None
 
 
 def rule_action(reps, rep_min, rep_max):
@@ -42,8 +42,7 @@ def confidence_guard(action, confidence, threshold=CONFIDENCE_THRESHOLD):
     return GuardResult(action)
 
 
-def apply_guards(action, confidence, reps, sets_planned, rep_min, reps_vs_usual,
-                 threshold=CONFIDENCE_THRESHOLD):
+def apply_guards(action, confidence, reps, sets_planned, rep_min, reps_vs_usual, threshold=CONFIDENCE_THRESHOLD):
     """Apply G1, G2 and G3 (in that order) to the model's action."""
     done = all_sets_done(reps, sets_planned, rep_min)
     if action == "increase" and not done:

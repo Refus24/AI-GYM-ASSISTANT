@@ -1,17 +1,18 @@
 """One command to set up and run the project, on Windows, macOS and Linux.
 
-    python run.py setup      create .venv, install Python packages and the app's npm packages
-    python run.py            start the backend and the app (web), open the browser
-    python run.py backend    start only the backend   (http://localhost:8000/api/health)
-    python run.py app        start only the app       (http://localhost:8081)
-    python run.py phone      start the app for Expo Go on a phone (same Wi-Fi or hotspot)
-    python run.py phone --tunnel   same, through a tunnel when the phone cannot see the PC
-    python run.py build      build the web app; then `python run.py backend` serves app + API on :8000
-    python run.py package    build the single-file desktop app (dist/AI-Gym-Assistant[.exe])
-    python run.py test       run the test suite
-    python run.py train      rebuild the real-data examples and retrain the model
-    python run.py catalogue  regenerate app/src/data/catalogue.js from data/catalogue/*.csv
+python run.py setup      create .venv, install Python packages and the app's npm packages
+python run.py            start the backend and the app (web), open the browser
+python run.py backend    start only the backend   (http://localhost:8000/api/health)
+python run.py app        start only the app       (http://localhost:8081)
+python run.py phone      start the app for Expo Go on a phone (same Wi-Fi or hotspot)
+python run.py phone --tunnel   same, through a tunnel when the phone cannot see the PC
+python run.py build      build the web app; then `python run.py backend` serves app + API on :8000
+python run.py package    build the single-file desktop app (dist/AI-Gym-Assistant[.exe])
+python run.py test       run the test suite
+python run.py train      rebuild the real-data examples and retrain the model
+python run.py catalogue  regenerate app/src/data/catalogue.js from data/catalogue/*.csv
 """
+
 import os
 import shutil
 import subprocess
@@ -75,9 +76,11 @@ def app(mode="web", wait=True):
     if not (APP / "node_modules").exists():
         sh([NPM, "install", "--no-audit", "--no-fund"], cwd=APP)
     free_port(8081 if mode == "web" else 8090)
-    args = {"web": [NPX, "expo", "start", "--web"],
-            "phone": [NPX, "expo", "start", "--lan", "--port", "8090"],
-            "tunnel": [NPX, "expo", "start", "--tunnel", "--port", "8090"]}[mode]
+    args = {
+        "web": [NPX, "expo", "start", "--web"],
+        "phone": [NPX, "expo", "start", "--lan", "--port", "8090"],
+        "tunnel": [NPX, "expo", "start", "--tunnel", "--port", "8090"],
+    }[mode]
     proc = subprocess.Popen(args, cwd=APP)
     return proc.wait() if wait else proc
 
@@ -88,7 +91,9 @@ def start_all():
     front = app(wait=False)
     time.sleep(8)
     webbrowser.open("http://localhost:8000/api/health")
-    print("\nBackend: http://localhost:8000/api/health   App: http://localhost:8081   (Ctrl+C stops both)\n", flush=True)
+    print(
+        "\nBackend: http://localhost:8000/api/health   App: http://localhost:8081   (Ctrl+C stops both)\n", flush=True
+    )
     try:
         front.wait()
     except KeyboardInterrupt:
@@ -101,6 +106,7 @@ def start_all():
 def catalogue_js():
     sys.path.insert(0, str(ROOT))
     from gymcoach.catalogue import app_catalogue_js
+
     (APP / "src" / "data" / "catalogue.js").write_text(app_catalogue_js(), encoding="utf-8")
     print("Wrote app/src/data/catalogue.js")
 
@@ -112,10 +118,17 @@ COMMANDS = {
     "app": app,
     "phone": lambda: app(mode="tunnel" if "--tunnel" in sys.argv else "phone"),
     "build": lambda: sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
-    "package": lambda: (sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
-                        sh([PY, "-m", "pip", "install", "--quiet", "pyinstaller==6.22.3"]),
-                        sh([PY, "-m", "PyInstaller", "desktop/ai-gym-assistant.spec", "--noconfirm"])),
+    "package": lambda: (
+        sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
+        sh([PY, "-m", "pip", "install", "--quiet", "pyinstaller==6.22.3"]),
+        sh([PY, "-m", "PyInstaller", "desktop/ai-gym-assistant.spec", "--noconfirm"]),
+    ),
     "test": lambda: sh([PY, "-m", "pytest"]),
+    "lint": lambda: (
+        sh([PY, "-m", "ruff", "check", "."]),
+        sh([PY, "-m", "ruff", "format", "--check", "."]),
+        sh([PY, "-m", "mypy"]),
+    ),
     "train": lambda: sh([PY, "ml/pipeline.py", "--dataset", "real"]),
     "catalogue": catalogue_js,
 }

@@ -1,4 +1,5 @@
 """Shared fixtures: a real backend on a free port with a throw-away database."""
+
 import json
 import os
 import socket
@@ -28,7 +29,9 @@ class Client:
 
     def request(self, method, path, body=None, token=None, raw=None):
         data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
-        req = urllib.request.Request(self.base + path, data=data, method=method, headers={"Content-Type": "application/json"})
+        req = urllib.request.Request(
+            self.base + path, data=data, method=method, headers={"Content-Type": "application/json"}
+        )
         if token:
             req.add_header("Authorization", "Bearer " + token)
         try:
@@ -67,10 +70,19 @@ def session(day, weight, reps, sets_total=None):
 @pytest.fixture
 def bench():
     """A finished bench press exercise, as the app sends it."""
+
     def make(**kw):
-        body = {"exercise": "Barbell Bench Press", "weight_kg": 60, "reps": [8, 8, 8], "rep_min": 6, "rep_max": 8, "sets_planned": 3}
+        body = {
+            "exercise": "Barbell Bench Press",
+            "weight_kg": 60,
+            "reps": [8, 8, 8],
+            "rep_min": 6,
+            "rep_max": 8,
+            "sets_planned": 3,
+        }
         body.update(kw)
         return body
+
     return make
 
 

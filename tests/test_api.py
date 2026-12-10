@@ -1,12 +1,13 @@
 """End-to-end tests of the HTTP API against a real backend (see conftest.client)."""
+
 import time
 
 import pytest
 
 from tests.conftest import CLIMB, STUCK, session
 
-
 # ---------- system ----------
+
 
 def test_health(client):
     status, body = client.get("/api/health")
@@ -29,12 +30,14 @@ def test_unknown_route_is_404(client):
 
 def test_cors_preflight(client):
     import urllib.request
+
     req = urllib.request.Request(client.base + "/api/recommend", method="OPTIONS")
     with urllib.request.urlopen(req) as r:
         assert r.status == 204 and r.headers["Access-Control-Allow-Origin"] == "*"
 
 
 # ---------- recommend: normal ----------
+
 
 def test_rule_baseline_is_returned(client, bench):
     assert client.post("/api/recommend", bench())[1]["rule"]["action"] == "increase"
@@ -71,6 +74,7 @@ def test_probabilities_sum_to_one(client, bench):
 
 # ---------- recommend: guards through the API ----------
 
+
 def test_g1_through_the_api(client, bench):
     r = client.post("/api/recommend", bench(day=30, reps=[8, 8], history=CLIMB))[1]
     assert r["action"] != "increase"
@@ -89,21 +93,29 @@ def test_one_step_at_most(client, bench):
 
 # ---------- recommend: missing and edge data ----------
 
-@pytest.mark.parametrize("kw,check", [
-    ({"reps": []}, lambda r: r["action"] == "hold"),
-    ({"reps": [0, 0, 0]}, lambda r: r["action"] != "increase"),
-    ({"weight_kg": 0}, lambda r: 0 <= r["suggested_weight"] <= 22.5),
-    ({"weight_kg": -20}, lambda r: r["suggested_weight"] >= 0),
-    ({"exercise": "Not A Real Exercise"}, lambda r: r["step"] == 2.5),
-    ({"reps": [8] * 10}, lambda r: True),
-    ({"history": [{"day": "x", "weight": "heavy"}, None, {"day": 20, "weight": 60, "reps": ["a"]}]}, lambda r: r["history_used"] == 0),
-])
+
+@pytest.mark.parametrize(
+    "kw,check",
+    [
+        ({"reps": []}, lambda r: r["action"] == "hold"),
+        ({"reps": [0, 0, 0]}, lambda r: r["action"] != "increase"),
+        ({"weight_kg": 0}, lambda r: 0 <= r["suggested_weight"] <= 22.5),
+        ({"weight_kg": -20}, lambda r: r["suggested_weight"] >= 0),
+        ({"exercise": "Not A Real Exercise"}, lambda r: r["step"] == 2.5),
+        ({"reps": [8] * 10}, lambda r: True),
+        (
+            {"history": [{"day": "x", "weight": "heavy"}, None, {"day": 20, "weight": 60, "reps": ["a"]}]},
+            lambda r: r["history_used"] == 0,
+        ),
+    ],
+)
 def test_edge_cases_answer_safely(client, bench, kw, check):
     status, r = client.post("/api/recommend", bench(**kw))
     assert status == 200 and check(r)
 
 
 # ---------- malformed payloads ----------
+
 
 @pytest.mark.parametrize("raw", [b"{not json", b"[]", b"null", b'"text"'])
 def test_malformed_json_is_400(client, raw):
@@ -131,6 +143,7 @@ def test_exercise_catalogue(client):
 
 # ---------- accounts ----------
 
+
 def _register(client, name="T"):
     email = f"user{time.time_ns()}@example.com"
     status, body = client.post("/api/register", {"email": email, "password": "secret123", "name": name})
@@ -138,7 +151,9 @@ def _register(client, name="T"):
     return email, body["token"]
 
 
-@pytest.mark.parametrize("body", [{"email": "bad", "password": "123456"}, {"email": "a@example.com", "password": "123"}])
+@pytest.mark.parametrize(
+    "body", [{"email": "bad", "password": "123456"}, {"email": "a@example.com", "password": "123"}]
+)
 def test_register_validation(client, body):
     assert client.post("/api/register", body)[0] == 400
 
@@ -152,6 +167,7 @@ def test_register_login_and_duplicates(client):
 
 
 # ---------- offline -> online sync of the app state ----------
+
 
 def test_state_needs_login(client):
     assert client.get("/api/state")[0] == 401
@@ -197,6 +213,7 @@ def test_state_must_be_json_object(client):
 
 # ---------- performance ----------
 
+
 def test_average_response_under_200_ms(client, bench):
     t0 = time.perf_counter()
     for _ in range(20):
@@ -206,18 +223,21 @@ def test_average_response_under_200_ms(client, bench):
 
 # ---------- one-process mode: the backend also serves the app's web build ----------
 
+
 def test_serves_the_web_app_when_built(client, tmp_path, monkeypatch):
     from backend import routes
+
     (tmp_path / "index.html").write_text("<html>app</html>")
     (tmp_path / "main.js").write_text("console.log(1)")
     monkeypatch.setattr(routes, "WEB_DIR", tmp_path)
     import urllib.request
+
     with urllib.request.urlopen(client.base + "/") as r:
         assert r.read() == b"<html>app</html>"
     with urllib.request.urlopen(client.base + "/main.js") as r:
         assert "javascript" in r.headers["Content-Type"]
-    with urllib.request.urlopen(client.base + "/some/screen") as r:   # single-page app routes
+    with urllib.request.urlopen(client.base + "/some/screen") as r:  # single-page app routes
         assert r.read() == b"<html>app</html>"
     with urllib.request.urlopen(client.base + "/../../etc/passwd") as r:  # never leaves the build folder
         assert r.read() == b"<html>app</html>"
-    assert client.get("/api/health")[1]["ok"] is True                 # the API still answers
+    assert client.get("/api/health")[1]["ok"] is True  # the API still answers

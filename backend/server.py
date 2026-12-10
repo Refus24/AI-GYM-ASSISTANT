@@ -3,7 +3,7 @@
 Run from the project root:  python -m backend.server      (or: python backend/server.py)
 Then open http://localhost:8000/api/health
 """
-import os
+
 import sys
 from http.server import ThreadingHTTPServer
 from pathlib import Path

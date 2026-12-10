@@ -8,6 +8,7 @@ Steps: prepare (raw logs -> sets -> sessions -> examples), train (model selectio
 lifters, final model, report and figures), guards (score the confidence guard G3).
 Outputs go to ml/output/<dataset>/. Only the real-data model is copied to backend/model/.
 """
+
 import argparse
 import sys
 from pathlib import Path
@@ -24,14 +25,26 @@ from ml.datasets import common, real, synthetic  # noqa: E402
 
 DATASETS = {
     "real": {
-        "name": "real", "title": "Real data", "loader": real.load_sets,
-        "cv": "leave-one-lifter-out", "nested": True, "bootstrap": 1000, "deploy": True,
+        "name": "real",
+        "title": "Real data",
+        "loader": real.load_sets,
+        "cv": "leave-one-lifter-out",
+        "nested": True,
+        "bootstrap": 1000,
+        "deploy": True,
     },
     "synthetic": {
         # 400 simulated lifters: 5 group folds and the final setting only, to keep the run short
-        "name": "synthetic", "title": "Synthetic data", "loader": synthetic.load_sets,
-        "cv": "group-k-fold", "folds": 5, "nested": False, "default_model": "forest_d10",
-        "candidates": ["tree_d3", "tree_d6", "forest_d10"], "bootstrap": 200, "deploy": False,
+        "name": "synthetic",
+        "title": "Synthetic data",
+        "loader": synthetic.load_sets,
+        "cv": "group-k-fold",
+        "folds": 5,
+        "nested": False,
+        "default_model": "forest_d10",
+        "candidates": ["tree_d3", "tree_d6", "forest_d10"],
+        "bootstrap": 200,
+        "deploy": False,
     },
 }
 STEPS = ("prepare", "train", "guards")
@@ -45,10 +58,16 @@ def prepare(cfg, out_dir):
     sets.to_csv(out_dir / "sets.csv", index=False)
     sessions.to_csv(out_dir / "sessions.csv", index=False)
     examples.to_csv(out_dir / "examples.csv", index=False)
-    report += ["", f"TOTAL: {len(sets)} working sets, {len(sessions)} exercise sessions, {len(examples)} training examples "
-                   f"from {examples.lifter.nunique()} lifters",
-               "Examples per lifter: " + repr(examples.lifter.value_counts().sort_index().to_dict()) if examples.lifter.nunique() <= 20 else "",
-               "Label share (what lifters did next session): " + repr(examples.next_action.value_counts(normalize=True).round(3).to_dict())]
+    report += [
+        "",
+        f"TOTAL: {len(sets)} working sets, {len(sessions)} exercise sessions, {len(examples)} training examples "
+        f"from {examples.lifter.nunique()} lifters",
+        "Examples per lifter: " + repr(examples.lifter.value_counts().sort_index().to_dict())
+        if examples.lifter.nunique() <= 20
+        else "",
+        "Label share (what lifters did next session): "
+        + repr(examples.next_action.value_counts(normalize=True).round(3).to_dict()),
+    ]
     (out_dir / "data_report.txt").write_text("\n".join(line for line in report if line is not None) + "\n")
     print("\n".join(report))
 

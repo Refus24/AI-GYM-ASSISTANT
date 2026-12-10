@@ -1,7 +1,7 @@
 """Request validation: turns raw JSON / query strings into typed values or a 400 error."""
+
 import json
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 class ValidationError(ValueError):
@@ -33,8 +33,8 @@ class RecommendRequest:
     rep_min: int
     rep_max: int
     sets_planned: int
-    step: Optional[float] = None
-    day: Optional[float] = None
+    step: float | None = None
+    day: float | None = None
     history: list = field(default_factory=list)
 
 
@@ -66,8 +66,14 @@ def clean_history(raw, limit=40):
             reps = [int(r) for r in h.get("reps", []) if 0 < int(r) <= 50]
             if w <= 0 or not reps:
                 continue
-            out.append({"day": float(h.get("day", len(out) * 3)), "weight": w, "reps": reps,
-                        "sets_total": int(h.get("sets_total") or len(reps))})
+            out.append(
+                {
+                    "day": float(h.get("day", len(out) * 3)),
+                    "weight": w,
+                    "reps": reps,
+                    "sets_total": int(h.get("sets_total") or len(reps)),
+                }
+            )
         except (TypeError, ValueError, AttributeError):
             continue
     out.sort(key=lambda x: x["day"])
