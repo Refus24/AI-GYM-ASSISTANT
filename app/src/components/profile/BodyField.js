@@ -3,8 +3,6 @@ import { Text, TextInput, View } from 'react-native';
 import { s } from '../../styles';
 import { C } from '../../theme';
 
-/* ---------- 3 · Profile ---------- */
-
 export function BodyField({ label, value, onChangeText, unit }) {
   const [focus, setFocus] = useState(false);
   return (

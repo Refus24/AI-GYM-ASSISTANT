@@ -1,7 +1,6 @@
 import { Platform, StyleSheet } from 'react-native';
 import { C, TOP } from './theme';
 
-/* ---------- styles ---------- */
 export const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg },
 

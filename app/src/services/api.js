@@ -60,7 +60,7 @@ export const api = {
   recommend: (b) => call('/api/recommend', { method: 'POST', body: b, timeout: 9000 }),
 };
 
-// ---- offline accounts (used only when the backend cannot be reached). Demo-grade hash, not for real passwords. ----
+// Offline accounts, used only when the backend cannot be reached. Demo-grade hash, not for real passwords.
 const hash = (s) => {
   let h = 2166136261;
   for (let r = 0; r < 50; r += 1) for (let i = 0; i < s.length; i += 1) { h ^= s.charCodeAt(i) + r; h = Math.imul(h, 16777619) >>> 0; }
@@ -82,7 +82,7 @@ export const localAuth = {
   },
 };
 
-// ---- targets (same formula as the LiftPilot web app) ----
+// Daily targets: Mifflin-St Jeor BMR x 1.5 activity, goal adjustment, protein 1.8 g/kg, fat 28 % of energy.
 export function estimateTargets(p) {
   const w = parseFloat(p.weight); const h = parseFloat(p.height); const a = parseFloat(p.age);
   if (!(w > 0 && h > 0 && a > 0)) return { kcal: 2400, protein: 160, carbs: 280, fat: 70 };

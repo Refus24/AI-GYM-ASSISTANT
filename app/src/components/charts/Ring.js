@@ -6,8 +6,6 @@ import { C } from '../../theme';
 import { fmtInt } from '../../utils/format';
 import { AnimatedCircle, CountUp, useTween } from '../animation';
 
-/* ---------- 2 · Nutrition ---------- */
-
 export function Ring({ active, value, goal, size = 168, stroke = 15 }) {
   const p = useTween(1, active, 1300);
   const r = (size - stroke) / 2;

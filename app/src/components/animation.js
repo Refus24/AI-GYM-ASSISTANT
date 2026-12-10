@@ -18,7 +18,7 @@ export const AnimatedPath = Animated.createAnimatedComponent(Platform.OS === 'we
 
 export const AnimatedCircle = Animated.createAnimatedComponent(Platform.OS === 'web' ? noCollapse(Circle) : Circle);
 
-/* ---------- animation helpers ---------- */
+// Animation helpers shared by the screens.
 
 export function useTween(target, active, duration = 900, delay = 0) {
   const v = useRef(new Animated.Value(0)).current;

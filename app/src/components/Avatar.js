@@ -3,8 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { C } from '../theme';
 
-/* ---------- shared UI ---------- */
-
 export function Avatar({ letter, size = 38, ring = false }) {
   const inner = (
     <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>

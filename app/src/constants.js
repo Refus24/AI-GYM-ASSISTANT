@@ -4,14 +4,14 @@ export const PAGES = ['Workout', 'Progress', 'Nutrition', 'Profile'];
 
 export const PROFILE_PAGE = 3;
 
-// demo constants
+// The demo calendar starts on Thursday of week 6, with 5 earlier weeks of history.
 export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export const DAY_SHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export const START_WEEK = 6;
 
-export const START_DAY = 3; // Thursday, like the video
+export const START_DAY = 3; // Thursday
 
 export const START_STREAK = 9;
 

@@ -4,8 +4,6 @@ import { s } from '../styles';
 import { C } from '../theme';
 import { PressableScale } from './animation';
 
-/* ---------- 0 · Workout ---------- */
-
 export function StatChip({ label, children, onPress, hot }) {
   const inner = (
     <View style={[s.chip, hot && { borderColor: C.lime }]}>

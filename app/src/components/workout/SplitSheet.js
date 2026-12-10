@@ -5,7 +5,7 @@ import { s } from '../../styles';
 import { PressableScale } from '../animation';
 import { Sheet } from '../Sheet';
 
-/* ---------- split planner sheet ---------- */
+// Bottom sheet to choose the workout of each day of the current week.
 
 export function SplitSheet({ visible, onClose, weeks, todayIdx, onPick }) {
   const cur = weeks[weeks.length - 1];

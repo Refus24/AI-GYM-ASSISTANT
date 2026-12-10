@@ -5,8 +5,6 @@ import { s } from '../../styles';
 import { C } from '../../theme';
 import { AnimatedCircle, AnimatedPath, useTween } from '../animation';
 
-/* ---------- 1 · Progress ---------- */
-
 export function LineChart({ active, labels, values, sel, onSelect }) {
   const [w, setW] = useState(0);
   const H = 200, pl = 22, pr = 22, pt = 18, pb = 34;

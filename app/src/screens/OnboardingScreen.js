@@ -9,7 +9,7 @@ import { s } from '../styles';
 import { C, TOP } from '../theme';
 import { digits } from '../utils/format';
 
-/* ---------- onboarding (name comes from here, not from Profile) ---------- */
+// First-run questions (name, body data, how you train); the plan and the starting weights are built from the answers.
 
 export function Onboarding({ onDone, name: initName }) {
   const [step, setStep] = useState(initName ? 1 : 0);

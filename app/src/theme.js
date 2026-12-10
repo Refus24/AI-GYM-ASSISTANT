@@ -1,6 +1,6 @@
 import { Platform, StatusBar } from 'react-native';
 
-// theme (colors from the video)
+// Dark theme with a lime accent.
 export const C = {
   bg: '#090d15', card: '#101725', row: '#0c1220', line: '#1b2435',
   text: '#f4f6fb', muted: '#8a93a8', dim: '#566079',

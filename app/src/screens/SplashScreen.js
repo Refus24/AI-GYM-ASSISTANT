@@ -3,7 +3,7 @@ import { Animated, Easing, Text, View } from 'react-native';
 import { ND } from '../components/animation';
 import { s } from '../styles';
 
-/* ---------- splash (the video's title card) ---------- */
+// Animated title card shown while the saved data loads.
 
 export function Splash({ onDone }) {
   const v = useRef(new Animated.Value(0)).current;

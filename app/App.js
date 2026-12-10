@@ -27,8 +27,6 @@ import { s } from './src/styles';
 import { C, TOP } from './src/theme';
 import { todayKey } from './src/utils/format';
 
-/* ---------- app shell ---------- */
-
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
   const bg = 'radial-gradient(60% 40% at 20% 20%, rgba(132,204,22,0.10), transparent), #05070c';
   document.documentElement.style.background = '#05070c';
