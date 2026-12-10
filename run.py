@@ -1,0 +1,130 @@
+"""One command to set up and run the project, on Windows, macOS and Linux.
+
+    python run.py setup      create .venv, install Python packages and the app's npm packages
+    python run.py            start the backend and the app (web), open the browser
+    python run.py backend    start only the backend   (http://localhost:8000/api/health)
+    python run.py app        start only the app       (http://localhost:8081)
+    python run.py phone      start the app for Expo Go on a phone (same Wi-Fi or hotspot)
+    python run.py phone --tunnel   same, through a tunnel when the phone cannot see the PC
+    python run.py build      build the web app; then `python run.py backend` serves app + API on :8000
+    python run.py package    build the single-file desktop app (dist/AI-Gym-Assistant[.exe])
+    python run.py test       run the test suite
+    python run.py train      rebuild the real-data examples and retrain the model
+    python run.py catalogue  regenerate app/src/data/catalogue.js from data/catalogue/*.csv
+"""
+import os
+import shutil
+import subprocess
+import sys
+import time
+import venv
+import webbrowser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VENV = ROOT / ".venv"
+PY = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+APP = ROOT / "app"
+NPM = "npm.cmd" if os.name == "nt" else "npm"
+NPX = "npx.cmd" if os.name == "nt" else "npx"
+
+
+def sh(cmd, cwd=ROOT, **kw):
+    print("$", " ".join(map(str, cmd)), flush=True)
+    return subprocess.run(list(map(str, cmd)), cwd=cwd, check=True, **kw)
+
+
+def setup():
+    if not PY.exists():
+        print("Creating .venv ...")
+        venv.create(VENV, with_pip=True)
+    sh([PY, "-m", "pip", "install", "--quiet", "--upgrade", "pip"])
+    sh([PY, "-m", "pip", "install", "--quiet", "-r", ROOT / "requirements-dev.txt"])
+    if shutil.which(NPM) is None:
+        sys.exit("Node.js is missing: install the LTS version from https://nodejs.org, then run: python run.py setup")
+    sh([NPM, "install", "--no-audit", "--no-fund"], cwd=APP)
+    print("\nSetup done. Start everything with: python run.py")
+
+
+def ensure_ready():
+    if not PY.exists():
+        setup()
+
+
+def free_port(port):
+    """Stop an old copy of the backend or the app that still holds the port."""
+    if os.name == "nt":
+        out = subprocess.run(["netstat", "-ano"], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) >= 5 and parts[1].endswith(f":{port}") and parts[3] == "LISTENING":
+                subprocess.run(["taskkill", "/PID", parts[4], "/F"], capture_output=True)
+    elif shutil.which("lsof"):
+        pids = subprocess.run(["lsof", "-ti", f"tcp:{port}"], capture_output=True, text=True).stdout.split()
+        for pid in pids:
+            subprocess.run(["kill", pid])
+
+
+def backend(wait=True):
+    free_port(8000)
+    proc = subprocess.Popen([str(PY), "-m", "backend.server"], cwd=ROOT)
+    return proc.wait() if wait else proc
+
+
+def app(mode="web", wait=True):
+    if not (APP / "node_modules").exists():
+        sh([NPM, "install", "--no-audit", "--no-fund"], cwd=APP)
+    free_port(8081 if mode == "web" else 8090)
+    args = {"web": [NPX, "expo", "start", "--web"],
+            "phone": [NPX, "expo", "start", "--lan", "--port", "8090"],
+            "tunnel": [NPX, "expo", "start", "--tunnel", "--port", "8090"]}[mode]
+    proc = subprocess.Popen(args, cwd=APP)
+    return proc.wait() if wait else proc
+
+
+def start_all():
+    back = backend(wait=False)
+    time.sleep(3)
+    front = app(wait=False)
+    time.sleep(8)
+    webbrowser.open("http://localhost:8000/api/health")
+    print("\nBackend: http://localhost:8000/api/health   App: http://localhost:8081   (Ctrl+C stops both)\n", flush=True)
+    try:
+        front.wait()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        for p in (front, back):
+            p.terminate()
+
+
+def catalogue_js():
+    sys.path.insert(0, str(ROOT))
+    from gymcoach.catalogue import app_catalogue_js
+    (APP / "src" / "data" / "catalogue.js").write_text(app_catalogue_js(), encoding="utf-8")
+    print("Wrote app/src/data/catalogue.js")
+
+
+COMMANDS = {
+    "setup": setup,
+    "start": start_all,
+    "backend": backend,
+    "app": app,
+    "phone": lambda: app(mode="tunnel" if "--tunnel" in sys.argv else "phone"),
+    "build": lambda: sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
+    "package": lambda: (sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
+                        sh([PY, "-m", "pip", "install", "--quiet", "pyinstaller==6.22.3"]),
+                        sh([PY, "-m", "PyInstaller", "desktop/ai-gym-assistant.spec", "--noconfirm"])),
+    "test": lambda: sh([PY, "-m", "pytest"]),
+    "train": lambda: sh([PY, "ml/pipeline.py", "--dataset", "real"]),
+    "catalogue": catalogue_js,
+}
+
+
+if __name__ == "__main__":
+    name = sys.argv[1] if len(sys.argv) > 1 else "start"
+    if name not in COMMANDS:
+        sys.exit(__doc__)
+    if name not in ("setup", "catalogue"):
+        ensure_ready()
+    COMMANDS[name]()

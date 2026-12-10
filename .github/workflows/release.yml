@@ -1,0 +1,56 @@
+name: Release
+
+# Push a tag such as v2.0.0 (or run it by hand) to build the Windows download
+# and attach it to a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows desktop app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Build the web app
+        working-directory: app
+        run: |
+          npm ci
+          npx expo export --platform web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Test
+        run: |
+          pip install -r requirements-dev.txt pyinstaller==6.22.3
+          python ml/pipeline.py --dataset real --steps prepare
+          pytest
+      - name: Package
+        run: pyinstaller desktop/ai-gym-assistant.spec --noconfirm
+      - name: Smoke test the .exe
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/AI-Gym-Assistant.exe -PassThru
+          Start-Sleep -Seconds 25
+          $r = Invoke-RestMethod http://localhost:8000/api/health
+          Stop-Process -Id $p.Id -Force
+          if (-not $r.ok -or $r.model -notlike "real-data coach*") { throw "health check failed: $($r | ConvertTo-Json)" }
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: dist/AI-Gym-Assistant.exe
+          generate_release_notes: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-Gym-Assistant-windows
+          path: dist/AI-Gym-Assistant.exe
