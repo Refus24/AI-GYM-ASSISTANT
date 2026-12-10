@@ -11,13 +11,15 @@ export const store = {
 };
 
 // Where is the Python backend? Found automatically, nothing to type:
-//  - in the browser: the same computer that serves the app (localhost or the PC's IP), port 8000
+//  - in the browser: the backend that served the page, or port 8000 next to Expo's dev server
 //  - on a phone with Expo Go: the PC that sent the app to the phone (its Wi-Fi IP), port 8000
 //  - Android emulator: 10.0.2.2
 function autoApi() {
   try {
     if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location && window.location.hostname) {
-      return `http://${window.location.hostname}:8000`;
+      // Expo's dev server (8081) runs next to the backend on 8000; a built app is served by the backend itself.
+      const dev = ['8081', '19006'].includes(window.location.port);
+      return dev ? `http://${window.location.hostname}:8000` : window.location.origin;
     }
     const url = (NativeModules && NativeModules.SourceCode && NativeModules.SourceCode.scriptURL) || '';
     const m = url.match(/^https?:\/\/([^/:]+)/);

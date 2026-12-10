@@ -1,0 +1,49 @@
+import { C } from './theme';
+
+export const PAGES = ['Workout', 'Progress', 'Nutrition', 'Profile'];
+
+export const PROFILE_PAGE = 3;
+
+// demo constants
+export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+export const DAY_SHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+export const START_WEEK = 6;
+
+export const START_DAY = 3;
+
+// Thursday, like the video
+export const START_STREAK = 9;
+
+export const BENCH = 'Barbell Bench Press';
+
+export const BENCH_WEEKS = [70, 72.5, 75, 75, 77.5];
+
+// bench kg of weeks 1..5 (week 6 = today's plan)
+export const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+
+export const MEAL_COLOR = { Breakfast: C.orange, Lunch: C.lime, Dinner: '#a78bfa', Snack: C.cyan };
+
+export const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+
+export const SEXES = ['Male', 'Female'];
+
+export const GOALS = ['Build muscle', 'Lose fat', 'Stay fit'];
+
+export const EXPERIENCE = ['< 6 months', '6–12 months', '1–3 years', '3+ years'];
+
+export const STEP = 2.5;
+
+export const SPLITS = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Full', 'Rest'];
+
+export const SPLIT_TITLE = {
+  Push: 'Push Day', Pull: 'Pull Day', Legs: 'Leg Day', Upper: 'Upper Body', Lower: 'Lower Body', Full: 'Full Body', Rest: 'Rest Day',
+};
+
+export const SPLIT_DESC = {
+  Push: 'Chest, shoulders, triceps', Pull: 'Back and biceps', Legs: 'Quads, hamstrings, calves',
+  Upper: 'All upper body', Lower: 'All lower body', Full: 'Whole body in one session', Rest: 'Recovery',
+};
+
+export const SPLIT_SHORT = { Push: 'Push', Pull: 'Pull', Legs: 'Legs', Upper: 'Upper', Lower: 'Lower', Full: 'Full', Rest: 'Rest' };
