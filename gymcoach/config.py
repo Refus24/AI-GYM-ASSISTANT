@@ -11,17 +11,18 @@ WEB_DIR = ROOT / "app" / "dist"
 # Single source of truth for the catalogue data (exercises, foods, split templates).
 CATALOGUE_DIR = ROOT / "data" / "catalogue"
 
-# Trained model used by the backend; written by ml/pipeline.py.
-MODEL_PATH = ROOT / "backend" / "model" / "coach_model_real.joblib"
+# Real workout logs of the 7 lifters (one CSV per lifter, sources in data/SOURCES.md).
+LIFTERS_DIR = ROOT / "data" / "lifters"
 
-# ML working folders (generated data is not committed, see .gitignore).
-ML_DIR = ROOT / "ml"
-REAL_RAW_DIR = ML_DIR / "real_data" / "raw"
-OUTPUT_DIR = ML_DIR / "output"
+# Trained model used by the backend; written by ml/pipeline.py.
+MODEL_PATH = ROOT / "models" / "coach_model.joblib"
+
+# Reports, tables and figures of each pipeline run (results/real, results/synthetic).
+RESULTS_DIR = ROOT / "results"
 
 RANDOM_SEED = 42
 
-# Model chosen by the leave-one-lifter-out search (see ml/output/real/training_log.txt).
+# Model chosen by the leave-one-lifter-out search (see results/real/training_log.txt).
 FOREST_PARAMS = dict(
     n_estimators=200, max_depth=10, min_samples_leaf=10, class_weight="balanced", random_state=RANDOM_SEED, n_jobs=-1
 )

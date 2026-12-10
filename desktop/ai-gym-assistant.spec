@@ -11,7 +11,7 @@ a = Analysis(
     datas=[
         (str(ROOT / "app" / "dist"), "app/dist"),
         (str(ROOT / "data" / "catalogue"), "data/catalogue"),
-        (str(ROOT / "backend" / "model" / "coach_model_real.joblib"), "backend/model"),
+        (str(ROOT / "models" / "coach_model.joblib"), "models"),
     ],
     hiddenimports=collect_submodules("backend") + collect_submodules("gymcoach") + collect_submodules("sklearn.ensemble")
                   + collect_submodules("sklearn.tree") + ["sklearn.compose", "sklearn.pipeline", "sklearn.preprocessing"],

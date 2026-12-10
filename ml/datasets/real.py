@@ -1,8 +1,8 @@
-"""Real dataset: public Strong / Hevy exports of 7 lifters (sources in ml/real_data/SOURCES.md)."""
+"""Real dataset: public Strong / Hevy exports of 7 lifters (sources in data/SOURCES.md)."""
 
 import pandas as pd
 
-from gymcoach.config import REAL_RAW_DIR as RAW
+from gymcoach.config import LIFTERS_DIR as RAW
 
 LB = 0.45359237
 
@@ -48,18 +48,18 @@ SOURCES = [
     (
         "L1",
         "Kaggle joep89/weightlifting (Strong app, lb)",
-        lambda: strong(RAW / "kaggle_joep89_weightlifting/weightlifting_721_workouts.csv", "L1", "lb"),
+        lambda: strong(RAW / "L1_strong_lb.csv", "L1", "lb"),
     ),
     (
         "L2",
         "Kaggle varlopecar/all-time-hevy-workouts-23052025 (Hevy, kg)",
-        lambda: hevy(RAW / "kaggle_varlopecar_hevy/Hevy Workouts.csv", "L2", "weight_kg", "kg", "%d %b %Y, %H:%M"),
+        lambda: hevy(RAW / "L2_hevy_kg.csv", "L2", "weight_kg", "kg", "%d %b %Y, %H:%M"),
     ),
     (
         "L3",
         "Kaggle tejaswinimukesh/hevy-app-workout-dataset-from-dumbbells-to-data (Hevy, lb)",
         lambda: hevy(
-            RAW / "kaggle_tejaswinimukesh_hevy/Hevy_workouts_log_100_weeks.csv",
+            RAW / "L3_hevy_lb.csv",
             "L3",
             "weight_lbs",
             "lb",
@@ -69,18 +69,18 @@ SOURCES = [
     (
         "L4",
         "Kaggle aridoge13/high-intensity-strength-training-data (Hevy, kg)",
-        lambda: hevy(RAW / "kaggle_aridoge13_hit/cleaned_workouts.csv", "L4", "weight_kg", "kg", "%b %d, %Y, %I:%M %p"),
+        lambda: hevy(RAW / "L4_hevy_kg.csv", "L4", "weight_kg", "kg", "%b %d, %Y, %I:%M %p"),
     ),
     (
         "L5",
         "Kaggle jollychappies/weight-training (Strong app, kg)",
-        lambda: strong(RAW / "kaggle_jollychappies_weight_training/strong.csv", "L5", "kg"),
+        lambda: strong(RAW / "L5_strong_kg.csv", "L5", "kg"),
     ),
     (
         "L6",
         "Kaggle jg7fujhfydhgc/fitness-app-dataset (Hevy, kg)",
         lambda: hevy(
-            RAW / "kaggle_jg7fujhfydhgc_fitness_app/kaggle_flattened_sets.csv",
+            RAW / "L6_hevy_kg.csv",
             "L6",
             "weight_kg",
             "kg",
@@ -90,7 +90,7 @@ SOURCES = [
     (
         "L7",
         "GitHub AlexandrosKyriakakis/StrongAppAnalytics (Strong app, kg)",
-        lambda: strong(RAW / "github_alexandros_strong.csv", "L7", "kg"),
+        lambda: strong(RAW / "L7_strong_kg.csv", "L7", "kg"),
     ),
 ]
 

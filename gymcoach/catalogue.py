@@ -14,7 +14,7 @@ def _read(name):
 
 @cache
 def exercises():
-    return _read("exercise_catalogue.csv")
+    return _read("exercises.csv")
 
 
 @cache

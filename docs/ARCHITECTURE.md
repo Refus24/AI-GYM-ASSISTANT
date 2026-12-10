@@ -25,7 +25,7 @@ flowchart LR
         P --> T[training.py]
     end
     CSV[(data/catalogue/*.csv)]
-    MODEL[(backend/model/coach_model_real.joblib)]
+    MODEL[(models/coach_model.joblib)]
 
     SV -- "POST /api/recommend" --> R
     I --> F & G

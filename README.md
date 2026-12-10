@@ -12,9 +12,9 @@ safety rules. It reads the user's own history for that exercise and explains its
 Refik Saliji (132024) · *Introduction to Artificial Intelligence* · South East European University · Prof. Azir Aliu
 
 <p>
-  <img src="docs/screenshots/screen_06_workout.png" width="220">
-  <img src="docs/screenshots/screen_07_ai_after_sets.png" width="220">
-  <img src="docs/screenshots/screen_08_Progress.png" width="220">
+  <img src="docs/screenshots/workout.png" width="220">
+  <img src="docs/screenshots/ai_coach_after_sets.png" width="220">
+  <img src="docs/screenshots/progress.png" width="220">
 </p>
 
 ## Download
@@ -42,10 +42,10 @@ without the test lifter (nested selection over 5 decision trees, 2 random forest
 - On the synthetic data of weeks 2–4 the same pipeline reaches 0.75 macro-F1. That is not a better result:
   the simulated lifters follow the rules that generated them, which is why the project moved to real data.
 
-Full log, per-lifter table, confusion matrix and figures: [`ml/output/real/`](ml/output/real/) ·
-step-by-step notebook with outputs: [`ml/AI_Gym_Walkthrough.ipynb`](ml/AI_Gym_Walkthrough.ipynb)
+Full log, per-lifter table, confusion matrix and figures: [`results/real/`](results/real/) ·
+step-by-step notebook with outputs: [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb)
 
-<img src="ml/output/real/results.png" width="640">
+<img src="results/real/results.png" width="640">
 
 ## How it works
 
@@ -69,7 +69,7 @@ design decisions and their reasons: [`docs/DESIGN.md`](docs/DESIGN.md), model ca
 ## Data
 
 Public Strong and Hevy exports of 7 lifters from Kaggle (6) and GitHub (1); links and licenses in
-[`ml/real_data/SOURCES.md`](ml/real_data/SOURCES.md).
+[`data/SOURCES.md`](data/SOURCES.md).
 
 28,690 working sets → 8,592 exercise sessions → **7,032 training examples**. The label of each example is what
 that lifter actually did the next time (hold 45.7 %, increase 33.7 %, decrease 20.6 %).
@@ -103,24 +103,25 @@ The Groq key is optional. Copy `backend/.env.example` to `backend/.env` and past
 ## Project structure
 
 ```
-gymcoach/        shared core: features, safety rules, model definition, settings, catalogue
-backend/         HTTP API: routes, validation, inference, database, optional LLM
-ml/              one pipeline for both datasets
-  datasets/        real (7 lifters), synthetic (weeks 2-4), common steps
-  training.py      model selection, evaluation, report, figures
-  real_data/       raw CSV exports + SOURCES.md
-  output/          logs, tables and figures of each run
-app/             React Native (Expo SDK 58)
-  src/screens/     Workout, Progress, Nutrition, Profile, Auth, Onboarding, Splash
-  src/components/  reusable UI, charts
-  src/domain/      plans, statistics, the history sent to the coach
-  src/services/    backend client, offline storage
-  src/data/        catalogue.js (generated from data/catalogue/)
-data/catalogue/  exercises, foods, split templates: the only copy
-desktop/         single-file desktop build (PyInstaller)
-tests/           pytest: features, guards, validation, API, pipeline, catalogue
-app/__tests__/   Jest: plan, history, statistics, storage, backend client, app render
-.github/         CI (lint, tests, builds) on every push; a release builds the Windows download
+app/            mobile + web app (React Native, Expo SDK 58)
+  src/screens/    Workout, Progress, Nutrition, Profile, Auth, Onboarding, Splash
+  src/components/ reusable UI and charts
+  src/domain/     workout plans, statistics, the history sent to the coach
+  src/services/   backend client and offline storage
+backend/        HTTP API: routes, validation, inference, database, optional LLM
+gymcoach/       shared core used by backend and training: features, safety rules, model
+ml/             training pipeline (one command for both datasets)
+  datasets/       real (7 lifters), synthetic (weeks 2-4), shared steps
+data/
+  lifters/        real workout logs, one CSV per lifter (L1-L7), sources in SOURCES.md
+  catalogue/      exercises, foods, split templates (the only copy)
+models/         trained model the backend loads
+results/        logs, tables and figures of each training run (real, synthetic)
+notebooks/      step-by-step walkthrough with outputs
+tests/          pytest: features, safety rules, validation, API, pipeline, catalogue
+docs/           architecture, design, model card, data card, screenshots
+desktop/        single-file desktop build (PyInstaller)
+.github/        CI on every push; a release builds the Windows download
 ```
 
 ## Limits
@@ -137,4 +138,4 @@ The project idea, the decisions, the data choice and the evaluation are mine.
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE). The datasets keep their own licenses (see `ml/real_data/SOURCES.md`).
+MIT, see [`LICENSE`](LICENSE). The datasets keep their own licenses (see `data/SOURCES.md`).

@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | What | Workout logs exported from the Strong and Hevy apps by 7 people who published them |
-| Where | 6 Kaggle datasets and 1 GitHub repository; links and licenses in [`ml/real_data/SOURCES.md`](../ml/real_data/SOURCES.md) |
-| Files kept | Only the CSV files the pipeline reads, in `ml/real_data/raw/` |
+| Where | 6 Kaggle datasets and 1 GitHub repository; links and licenses in [`data/SOURCES.md`](SOURCES.md) |
+| Files kept | Only the CSV files the pipeline reads, in `data/lifters/` |
 | Personal data | None used: only date, exercise, weight, reps (and set type to remove warm-ups). No names, emails, body data |
 | Period | Oct 2015 to Nov 2026, different for each lifter |
 
@@ -31,7 +31,7 @@
    (hold 45.7 %, increase 33.7 %, decrease 20.6 %).
 
 Generated files (`sets.csv`, `sessions.csv`, `examples.csv`) are rebuilt in seconds and are not committed.
-The report of each run is `ml/output/real/data_report.txt`.
+The report of each run is `results/real/data_report.txt`.
 
 ### Known issues
 
@@ -46,6 +46,6 @@ Not used by the app.
 
 ## Catalogue data (`data/catalogue/`)
 
-`exercise_catalogue.csv` (49 exercises: equipment, weight step, minimum weight, strength ratios per level, female factor,
+`exercises.csv` (49 exercises: equipment, weight step, minimum weight, strength ratios per level, female factor,
 muscle, role), `foods.csv` (177 foods per 100 g with a typical serving; approximate values),
 `split_templates.csv` (weekly plans per level and days per week). Written for this project; the only copy.

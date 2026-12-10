@@ -17,7 +17,7 @@ addopts = "-q"
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["app", "ml/AI_Gym_Walkthrough.ipynb"]
+extend-exclude = ["app", "notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "N"]

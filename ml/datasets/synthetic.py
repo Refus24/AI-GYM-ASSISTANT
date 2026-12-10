@@ -13,9 +13,9 @@ from collections import defaultdict
 import pandas as pd
 
 from gymcoach import catalogue
-from gymcoach.config import ML_DIR, RANDOM_SEED
+from gymcoach.config import RANDOM_SEED, RESULTS_DIR
 
-DATA_DIR = ML_DIR / "data" / "synthetic"
+DATA_DIR = RESULTS_DIR / "synthetic" / "generated"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 LEVELS = ["beginner", "intermediate", "advanced"]
 DAYS_BY_LEVEL = {"beginner": [2, 3, 3], "intermediate": [3, 4, 4, 5], "advanced": [5, 5, 6]}
@@ -261,7 +261,7 @@ def simulate_sessions(p, plan_rows, weeks=12):
 
 
 def generate(n_lifters=400, seed=RANDOM_SEED):
-    """Write profiles.csv, weekly_plans.csv and session_logs.csv to ml/data/synthetic/."""
+    """Write profiles.csv, weekly_plans.csv and session_logs.csv to results/synthetic/generated/."""
     random.seed(seed)
     profiles = make_profiles(n_lifters)
     plans, sessions = [], []

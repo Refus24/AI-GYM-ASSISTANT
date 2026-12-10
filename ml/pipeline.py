@@ -6,7 +6,7 @@
 
 Steps: prepare (raw logs -> sets -> sessions -> examples), train (model selection on unseen
 lifters, final model, report and figures), guards (score the confidence guard G3).
-Outputs go to ml/output/<dataset>/. Only the real-data model is copied to backend/model/.
+Outputs go to results/<dataset>/. Only the real-data model is copied to models/.
 """
 
 import argparse
@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
 
 import pandas as pd  # noqa: E402
 
-from gymcoach.config import MODEL_PATH, OUTPUT_DIR  # noqa: E402
+from gymcoach.config import MODEL_PATH, RESULTS_DIR  # noqa: E402
 from ml import training  # noqa: E402
 from ml.datasets import common, real, synthetic  # noqa: E402
 
@@ -83,7 +83,7 @@ def main(argv=None):
         ap.error(f"unknown step(s): {', '.join(sorted(unknown))}")
 
     cfg = DATASETS[args.dataset]
-    out_dir = OUTPUT_DIR / cfg["name"]
+    out_dir = RESULTS_DIR / cfg["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
     if "prepare" in steps or not (out_dir / "examples.csv").exists():
         prepare(cfg, out_dir)

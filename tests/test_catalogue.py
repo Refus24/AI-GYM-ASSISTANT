@@ -12,7 +12,7 @@ def test_app_catalogue_is_up_to_date():
 def test_no_other_copies_of_the_catalogue():
     copies = [
         p
-        for name in ("exercise_catalogue.csv", "foods.csv", "split_templates.csv")
+        for name in ("exercises.csv", "foods.csv", "split_templates.csv")
         for p in ROOT.rglob(name)
         if "node_modules" not in p.parts and ".venv" not in p.parts
     ]

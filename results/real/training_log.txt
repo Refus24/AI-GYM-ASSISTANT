@@ -20,7 +20,7 @@
 [2026-12-10 18:25:42] baseline: always hold                    accuracy=0.457  macro-F1=0.209
 [2026-12-10 18:25:42] baseline: rule 8+ reps (proposal)        accuracy=0.390  macro-F1=0.285
 [2026-12-10 18:25:42] baseline: personal double progression    accuracy=0.442  macro-F1=0.369
-[2026-12-10 18:25:44] Final model: forest_d10, trained on all 7032 examples, saved to backend/model/coach_model_real.joblib
+[2026-12-10 18:25:44] Final model: forest_d10, trained on all 7032 examples, saved to models/coach_model.joblib
 [2026-12-10 18:25:44] Per held-out lifter (AI coach vs personal rule, macro-F1):
 lifter  examples  tree_macro_f1  rule_macro_f1  tree_accuracy  rule_accuracy
     L1      1773         0.4483         0.3211         0.5392         0.3621
