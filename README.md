@@ -3,7 +3,6 @@
 [![CI](https://github.com/Refus24/AI-GYM-ASSISTANT/actions/workflows/ci.yml/badge.svg)](https://github.com/Refus24/AI-GYM-ASSISTANT/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
 ![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58-000020)
-![License](https://img.shields.io/badge/license-MIT-green)
 
 A workout app that decides whether to **increase, hold or decrease** the weight of an exercise next session.
 The decision comes from a random forest trained on **real training logs of 7 lifters** and is checked by explicit
@@ -136,6 +135,7 @@ desktop/        single-file desktop build (PyInstaller)
 I used AI assistants (Claude) to help write and review parts of the code and the documents.
 The project idea, the decisions, the data choice and the evaluation are mine.
 
-## License
+## Copyright
 
-MIT, see [`LICENSE`](LICENSE). The datasets keep their own licenses (see `data/SOURCES.md`).
+© 2026 Refik Saliji. All rights reserved. This code may not be copied, changed or reused without my permission.
+The datasets keep their own licenses (see `data/SOURCES.md`).

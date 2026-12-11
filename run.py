@@ -110,9 +110,9 @@ def start_all():
     time.sleep(3)
     front = app(wait=False)
     time.sleep(8)
-    webbrowser.open("http://localhost:8000/api/health")
+    webbrowser.open("http://localhost:8081")
     print(
-        "\nBackend: http://localhost:8000/api/health   App: http://localhost:8081   (Ctrl+C stops both)\n",
+        "\nApp: http://localhost:8081   (backend: http://localhost:8000/api/health)   Ctrl+C stops both\n",
         flush=True,
     )
     try:
