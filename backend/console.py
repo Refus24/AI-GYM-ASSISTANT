@@ -34,7 +34,7 @@ def print_decision(req, out):
 
 
 def lan_ip():
-    """This computer'sock Wi-Fi address, so a phone on the same network can reach the backend."""
+    """This computer's Wi-Fi address, so a phone on the same network can reach the backend."""
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             sock.connect(("8.8.8.8", 80))
