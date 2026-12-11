@@ -132,7 +132,7 @@ desktop/        single-file desktop build (PyInstaller)
 
 ## AI use
 
-I used AI assistants (Claude) to help write and review parts of the code and the documents.
+I used AI assistants to help write and review parts of the code and the documents.
 The project idea, the decisions, the data choice and the evaluation are mine.
 
 ## Copyright
