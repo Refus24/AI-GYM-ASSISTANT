@@ -17,6 +17,9 @@ Restructured after the professor's review.
 - Docs: architecture, design decisions, model card, data card.
 - **Clean layout**: `data/lifters/` (one CSV per lifter), `models/`, `results/`, `notebooks/` at the top level
   instead of deep download folders inside `ml/`.
+- **Smaller parts**: `App.js` split into hooks, pager and tab bar; calendar, coach request and banner text are
+  tested functions; styles by area; `ml/training/` package; web server apart from routes; the unused `tree` key
+  left the `/api/recommend` reply.
 - **Readable code**: descriptive names instead of one-letter ones, small functions (`features()`,
   `training.evaluate()` split into named steps), Prettier and ruff formatting at 100 columns.
   Every training number and the saved model were checked to be identical after the rewrite.

@@ -88,7 +88,7 @@ python run.py           # backend on :8000 and the app on :8081
 |---|---|
 | `python run.py backend` | Backend only. Check http://localhost:8000/api/health |
 | `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
-| `python run.py test` | 101 Python tests (pytest) and 30 app tests (Jest) |
+| `python run.py test` | 101 Python tests (pytest) and 40 app tests (Jest) |
 | `python run.py lint` | ruff + mypy (Python), ESLint (app) |
 | `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
 | `python run.py build` | Build the web app; `python run.py backend` then serves app + API from one port |
@@ -103,11 +103,13 @@ The Groq key is optional. Copy `backend/.env.example` to `backend/.env` and past
 
 ```
 app/            mobile + web app (React Native, Expo SDK 58)
+  App.js          connects the parts below
+  src/hooks/      state and actions: account, workout plan, meals, server, coach
   src/screens/    Workout, Progress, Nutrition, Profile, Auth, Onboarding, Splash
   src/components/ reusable UI and charts
-  src/domain/     workout plans, statistics, the history sent to the coach
+  src/domain/     workout plans, calendar, statistics, coach request, banner text
   src/services/   backend client and offline storage
-backend/        HTTP API: routes, validation, inference, database, optional LLM
+backend/        HTTP API: web server, routes, validation, inference, explanation, database, optional LLM
 gymcoach/       shared core used by backend and training: features, safety rules, model
 ml/             training pipeline (one command for both datasets)
   datasets/       real (7 lifters), synthetic (weeks 2-4), shared steps
