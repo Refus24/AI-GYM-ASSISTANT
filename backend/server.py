@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
 
 from backend import db, inference, settings  # noqa: E402
 from backend.console import lan_ip  # noqa: E402
-from backend.routes import Handler  # noqa: E402
+from backend.http_server import Handler  # noqa: E402
 from gymcoach import catalogue  # noqa: E402
 
 

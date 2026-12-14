@@ -20,7 +20,7 @@ os.environ["GYM_DB"] = os.path.join(tempfile.mkdtemp(), "test.db")
 os.environ["GROQ_API_KEY"] = ""
 
 from backend import db  # noqa: E402
-from backend.routes import Handler  # noqa: E402
+from backend.http_server import Handler  # noqa: E402
 
 
 class Client:
@@ -53,9 +53,9 @@ class Client:
 @pytest.fixture(scope="session")
 def client(tmp_path_factory):
     # tests must not depend on whether the app's web build exists on this machine
-    from backend import routes
+    from backend import http_server
 
-    routes.WEB_DIR = tmp_path_factory.mktemp("no-web-build")
+    http_server.WEB_DIR = tmp_path_factory.mktemp("no-web-build")
     db.init_db()
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))

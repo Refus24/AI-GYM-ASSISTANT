@@ -244,11 +244,11 @@ def test_average_response_under_200_ms(client, bench):
 
 
 def test_serves_the_web_app_when_built(client, tmp_path, monkeypatch):
-    from backend import routes
+    from backend import http_server
 
     (tmp_path / "index.html").write_text("<html>app</html>")
     (tmp_path / "main.js").write_text("console.log(1)")
-    monkeypatch.setattr(routes, "WEB_DIR", tmp_path)
+    monkeypatch.setattr(http_server, "WEB_DIR", tmp_path)
     import urllib.request
 
     with urllib.request.urlopen(client.base + "/") as r:
