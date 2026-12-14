@@ -17,6 +17,7 @@ Restructured after the professor's review.
 - Docs: architecture, design decisions, model card, data card.
 - **Clean layout**: `data/lifters/` (one CSV per lifter), `models/`, `results/`, `notebooks/` at the top level
   instead of deep download folders inside `ml/`.
+- **npm commands** in the project folder (`npm run setup`, `npm start`, `npm test`) and a code guide.
 - **Smaller parts**: `App.js` split into hooks, pager and tab bar; calendar, coach request and banner text are
   tested functions; styles by area; `ml/training/` package; web server apart from routes; the unused `tree` key
   left the `/api/recommend` reply.

@@ -80,9 +80,12 @@ Requirements: Python 3.12+ and Node.js 20+.
 ```bash
 git clone https://github.com/Refus24/AI-GYM-ASSISTANT.git
 cd AI-GYM-ASSISTANT
-python run.py setup     # .venv + pinned Python packages + npm packages
-python run.py           # backend on :8000 and the app on :8081
+npm run setup           # .venv + pinned Python packages + npm packages
+npm start               # backend on :8000 and the app on :8081
 ```
+
+`npm run setup`, `start`, `backend`, `app`, `phone`, `build`, `test`, `lint` and `train` do the same as the
+`python run.py` commands below. Where to find each part of the code: [`docs/CODE_GUIDE.md`](docs/CODE_GUIDE.md).
 
 | Command | What it does |
 |---|---|

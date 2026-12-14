@@ -47,7 +47,7 @@ def setup():
             "Node.js is missing: install the LTS version from https://nodejs.org, then run: python run.py setup"
         )
     sh([NPM, "install", "--no-audit", "--no-fund"], cwd=APP)
-    print("\nSetup done. Start everything with: python run.py")
+    print("\nSetup done. Start everything with: npm start  (or: python run.py)")
 
 
 def ensure_ready():
