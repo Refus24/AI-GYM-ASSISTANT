@@ -1,18 +1,17 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { AiBanner } from '../components/AiBanner';
 import { PressableScale, Reveal } from '../components/animation';
 import { Header } from '../components/Header';
 import { StatChip } from '../components/StatChip';
 import { ExerciseClosed, ExerciseOpen } from '../components/workout/ExerciseCard';
-import { BENCH, STEP } from '../constants';
-import { exHistory } from '../domain/history';
-import { benchKg, titleOf } from '../domain/plan';
+import { workoutBanner } from '../domain/banner';
+import { titleOf } from '../domain/plan';
 import { daySets, dayVolume } from '../domain/stats';
-import { api } from '../services/api';
+import { useCoach } from '../hooks/useCoach';
 import { styles } from '../styles';
 import { colors } from '../theme';
-import { fmtInt, hm, kgText } from '../utils/format';
+import { fmtInt, hm } from '../utils/format';
 
 export function Workout({
   active,
@@ -48,116 +47,8 @@ export function Workout({
   const volume = dayVolume(day);
   const currentIdx = Math.min(open, Math.max(0, ex.length - 1));
   const current = ex[currentIdx];
-  const tried = useRef(new Set());
-  const allSetsDone =
-    !!current &&
-    !rest &&
-    !day.finished &&
-    current.rows.length > 0 &&
-    current.rows.every((r) => r.done);
-  const currentKg = current ? Math.max(...current.rows.map((r) => r.kg)) : 0;
-  useEffect(() => {
-    if (!allSetsDone || (current.ai && current.ai.for === currentKg)) return;
-    const key = `${day.split}-${current.name}-${currentKg}-${weekNo}`;
-    if (tried.current.has(key)) return;
-    tried.current.add(key);
-    const today = (weekNo - 1) * 7 + (todayIdx || 0);
-    api
-      .recommend({
-        exercise: current.name,
-        weight_kg: currentKg,
-        reps: current.rows.filter((r) => r.done && r.kg === currentKg).map(() => current.reps),
-        sets_planned: current.rows.length,
-        rep_min: Math.max(1, current.reps - 2),
-        rep_max: current.reps,
-        day: today,
-        history: exHistory(weeks || [], current.name, today),
-        profile: {
-          sex: profile.sex,
-          age: parseFloat(profile.age) || 25,
-          body_kg: parseFloat(profile.weight) || 75,
-          level: profile.level,
-          goal: profile.goal,
-        },
-      })
-      .then((r) => {
-        if (r.ok && r.data && r.data.suggested_weight !== undefined) {
-          onAi(currentIdx, {
-            for: currentKg,
-            action: r.data.action,
-            suggested_weight: r.data.suggested_weight,
-            source: r.data.source,
-            reason: r.data.llm || r.data.reason,
-          });
-        }
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- ask the coach once when the last set of an exercise is ticked
-  }, [allSetsDone, currentKg, current && current.name]);
-
-  let banner;
-  if (rest) {
-    banner = {
-      label: 'REST DAY',
-      title: 'Recovery is part of the plan',
-      sub: 'Sleep, protein and a walk. Your streak is safe today.',
-    };
-  } else if (day.finished) {
-    banner = {
-      label: 'WORKOUT SAVED',
-      title: `Streak: ${streak} days`,
-      sub: `${fmtInt(volume)} kg lifted. Tap Next day when you are ready.`,
-    };
-  } else if (current) {
-    const maxW = Math.max(...current.rows.map((r) => r.kg));
-    const doneN = current.rows.filter((r) => r.done).length;
-    const allDone = doneN === current.rows.length;
-    if (allDone && current.ai && current.ai.for === maxW) {
-      const coach = current.ai;
-      banner = {
-        label: `AI MODEL · ${String(coach.source || '').toUpperCase()}`,
-        title:
-          coach.action === 'increase'
-            ? `Next time: ${kgText(coach.suggested_weight)} kg`
-            : coach.action === 'decrease'
-              ? `Next time: drop to ${kgText(coach.suggested_weight)} kg`
-              : `Next time: keep ${kgText(maxW)} kg`,
-        sub: coach.reason,
-      };
-    } else if (allDone) {
-      banner = {
-        label: 'ALL SETS CHECKED',
-        title: `Next time: add ${current.step || STEP} kg`,
-        sub: 'All sets done. An unchecked set would mean: keep the weight.',
-      };
-    } else if (maxW > current.sug) {
-      banner = {
-        label: 'KEEP GOING',
-        title: `${kgText(maxW)} kg is above plan`,
-        sub: 'Heavier than suggested. Keep your form, keep going.',
-      };
-    } else if (maxW < current.sug) {
-      banner = {
-        label: 'LIGHTER THAN PLAN',
-        title: `${kgText(maxW)} kg is below plan`,
-        sub: `The plan says ${kgText(current.sug)} kg. Fine for a deload or a tough day. Add weight once every set feels easy.`,
-      };
-    } else if (doneN > 0) {
-      banner = {
-        label: 'ON PLAN',
-        title: `Keep ${kgText(maxW)} kg`,
-        sub: `${doneN} of ${current.rows.length} sets done. Hit ${current.reps} reps on every set to earn +${current.step || STEP} kg next time.`,
-      };
-    } else {
-      banner = {
-        label: 'AI SUGGESTS',
-        title: `Start at ${kgText(current.sug)} kg × ${current.reps}`,
-        sub:
-          current.name === BENCH
-            ? `Beginner: ${benchKg(profile, 'Beginner')} kg. Your level: ${benchKg(profile)} kg.`
-            : `${current.name}. ${current.prev === null ? 'First time on your plan.' : `Last time: ${kgText(current.prev)} kg.`}`,
-      };
-    }
-  }
+  useCoach({ day, exercise: current, index: currentIdx, weekNo, todayIdx, weeks, profile, onAi });
+  const banner = workoutBanner({ day, exercise: current, profile, streak, volume });
 
   return (
     <>
