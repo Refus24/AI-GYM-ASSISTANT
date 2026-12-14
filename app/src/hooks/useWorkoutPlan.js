@@ -1,0 +1,121 @@
+// The user's profile, training weeks, streak and workout timer, plus every action on them.
+import { useEffect, useState } from 'react';
+import { START_DAY, START_STREAK } from '../constants';
+import { seedWeeks } from '../domain/plan';
+import { daySets } from '../domain/stats';
+import { advanceDay, changeSplit, replanWeek, updateDay } from '../domain/week';
+
+// Profile fields that change which exercises and weights are planned.
+const PLAN_FIELDS = ['days', 'level', 'experience', 'sex', 'weight', 'age'];
+
+export function useWorkoutPlan(say) {
+  const [profile, setProfile] = useState(null); // null until onboarding is done
+  const [weeks, setWeeks] = useState(null);
+  const [todayIdx, setTodayIdx] = useState(START_DAY);
+  const [streak, setStreak] = useState(START_STREAK);
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = setInterval(() => setSeconds((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  const toggleTimer = () => setRunning((r) => !r);
+  const resetTimer = () => {
+    setRunning(false);
+    setSeconds(0);
+  };
+
+  const today = weeks ? weeks[weeks.length - 1].days[todayIdx] : null;
+  const updateToday = (fn) => setWeeks((all) => updateDay(all, todayIdx, fn));
+  const setExercise = (i, exercise) =>
+    updateToday((d) => ({ ...d, ex: d.ex.map((e, k) => (k === i ? exercise : e)) }));
+  const setAdvice = (i, ai) =>
+    updateToday((d) => ({ ...d, ex: d.ex.map((e, k) => (k === i ? { ...e, ai } : e)) }));
+
+  // Restore a saved state.
+  const load = (state) => {
+    setProfile(state.profile);
+    setWeeks(state.weeks);
+    setTodayIdx(state.todayIdx);
+    setStreak(state.streak);
+    resetTimer();
+  };
+  // Start fresh after onboarding.
+  const start = (newProfile) => {
+    setProfile(newProfile);
+    setWeeks(seedWeeks(newProfile));
+    setTodayIdx(START_DAY);
+    setStreak(START_STREAK);
+    resetTimer();
+  };
+  const clear = () => {
+    setProfile(null);
+    setWeeks(null);
+    setRunning(false);
+  };
+
+  const finish = () => {
+    if (today.finished) {
+      say('Today is already saved.');
+      return;
+    }
+    if (daySets(today).done === 0) {
+      say('Check at least one set first.');
+      return;
+    }
+    updateToday((d) => ({ ...d, finished: true, secs: seconds }));
+    setStreak(streak + 1);
+    setRunning(false);
+    say(`Workout saved · streak ${streak + 1} days`);
+  };
+
+  const nextDay = () => {
+    const next = advanceDay({ weeks, todayIdx, streak, seconds, profile });
+    setWeeks(next.weeks);
+    setTodayIdx(next.todayIdx);
+    setStreak(next.streak);
+    resetTimer();
+    say(next.message);
+  };
+
+  const chooseSplit = (dayIdx, split) => {
+    if (dayIdx < todayIdx) return;
+    if (dayIdx === todayIdx && today.finished) {
+      say('Today is already saved.');
+      return;
+    }
+    setWeeks((all) => changeSplit(all, { dayIdx, todayIdx, split, profile }));
+  };
+
+  const changeProfile = (patch) => {
+    const newProfile = { ...profile, ...patch };
+    setProfile(newProfile);
+    if (PLAN_FIELDS.some((field) => patch[field])) {
+      setWeeks((all) => replanWeek(all, todayIdx, newProfile));
+    }
+  };
+
+  return {
+    profile,
+    weeks,
+    todayIdx,
+    streak,
+    seconds,
+    running,
+    today,
+    toggleTimer,
+    resetTimer,
+    setExercise,
+    setAdvice,
+    load,
+    start,
+    clear,
+    finish,
+    nextDay,
+    chooseSplit,
+    changeProfile,
+  };
+}
