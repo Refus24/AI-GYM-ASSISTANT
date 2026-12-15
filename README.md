@@ -8,7 +8,7 @@ A workout app that decides whether to **increase, hold or decrease** the weight 
 The decision comes from a random forest trained on **real training logs of 7 lifters** and is checked by explicit
 safety rules. It reads the user's own history for that exercise and explains its advice with the user's own numbers.
 
-Refik Saliji (132024) · *Introduction to Artificial Intelligence* · South East European University · Prof. Azir Aliu
+Refik Saliji  South East European University 
 
 <p>
   <img src="docs/screenshots/workout.png" width="220">
