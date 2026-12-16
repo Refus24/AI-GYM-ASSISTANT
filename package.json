@@ -1,6 +1,6 @@
 {
   "name": "ai-gym-assistant-project",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "React Native app (app/) with a Python server and its own AI model (server/, data/)",
   "scripts": {

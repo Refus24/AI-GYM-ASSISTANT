@@ -16,12 +16,6 @@ Refik Saliji  South East European University
   <img src="docs/screenshots/progress.png" width="220">
 </p>
 
-## Run it
-
-Windows, macOS and Linux: install Python 3.12+ and Node 20+, then run `npm install` and `npm start`.
-The app opens in your browser and the AI runs on your own computer. See `docs/` for the architecture and code guide.
-A single-file Windows build is prepared in `tools/desktop/` but no release has been published yet.
-
 ## Results
 
 Every lifter is tested on a model that never saw them (leave-one-lifter-out). The model's settings are also chosen
@@ -73,9 +67,10 @@ Public Strong and Hevy exports of 7 lifters from Kaggle (6) and GitHub (1); link
 28,690 working sets → 8,592 exercise sessions → **7,032 training examples**. The label of each example is what
 that lifter actually did the next time (hold 45.7 %, increase 33.7 %, decrease 20.6 %).
 
-## Run it from source
+## Run it
 
-Requirements: Python 3.12+ and Node.js 20+.
+Works on Windows, macOS and Linux. Requirements: Python 3.12+ and Node.js 20+.
+The AI runs on your own computer. A single-file Windows build is prepared in `tools/desktop/`, but no release has been published yet.
 
 ```bash
 git clone https://github.com/Refus24/AI-GYM-ASSISTANT.git
