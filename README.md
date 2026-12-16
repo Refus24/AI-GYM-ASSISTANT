@@ -56,6 +56,8 @@ App (React Native / Expo) ──POST /api/recommend──► server (Python) ─
 5. The app shows the next weight and a sentence that quotes the user's last sessions.
    An optional language model (Groq) can reword that sentence but can never change the action or the weight.
 
+**What changed after the professor's review, how the model was trained, where the data is:** [`docs/REVIEW_RESPONSE.md`](docs/REVIEW_RESPONSE.md).
+
 Without the backend the app still works offline with the double-progression rule. Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 design decisions and their reasons: [`docs/DESIGN.md`](docs/DESIGN.md), model card: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), data card: [`docs/DATA_CARD.md`](docs/DATA_CARD.md).
 
@@ -86,7 +88,7 @@ npm start               # backend on :8000 and the app on :8081
 |---|---|
 | `python run.py backend` | Backend only. Check http://localhost:8000/api/health |
 | `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
-| `python run.py test` | 113 Python tests (pytest) and 40 app tests (Jest) |
+| `python run.py test` | 121 Python tests (pytest) and 44 app tests (Jest) |
 | `python run.py lint` | ruff + mypy (Python), ESLint (app) |
 | `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
 | `python run.py build` | Build the web app; `python run.py backend` then serves app + API from one port |
@@ -107,6 +109,7 @@ app/                 what the user sees: mobile + web app (React Native, Expo)
   src/hooks/           state and actions: account, workout plan, meals, server, coach
   src/domain/          workout plans, calendar, statistics, coach request, banner text
   src/services/        server client and storage on the device
+  src/clerk/           optional Clerk login (only used when a key is set)
 server/              everything in Python
   api/                 the web server: addresses, security, accounts, the live AI answer
   coach/               the AI's core: features, safety rules, model (used by api and training)

@@ -1,0 +1,51 @@
+{
+  // In VS Code: menu Terminal > Run Task..., then pick one. No typing needed.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Run the app (backend + app)",
+      "type": "shell",
+      "command": "npm start",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "1b. Run on my phone (QR code)",
+      "type": "shell",
+      "command": "npm run phone",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "1c. Share a public link (for the professor)",
+      "type": "shell",
+      "command": "npm run share",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "2. Train the AI (shows the proof)",
+      "type": "shell",
+      "command": "npm run train",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "3. Run all tests",
+      "type": "shell",
+      "command": "npm test",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "4. First-time setup (once)",
+      "type": "shell",
+      "command": "npm run setup",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

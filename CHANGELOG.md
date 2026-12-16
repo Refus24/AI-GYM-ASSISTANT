@@ -6,7 +6,7 @@
   signed tokens (`server/api/clerk.py`). `npm run share` opens a public link to the demo from this PC.
 - Folders renamed: `backend/` became `server/api`, `gymcoach/` became `server/coach`, `ml/` became `server/training`,
   `models/` and `results/` moved into `data/`. The 2.0.0 notes below use the old names.
-- Tests: 113 pytest and 40 Jest; ruff, mypy, ESLint and Prettier are clean.
+- Tests: 121 pytest and 44 Jest; ruff, mypy, ESLint and Prettier are clean.
 - Comments added to the AI, safety, server, training and app code so each step can be explained.
 - New layout: `app/`, `server/` (api, coach, training), `data/` (datasets, model, results). The AI model is unchanged.
 - Server rebuilt on FastAPI and Uvicorn; same addresses and answers.

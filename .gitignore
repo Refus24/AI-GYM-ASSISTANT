@@ -36,3 +36,9 @@ Thumbs.db
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+!.vscode/tasks.json
+
+# local assistant files
+.claude/
+CLAUDE.md
+graphify-out/
