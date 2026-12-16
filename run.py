@@ -105,6 +105,35 @@ def app(mode="web", wait=True):
     return proc.wait() if wait else proc
 
 
+def phone():
+    """Backend + Expo for a phone. The QR code appears in this terminal (open it wide enough)."""
+    back = backend(wait=False)
+    time.sleep(3)
+    mode = "tunnel" if "--tunnel" in sys.argv else "phone"
+    ip = _lan_ip()
+    print(
+        f"\nPhone: install Expo Go, join the SAME Wi-Fi as this PC ({ip}), scan the QR code below.\n"
+        f"If scanning fails, type exp://{ip}:8090 in Expo Go. Allow Python and Node in the Windows Firewall.\n"
+        "University Wi-Fi often blocks phone-to-PC traffic: then use a phone hotspot for the PC.\n",
+        flush=True,
+    )
+    try:
+        app(mode=mode)
+    finally:
+        back.terminate()
+
+
+def _lan_ip():
+    import socket
+
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1))
+            return s.getsockname()[0]
+    except OSError:
+        return "your-PC-address"
+
+
 def start_all():
     back = backend(wait=False)
     time.sleep(3)
@@ -137,7 +166,7 @@ COMMANDS = {
     "start": start_all,
     "backend": backend,
     "app": app,
-    "phone": lambda: app(mode="tunnel" if "--tunnel" in sys.argv else "phone"),
+    "phone": phone,
     "build": lambda: sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
     "package": lambda: (
         sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
