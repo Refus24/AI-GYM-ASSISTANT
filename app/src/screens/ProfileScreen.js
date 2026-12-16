@@ -323,7 +323,9 @@ export function Profile({
         <PressableScale onPress={onLogout} style={styles.buttonLogout}>
           <Text style={styles.buttonLogoutText}>Log out</Text>
         </PressableScale>
-        {!!account.token && <DeleteAccount onDelete={onDeleteAccount} />}
+        {!!account.token && (
+          <DeleteAccount onDelete={onDeleteAccount} noPassword={account.token === 'clerk'} />
+        )}
       </Reveal>
     </>
   );

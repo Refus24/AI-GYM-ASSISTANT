@@ -36,6 +36,11 @@ export const store = {
 const SESSION = 'gym_session';
 const keychain = Platform.OS !== 'web';
 let authToken = null; // of the signed-in user, sent with requests that work with or without one
+// With Clerk the token is 'clerk' and a fresh short-lived token is asked from Clerk for each request.
+let tokenProvider = async () => null;
+export const setTokenProvider = (fn) => {
+  tokenProvider = fn;
+};
 export const sessionStore = {
   get: async () => {
     if (!keychain) return store.get(SESSION);
@@ -48,6 +53,7 @@ export const sessionStore = {
   },
   set: async (session) => {
     authToken = session.token;
+    if (session.token === 'clerk') return; // Clerk keeps its own login
     if (!keychain) return store.set(SESSION, session);
     try {
       await SecureStore.setItemAsync(SESSION, JSON.stringify(session));
@@ -102,11 +108,12 @@ async function call(path, { method = 'GET', body, token, timeout = 5000 } = {}) 
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), timeout) : null;
   try {
+    const bearer = token === 'clerk' ? await tokenProvider() : token;
     const res = await fetch(base + path, {
       method,
       headers: {
         'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
       signal: ctl ? ctl.signal : undefined,

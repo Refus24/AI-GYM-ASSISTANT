@@ -11,7 +11,12 @@ SERVER_DIR = Path(__file__).resolve().parent.parent
 
 def load_env():
     """Read server/.env (or .env at the project root). Keys stay out of the code."""
-    for path in (SERVER_DIR / ".env", SERVER_DIR.parent / ".env"):
+    # app/.env holds the Clerk key that the app and the server share
+    for path in (
+        SERVER_DIR / ".env",
+        SERVER_DIR.parent / ".env",
+        SERVER_DIR.parent / "app" / ".env",
+    ):
         if path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
                 line = line.strip()

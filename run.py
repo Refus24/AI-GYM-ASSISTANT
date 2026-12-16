@@ -130,7 +130,10 @@ def share():
         sys.exit(
             "ssh is missing (Windows 10/11: Settings > Apps > Optional features > OpenSSH Client)."
         )
-    if not (APP / "dist" / "index.html").exists():
+    page = APP / "dist" / "index.html"
+    env_file = APP / ".env"
+    stale = env_file.exists() and page.exists() and env_file.stat().st_mtime > page.stat().st_mtime
+    if not page.exists() or stale:  # also rebuild after the Clerk key was added
         sh([NPX, "expo", "export", "--platform", "web"], cwd=APP)
     free_port(8000)
     env = dict(os.environ, APP_ENV="production", FORWARDED_ALLOW_IPS="*")

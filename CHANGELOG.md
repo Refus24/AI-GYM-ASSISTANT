@@ -2,6 +2,8 @@
 
 ## 2.1.0 (December 2026)
 
+- Optional Clerk login (sign-up, email code, password reset) that switches on with a key; the server checks Clerk's
+  signed tokens (`server/api/clerk.py`). `npm run share` opens a public link to the demo from this PC.
 - Folders renamed: `backend/` became `server/api`, `gymcoach/` became `server/coach`, `ml/` became `server/training`,
   `models/` and `results/` moved into `data/`. The 2.0.0 notes below use the old names.
 - Tests: 113 pytest and 40 Jest; ruff, mypy, ESLint and Prettier are clean.

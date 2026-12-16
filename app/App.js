@@ -31,10 +31,25 @@ import { Splash } from './src/screens/SplashScreen';
 import { Workout } from './src/screens/WorkoutScreen';
 import { estimateTargets } from './src/services/api';
 import { styles } from './src/styles';
+import { CLERK_KEY } from './src/services/clerkConfig';
 import { colors } from './src/theme';
 import { WEB_WIDTH, webColumn } from './src/utils/webPage';
 
+// Clerk's code is only loaded when a key is set, so the app also runs (and is tested) without it.
+const ClerkRoot = CLERK_KEY ? require('./src/clerk/ClerkRoot').ClerkRoot : null;
+const ClerkBridge = CLERK_KEY ? require('./src/clerk/ClerkBridge').ClerkBridge : null;
+
 export default function App() {
+  return ClerkRoot ? (
+    <ClerkRoot>
+      <Main />
+    </ClerkRoot>
+  ) : (
+    <Main />
+  );
+}
+
+function Main() {
   const { width: windowWidth } = useWindowDimensions();
   const width = Platform.OS === 'web' ? Math.min(windowWidth, WEB_WIDTH) : windowWidth;
 
@@ -42,7 +57,8 @@ export default function App() {
   const plan = useWorkoutPlan(say);
   const food = useMeals(say);
   const server = useServer(say);
-  const account = useAccount({ server, plan, food, say });
+  const [clerk, setClerk] = useState(null);
+  const account = useAccount({ server, plan, food, say, clerk, clerkOn: !!ClerkBridge });
   const pager = usePager(width);
 
   const [splash, setSplash] = useState(true);
@@ -79,6 +95,7 @@ export default function App() {
       style={[styles.root, webColumn]}
       onLayout={(e) => setPageHeight(e.nativeEvent.layout.height)}
     >
+      {ClerkBridge && <ClerkBridge onAdapter={setClerk} />}
       <StatusBar barStyle="light-content" backgroundColor={colors.bg} />
 
       {ready && pageHeight > 0 && (
@@ -144,7 +161,12 @@ export default function App() {
       {ready && <TabBar pager={pager} width={width} />}
 
       {signingIn && !account.session && (
-        <AuthScreen onAuth={account.signIn} onGuest={account.guest} serverUp={server.serverUp} />
+        <AuthScreen
+          onAuth={account.signIn}
+          onGuest={account.guest}
+          serverUp={server.serverUp}
+          clerk={clerk}
+        />
       )}
       {signingIn && !!account.session && (
         <Onboarding

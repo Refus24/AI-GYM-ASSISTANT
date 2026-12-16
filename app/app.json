@@ -12,6 +12,6 @@
     "android": {
       "backgroundColor": "#090c13"
     },
-    "plugins": ["expo-secure-store"]
+    "plugins": ["expo-secure-store", "@clerk/expo"]
   }
 }

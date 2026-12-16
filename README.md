@@ -122,6 +122,8 @@ deploy/              putting it online (with Dockerfile and render.yaml in the r
 tools/               desktop build, database backup, npm helper
 ```
 
+Optional login with Clerk (sign-up, email code, password reset): [`docs/CLERK_SETUP.md`](docs/CLERK_SETUP.md). Public demo link from your own PC: `npm run share`.
+
 ## Security and hosting
 
 Passwords are stored as scrypt hashes and login tokens as hashes that expire after 30 days; repeated

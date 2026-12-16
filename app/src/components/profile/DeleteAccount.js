@@ -5,7 +5,7 @@ import { styles } from '../../styles';
 import { colors } from '../../theme';
 import { PressableScale } from '../animation';
 
-export function DeleteAccount({ onDelete }) {
+export function DeleteAccount({ onDelete, noPassword = false }) {
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -24,15 +24,17 @@ export function DeleteAccount({ onDelete }) {
       <Text style={[styles.hint, { marginTop: 14 }]}>
         This removes your account and saved workouts from the server. It cannot be undone.
       </Text>
-      <TextInput
-        style={styles.onboardingInput}
-        value={password}
-        onChangeText={setPassword}
-        placeholder="Your password"
-        placeholderTextColor="#3a4560"
-        secureTextEntry
-        autoCapitalize="none"
-      />
+      {!noPassword && (
+        <TextInput
+          style={styles.onboardingInput}
+          value={password}
+          onChangeText={setPassword}
+          placeholder="Your password"
+          placeholderTextColor="#3a4560"
+          secureTextEntry
+          autoCapitalize="none"
+        />
+      )}
       {!!error && <Text style={{ color: colors.red, fontSize: 13, marginTop: 8 }}>{error}</Text>}
       <PressableScale onPress={submit} style={styles.buttonLogout}>
         <Text style={styles.buttonLogoutText}>Delete permanently</Text>

@@ -6,8 +6,11 @@ import sqlite3
 import time
 from contextlib import contextmanager
 
+from server.api import clerk
 from server.api.security import hash_password, hash_token, verify_password
 from server.api.settings import DB_PATH, TOKEN_DAYS
+
+CLERK_PW = "clerk"  # stored instead of a password hash for Clerk users
 
 
 class EmailTakenError(Exception):
@@ -92,11 +95,25 @@ def user_for_token(token):
     """The user who owns this login token, or None if it is unknown or expired."""
     if not token:
         return None
+    if clerk.looks_like_clerk_token(token):  # logged in through Clerk
+        sub = clerk.user_id(token)
+        return clerk_user(sub) if sub else None
     with connect() as con:
         return con.execute(
             "SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>?",
             (hash_token(token), time.time()),
         ).fetchone()
+
+
+def clerk_user(sub):
+    """The local row for a Clerk user (made on first use). Clerk keeps the password and email."""
+    email = f"{sub}@clerk.invalid"
+    with connect() as con:
+        con.execute(
+            "INSERT OR IGNORE INTO users(email,name,salt,pw,created) VALUES(?,?,?,?,?)",
+            (email, "", "", CLERK_PW, time.time()),
+        )
+        return con.execute("SELECT * FROM users WHERE email=?", (email,)).fetchone()
 
 
 def logout(token):
@@ -106,7 +123,8 @@ def logout(token):
 
 def delete_user(user, password):
     """Remove the account and everything saved for it. False when the password is wrong."""
-    if not verify_password(password, user["pw"], user["salt"]):
+    # Clerk users have no password here; the valid Clerk token already proved who they are
+    if user["pw"] != CLERK_PW and not verify_password(password, user["pw"], user["salt"]):
         return False
     with connect() as con:
         con.execute("DELETE FROM sessions WHERE user_id=?", (user["id"],))

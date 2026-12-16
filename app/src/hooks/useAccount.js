@@ -1,10 +1,12 @@
 // Sign in, sign out, and keeping the saved data up to date (on the device and on the server).
 import { useEffect, useState } from 'react';
-import { api, sessionStore, store } from '../services/api';
+import { api, sessionStore, setTokenProvider, store } from '../services/api';
 
-export function useAccount({ server, plan, food, say }) {
+// `clerk` is the adapter from ClerkBridge when Clerk login is switched on, otherwise null.
+export function useAccount({ server, plan, food, say, clerk = null, clerkOn = false }) {
   const [session, setSession] = useState(null); // { email, name, token|null }
-  const [booting, setBooting] = useState(true);
+  const [bootingLocal, setBooting] = useState(true);
+  const booting = bootingLocal || (clerkOn && !(clerk && clerk.loaded)); // wait for Clerk to load
   const [sync, setSync] = useState('local');
 
   // Load the newest saved state: the device's copy, or the server's if that one is newer.
@@ -55,6 +57,20 @@ export function useAccount({ server, plan, food, say }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once at start-up
   }, []);
 
+  // Clerk logged the person in (or an earlier Clerk login was found): use it as the session.
+  useEffect(() => {
+    if (!clerk || !clerk.loaded) return;
+    (async () => {
+      if (clerk.signedIn && !(session && session.token === 'clerk')) {
+        setTokenProvider(clerk.getToken);
+        await open({ email: clerk.email || 'clerk', name: clerk.name, token: 'clerk' });
+      } else if (!clerk.signedIn && session && session.token === 'clerk') {
+        await forget();
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reacts to Clerk's login state only
+  }, [clerk && clerk.loaded, clerk && clerk.signedIn]);
+
   // mode: 'signup' or 'login'.
   const signIn = async (mode, { email, password, name }) => {
     const cleanEmail = email.trim().toLowerCase();
@@ -77,7 +93,8 @@ export function useAccount({ server, plan, food, say }) {
   const guest = () => open({ email: 'guest', name: 'Guest', token: null });
 
   const signOut = async () => {
-    if (session && session.token) await api.logout(session.token); // ends the token on the server
+    if (session && session.token === 'clerk') await clerk.signOut();
+    else if (session && session.token) await api.logout(session.token); // ends the token on the server
     await forget();
   };
 
@@ -86,6 +103,7 @@ export function useAccount({ server, plan, food, say }) {
     if (res.offline) return { error: 'Cannot reach the server. Try again.' };
     if (!res.ok) return { error: (res.data && res.data.error) || 'Could not delete the account.' };
     await store.del(`gym_state_${session.email}`);
+    if (session.token === 'clerk') await clerk.deleteUser().catch(() => {});
     await forget();
     say('Your account and its data were deleted.');
     return {};

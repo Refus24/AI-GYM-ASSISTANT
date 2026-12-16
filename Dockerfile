@@ -4,6 +4,8 @@ WORKDIR /app
 COPY app/package.json app/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY app/ ./
+ARG EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=
+ENV EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=$EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY
 RUN npx expo export --platform web
 
 FROM python:3.13-slim
@@ -15,7 +17,8 @@ COPY data/catalogue/ data/catalogue/
 COPY data/model/ data/model/
 COPY --from=web /app/dist app/dist
 RUN useradd --system --uid 10001 gym && mkdir /data
-ENV APP_ENV=production GYM_DB=/data/gym.db PYTHONUNBUFFERED=1
+ARG EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=
+ENV APP_ENV=production GYM_DB=/data/gym.db PYTHONUNBUFFERED=1 CLERK_PUBLISHABLE_KEY=$EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY
 EXPOSE 8000
 HEALTHCHECK --interval=30s CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/api/health' % os.environ.get('PORT','8000'), timeout=5)"
 # the disk is mounted owned by root: hand it to the unprivileged user, then run as that user
