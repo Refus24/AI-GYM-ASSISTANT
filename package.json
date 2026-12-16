@@ -9,6 +9,7 @@
     "backend": "node tools/run.js backend",
     "app": "node tools/run.js app",
     "phone": "node tools/run.js phone",
+    "share": "node tools/run.js share",
     "build": "node tools/run.js build",
     "test": "node tools/run.js test",
     "lint": "node tools/run.js lint",

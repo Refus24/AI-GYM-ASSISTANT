@@ -4,6 +4,7 @@ python run.py setup      create .venv, install Python packages and the app's npm
 python run.py            start the backend and the app (web), open the browser
 python run.py backend    start only the backend   (http://localhost:8000/api/health)
 python run.py app        start only the app       (http://localhost:8081)
+python run.py share      put the whole app on a public https link (free tunnel, needs this PC on)
 python run.py phone      start the app for Expo Go on a phone (same Wi-Fi or hotspot)
 python run.py phone --tunnel   same, through a tunnel when the phone cannot see the PC
 python run.py build      build the web app; then `python run.py backend` serves app + API on :8000
@@ -123,6 +124,54 @@ def phone():
         back.terminate()
 
 
+def share():
+    """Serve app + API from this PC and open a free public https link (via localhost.run, over ssh)."""
+    if not shutil.which("ssh"):
+        sys.exit(
+            "ssh is missing (Windows 10/11: Settings > Apps > Optional features > OpenSSH Client)."
+        )
+    if not (APP / "dist" / "index.html").exists():
+        sh([NPX, "expo", "export", "--platform", "web"], cwd=APP)
+    free_port(8000)
+    env = dict(os.environ, APP_ENV="production", FORWARDED_ALLOW_IPS="*")
+    env["GYM_DB"] = str(ROOT / "server" / "demo.db")  # separate from your own development data
+    back = subprocess.Popen([str(PY), "-m", "server.api"], cwd=ROOT, env=env)
+    time.sleep(4)
+    tunnel = subprocess.Popen(
+        [
+            "ssh",
+            "-T",
+            "-o",
+            "StrictHostKeyChecking=accept-new",
+            "-o",
+            "ServerAliveInterval=20",
+            "-R",
+            "80:127.0.0.1:8000",
+            "nokey@localhost.run",
+        ],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    print(
+        "\nOpening the public link... (Ctrl+C stops it; the link changes every time)\n", flush=True
+    )
+    try:
+        for line in tunnel.stdout:
+            if "tunneled with tls termination" in line:
+                url = line.split(",")[-1].strip()
+                print(
+                    f"\n  PUBLIC LINK: {url}\n  Give this to the professor. Keep this PC on and awake.\n",
+                    flush=True,
+                )
+    except KeyboardInterrupt:
+        pass
+    finally:
+        for proc in (tunnel, back):
+            proc.terminate()
+
+
 def _lan_ip():
     import socket
 
@@ -167,6 +216,7 @@ COMMANDS = {
     "backend": backend,
     "app": app,
     "phone": phone,
+    "share": share,
     "build": lambda: sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
     "package": lambda: (
         sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
