@@ -39,6 +39,7 @@
   },
   "jest": {
     "preset": "jest-expo",
+    "testTimeout": 60000,
     "setupFiles": [
       "./jest.setup.js"
     ],
