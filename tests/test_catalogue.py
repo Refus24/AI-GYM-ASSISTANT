@@ -1,7 +1,7 @@
 """data/catalogue/ is the only copy of the catalogue; the app's file is generated from it."""
 
-from gymcoach import catalogue
-from gymcoach.config import ROOT
+from server.coach import catalogue
+from server.coach.config import ROOT
 
 
 def test_app_catalogue_is_up_to_date():

@@ -9,10 +9,13 @@ export const allSetsDone = (exercise) =>
 // The body of POST /api/recommend.
 export function coachRequest({ exercise, weeks, weekNo, todayIdx, profile }) {
   const kg = topWeight(exercise);
+  // The server wants "day" as one running number (week 3, day 2 -> 16), to count days between sessions.
   const today = (weekNo - 1) * 7 + (todayIdx || 0);
   return {
     exercise: exercise.name,
     weight_kg: kg,
+    // One entry per finished set at the top weight. The app tracks done/not done, so each
+    // finished set counts as the target reps.
     reps: exercise.rows.filter((r) => r.done && r.kg === kg).map(() => exercise.reps),
     sets_planned: exercise.rows.length,
     rep_min: Math.max(1, exercise.reps - 2),

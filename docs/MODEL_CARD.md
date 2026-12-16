@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Task | Given one finished exercise and the lifter's history for it, predict the next session's action: **decrease, hold or increase** the weight |
-| Model | scikit-learn `RandomForestClassifier`: 200 trees, max depth 10, min 10 samples per leaf, balanced class weights, seed 42 (`gymcoach/config.py`) |
-| Inputs | 21 numbers from `gymcoach/features.py` plus the equipment type (one-hot) |
-| File | `models/coach_model.joblib` (scikit-learn 1.9.1), trained by `python ml/pipeline.py --dataset real` |
+| Model | scikit-learn `RandomForestClassifier`: 200 trees, max depth 10, min 10 samples per leaf, balanced class weights, seed 42 (`server/coach/config.py`) |
+| Inputs | 21 numbers from `server/coach/features.py` plus the equipment type (one-hot) |
+| File | `data/model/coach_model.joblib` (scikit-learn 1.9.1), trained by `python server/training/pipeline.py --dataset real` |
 | Training data | 7,032 decisions of 7 real lifters (see [DATA_CARD.md](DATA_CARD.md)) |
 | Owner | Refik Saliji, SEEU, Introduction to Artificial Intelligence |
 
@@ -44,9 +44,9 @@ on the training lifters only (5 trees, 2 forests, gradient boosting compared). A
   Better on 6 of 7; on L4, the smallest lifter (272 examples), the two are about equal.
 - Calibration: top probability under 0.4 → right 37 %; 0.4–0.5 → 46 %; 0.5–0.6 → 56 %; 0.6+ → 70 %.
 
-Full outputs: `results/real/` (training log, results table, per-lifter table, confusion matrix, feature importance, guard check).
+Full outputs: `data/results/real/` (training log, results table, per-lifter table, confusion matrix, feature importance, guard check).
 
-## Safety rules on top of the model (`gymcoach/guards.py`)
+## Safety rules on top of the model (`server/coach/guards.py`)
 
 | Rule | What it does | Evidence |
 |---|---|---|

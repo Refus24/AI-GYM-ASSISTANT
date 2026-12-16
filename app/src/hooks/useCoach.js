@@ -8,6 +8,8 @@ export function useCoach({ day, exercise, index, weekNo, todayIdx, weeks, profil
   const ready = !!exercise && day.split !== 'Rest' && !day.finished && allSetsDone(exercise);
   const kg = exercise ? topWeight(exercise) : 0;
 
+  // Runs when the last set is ticked or the weight changes. `asked` remembers what was already
+  // sent, so the coach is asked once per exercise and weight, not on every screen refresh.
   useEffect(() => {
     if (!ready || (exercise.ai && exercise.ai.for === kg)) return;
     const key = `${day.split}-${exercise.name}-${kg}-${weekNo}`;

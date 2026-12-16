@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { api, estimateTargets, localAuth, setApiBase, store } from '../src/services/api';
+import { api, estimateTargets, sessionStore, setApiBase, store } from '../src/services/api';
 
 beforeEach(async () => {
   await AsyncStorage.clear();
@@ -13,14 +13,11 @@ describe('offline storage', () => {
     await store.del('k');
     expect(await store.get('k')).toBeNull();
   });
-  test('offline accounts: register, wrong password, login', async () => {
-    expect(await localAuth.register('a@b.co', 'secret1', 'A')).toEqual({
-      email: 'a@b.co',
-      name: 'A',
-    });
-    expect((await localAuth.register('a@b.co', 'x', 'A')).error).toMatch(/already/);
-    expect((await localAuth.login('a@b.co', 'wrong')).error).toMatch(/Wrong/);
-    expect(await localAuth.login('a@b.co', 'secret1')).toEqual({ email: 'a@b.co', name: 'A' });
+  test('keeps the login session and removes it on sign-out', async () => {
+    await sessionStore.set({ email: 'a@b.co', token: 't' });
+    expect(await sessionStore.get()).toEqual({ email: 'a@b.co', token: 't' });
+    await sessionStore.del();
+    expect(await sessionStore.get()).toBeNull();
   });
 });
 

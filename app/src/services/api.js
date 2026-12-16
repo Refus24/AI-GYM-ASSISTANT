@@ -3,6 +3,7 @@
 // keeps accounts and saved data there, and asks the trained model for weight advice.
 import { Platform, NativeModules } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
 
 export const store = {
   get: async (key) => {
@@ -29,11 +30,46 @@ export const store = {
   },
 };
 
-// Where is the Python backend? Found automatically, nothing to type:
+// The signed-in session holds the login token. On a phone it goes into the system's encrypted
+// keychain; a browser has no such place, so there it uses normal storage (the server's
+// Content-Security-Policy keeps outside scripts away from it).
+const SESSION = 'gym_session';
+const keychain = Platform.OS !== 'web';
+let authToken = null; // of the signed-in user, sent with requests that work with or without one
+export const sessionStore = {
+  get: async () => {
+    if (!keychain) return store.get(SESSION);
+    try {
+      const value = await SecureStore.getItemAsync(SESSION);
+      return value ? JSON.parse(value) : null;
+    } catch {
+      return null;
+    }
+  },
+  set: async (session) => {
+    authToken = session.token;
+    if (!keychain) return store.set(SESSION, session);
+    try {
+      await SecureStore.setItemAsync(SESSION, JSON.stringify(session));
+    } catch {
+      /* the user stays signed in until the app closes */
+    }
+  },
+  del: async () => {
+    authToken = null;
+    await store.del(SESSION); // also the copy an older version kept in normal storage
+    if (keychain) await SecureStore.deleteItemAsync(SESSION).catch(() => {});
+  },
+};
+
+// Where is the Python backend? A released phone app is built with its https address:
+//    EXPO_PUBLIC_API_URL=https://your-domain
+// Otherwise it is found automatically, nothing to type:
 //  - in the browser: the backend that served the page, or port 8000 next to Expo's dev server
 //  - on a phone with Expo Go: the PC that sent the app to the phone (its Wi-Fi IP), port 8000
 //  - Android emulator: 10.0.2.2
 function autoApi() {
+  if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
   try {
     if (
       Platform.OS === 'web' &&
@@ -90,34 +126,11 @@ export const api = {
   login: (b) => call('/api/login', { method: 'POST', body: b }),
   getState: (token) => call('/api/state', { token }),
   putState: (token, state) => call('/api/state', { method: 'PUT', token, body: state }),
-  recommend: (b) => call('/api/recommend', { method: 'POST', body: b, timeout: 9000 }),
-};
-
-// Offline accounts, used only when the backend cannot be reached. Demo-grade hash, not for real passwords.
-const hash = (s) => {
-  let hashValue = 2166136261;
-  for (let round = 0; round < 50; round += 1)
-    for (let i = 0; i < s.length; i += 1) {
-      hashValue ^= s.charCodeAt(i) + round;
-      hashValue = Math.imul(hashValue, 16777619) >>> 0;
-    }
-  return hashValue.toString(16);
-};
-export const localAuth = {
-  register: async (email, password, name) => {
-    const users = (await store.get('gym_users')) || {};
-    if (users[email])
-      return { error: 'This email already has an account on this device. Log in instead.' };
-    users[email] = { name, pw: hash(email + password) };
-    await store.set('gym_users', users);
-    return { email, name };
-  },
-  login: async (email, password) => {
-    const users = (await store.get('gym_users')) || {};
-    const user = users[email];
-    if (!user || user.pw !== hash(email + password)) return { error: 'Wrong email or password.' };
-    return { email, name: user.name };
-  },
+  logout: (token) => call('/api/logout', { method: 'POST', body: {}, token }),
+  deleteAccount: (token, password) =>
+    call('/api/account', { method: 'DELETE', body: { password }, token }),
+  recommend: (b) =>
+    call('/api/recommend', { method: 'POST', body: b, token: authToken, timeout: 9000 }),
 };
 
 // Daily targets: Mifflin-St Jeor BMR x 1.5 activity, goal adjustment, protein 1.8 g/kg, fat 28 % of energy.

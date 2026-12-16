@@ -1,8 +1,8 @@
-"""backend.validation: bad input becomes a clear 400, never a crash."""
+"""server.api.validation: bad input becomes a clear 400, never a crash."""
 
 import pytest
 
-from backend.validation import (
+from server.api.validation import (
     ValidationError,
     clean_history,
     parse_food_query,
@@ -69,11 +69,11 @@ def test_register_rules(body):
 
 
 def test_register_normalises_email():
-    assert parse_register({"email": "  A@B.Co ", "password": "secret1", "name": "x" * 99})[0:1] == (
-        "a@b.co",
-    )
+    assert parse_register({"email": "  A@B.Co ", "password": "secret123", "name": "x" * 99})[
+        0:1
+    ] == ("a@b.co",)
 
 
 def test_food_limit_must_be_a_number():
     with pytest.raises(ValidationError):
-        parse_food_query({"q": ["rice"], "limit": ["abc"]})
+        parse_food_query("rice", "abc")

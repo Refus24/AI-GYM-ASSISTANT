@@ -1,9 +1,9 @@
-"""gymcoach.guards: safety rules applied on top of the model (live and offline)."""
+"""server.coach.guards: safety rules applied on top of the model (live and offline)."""
 
 import pytest
 
-from gymcoach import guards
-from gymcoach.config import CONFIDENCE_THRESHOLD, MAX_STEP_KG
+from server.coach import guards
+from server.coach.config import CONFIDENCE_THRESHOLD, MAX_STEP_KG
 
 
 def test_g1_never_increase_after_a_missed_set():

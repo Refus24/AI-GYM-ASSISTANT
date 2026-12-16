@@ -5,6 +5,7 @@ import { Avatar } from '../components/Avatar';
 import { Header } from '../components/Header';
 import { Pill } from '../components/Pill';
 import { BodyField } from '../components/profile/BodyField';
+import { DeleteAccount } from '../components/profile/DeleteAccount';
 import { Segmented } from '../components/Segmented';
 import { DAY_SHORT, EXPERIENCE, GOALS, LEVELS, SEXES, SPLIT_SHORT } from '../constants';
 import { PLAN_BY_DAYS, PLAN_NAME, benchKg, setsFor } from '../domain/plan';
@@ -25,6 +26,7 @@ export function Profile({
   running,
   toggleTimer,
   onLogout,
+  onDeleteAccount,
   nut,
   goal,
   account,
@@ -274,38 +276,45 @@ export function Profile({
         <Text style={[styles.hint, { textAlign: 'left', marginTop: 4 }]}>
           {serverUp
             ? 'Your account is saved on the backend and the AI coach (trained on real lifters) gives the weight advice.'
-            : 'Start the backend on the PC (python run.py backend). Until then the app saves on this device and uses the simple rule for advice.'}
+            : 'No connection to the server. Until then the app saves on this device and uses the simple rule for advice.'}
         </Text>
-        <PressableScale
-          onPress={() => setAdv((x) => !x)}
-          style={[styles.buttonGhost, { marginTop: 10, paddingVertical: 8 }]}
-        >
-          <Text style={styles.buttonGhostText}>
-            {adv ? 'Hide connection settings' : 'Connection settings (only if it does not connect)'}
-          </Text>
-        </PressableScale>
-        {adv && (
+        {/* a released app talks to one fixed server: the address cannot be changed there */}
+        {__DEV__ && (
           <>
-            <Text style={[styles.hint, { textAlign: 'left', marginTop: 10 }]}>
-              {
-                "Backend address. It is found automatically; change it only if a phone cannot connect (use the PC's Wi-Fi IP, e.g. http://192.168.1.20:8000). Leave it empty to go back to automatic."
-              }
-            </Text>
-            <TextInput
-              style={styles.onboardingInput}
-              value={url}
-              onChangeText={setUrl}
-              autoCapitalize="none"
-              autoCorrect={false}
-              placeholder={DEFAULT_API}
-              placeholderTextColor="#3a4560"
-            />
             <PressableScale
-              onPress={() => onApiUrl(url)}
-              style={[styles.buttonPrimary, { marginTop: 10, paddingVertical: 12 }]}
+              onPress={() => setAdv((x) => !x)}
+              style={[styles.buttonGhost, { marginTop: 10, paddingVertical: 8 }]}
             >
-              <Text style={styles.buttonPrimaryText}>Test connection</Text>
+              <Text style={styles.buttonGhostText}>
+                {adv
+                  ? 'Hide connection settings'
+                  : 'Connection settings (only if it does not connect)'}
+              </Text>
             </PressableScale>
+            {adv && (
+              <>
+                <Text style={[styles.hint, { textAlign: 'left', marginTop: 10 }]}>
+                  {
+                    "Backend address. It is found automatically; change it only if a phone cannot connect (use the PC's Wi-Fi IP, e.g. http://192.168.1.20:8000). Leave it empty to go back to automatic."
+                  }
+                </Text>
+                <TextInput
+                  style={styles.onboardingInput}
+                  value={url}
+                  onChangeText={setUrl}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  placeholder={DEFAULT_API}
+                  placeholderTextColor="#3a4560"
+                />
+                <PressableScale
+                  onPress={() => onApiUrl(url)}
+                  style={[styles.buttonPrimary, { marginTop: 10, paddingVertical: 12 }]}
+                >
+                  <Text style={styles.buttonPrimaryText}>Test connection</Text>
+                </PressableScale>
+              </>
+            )}
           </>
         )}
       </Reveal>
@@ -314,6 +323,7 @@ export function Profile({
         <PressableScale onPress={onLogout} style={styles.buttonLogout}>
           <Text style={styles.buttonLogoutText}>Log out</Text>
         </PressableScale>
+        {!!account.token && <DeleteAccount onDelete={onDeleteAccount} />}
       </Reveal>
     </>
   );

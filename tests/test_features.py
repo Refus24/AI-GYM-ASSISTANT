@@ -1,10 +1,10 @@
-"""gymcoach.features: the numbers the model reads, shared by training and the backend."""
+"""server.coach.features: the numbers the model reads, shared by training and the backend."""
 
 import math
 
 import pytest
 
-from gymcoach.features import CATEGORICAL, NUMERIC, e1rm, equipment_of, features, label
+from server.coach.features import CATEGORICAL, NUMERIC, e1rm, equipment_of, features, label
 from tests.conftest import session
 
 

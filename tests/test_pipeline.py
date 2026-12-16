@@ -1,9 +1,9 @@
-"""ml/datasets/common.py: sets -> sessions -> examples, the same for every dataset."""
+"""server/training/datasets/common.py: sets -> sessions -> examples, the same for every dataset."""
 
 import pandas as pd
 
-from gymcoach.features import NUMERIC
-from ml.datasets.common import MAX_GAP_DAYS, build_examples, build_sessions
+from server.coach.features import NUMERIC
+from server.training.datasets.common import MAX_GAP_DAYS, build_examples, build_sessions
 
 
 def _sets(rows):

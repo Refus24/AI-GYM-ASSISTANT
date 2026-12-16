@@ -73,7 +73,7 @@ def free_port(port):
 
 def backend(wait=True):
     free_port(8000)
-    proc = subprocess.Popen([str(PY), "-m", "backend.server"], cwd=ROOT)
+    proc = subprocess.Popen([str(PY), "-m", "server.api"], cwd=ROOT)
     return proc.wait() if wait else proc
 
 
@@ -126,7 +126,7 @@ def start_all():
 
 def catalogue_js():
     sys.path.insert(0, str(ROOT))
-    from gymcoach.catalogue import app_catalogue_js
+    from server.coach.catalogue import app_catalogue_js
 
     (APP / "src" / "data" / "catalogue.js").write_text(app_catalogue_js(), encoding="utf-8")
     print("Wrote app/src/data/catalogue.js")
@@ -142,7 +142,7 @@ COMMANDS = {
     "package": lambda: (
         sh([NPX, "expo", "export", "--platform", "web"], cwd=APP),
         sh([PY, "-m", "pip", "install", "--quiet", "pyinstaller==6.22.3"]),
-        sh([PY, "-m", "PyInstaller", "desktop/ai-gym-assistant.spec", "--noconfirm"]),
+        sh([PY, "-m", "PyInstaller", "tools/desktop/ai-gym-assistant.spec", "--noconfirm"]),
     ),
     "test": lambda: (sh([PY, "-m", "pytest"]), sh([NPM, "test", "--", "--ci"], cwd=APP)),
     "lint": lambda: (
@@ -151,7 +151,7 @@ COMMANDS = {
         sh([PY, "-m", "mypy"]),
         sh([NPM, "run", "lint"], cwd=APP),
     ),
-    "train": lambda: sh([PY, "ml/pipeline.py", "--dataset", "real"]),
+    "train": lambda: sh([PY, "server/training/pipeline.py", "--dataset", "real"]),
     "catalogue": catalogue_js,
 }
 

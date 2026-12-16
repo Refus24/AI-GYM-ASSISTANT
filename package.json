@@ -2,17 +2,17 @@
   "name": "ai-gym-assistant-project",
   "version": "2.0.0",
   "private": true,
-  "description": "React Native app (app/) with a Python backend and AI model (backend/, gymcoach/, ml/)",
+  "description": "React Native app (app/) with a Python server and its own AI model (server/, data/)",
   "scripts": {
-    "setup": "node scripts/run.js setup",
-    "start": "node scripts/run.js start",
-    "backend": "node scripts/run.js backend",
-    "app": "node scripts/run.js app",
-    "phone": "node scripts/run.js phone",
-    "build": "node scripts/run.js build",
-    "test": "node scripts/run.js test",
-    "lint": "node scripts/run.js lint",
-    "train": "node scripts/run.js train"
+    "setup": "node tools/run.js setup",
+    "start": "node tools/run.js start",
+    "backend": "node tools/run.js backend",
+    "app": "node tools/run.js app",
+    "phone": "node tools/run.js phone",
+    "build": "node tools/run.js build",
+    "test": "node tools/run.js test",
+    "lint": "node tools/run.js lint",
+    "train": "node tools/run.js train"
   },
   "engines": {
     "node": ">=20"

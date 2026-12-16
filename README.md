@@ -16,11 +16,11 @@ Refik Saliji (132024) · *Introduction to Artificial Intelligence* · South East
   <img src="docs/screenshots/progress.png" width="220">
 </p>
 
-## Download
+## Run it
 
-**Windows:** download `AI-Gym-Assistant.exe` from the [latest release](https://github.com/Refus24/AI-GYM-ASSISTANT/releases/latest)
-and double-click it. The app opens in your browser and the AI runs on your own computer; nothing needs to be installed.
-Your data is saved in `%APPDATA%\AI Gym Assistant`.
+Windows, macOS and Linux: install Python 3.12+ and Node 20+, then run `npm install` and `npm start`.
+The app opens in your browser and the AI runs on your own computer. See `docs/` for the architecture and code guide.
+A single-file Windows build is prepared in `tools/desktop/` but no release has been published yet.
 
 ## Results
 
@@ -41,23 +41,23 @@ without the test lifter (nested selection over 5 decision trees, 2 random forest
 - On the synthetic data of weeks 2–4 the same pipeline reaches 0.75 macro-F1. That is not a better result:
   the simulated lifters follow the rules that generated them, which is why the project moved to real data.
 
-Full log, per-lifter table, confusion matrix and figures: [`results/real/`](results/real/) ·
-step-by-step notebook with outputs: [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb)
+Full log, per-lifter table, confusion matrix and figures: [`data/results/real/`](data/results/real/) ·
+step-by-step notebook with outputs: [`server/training/walkthrough.ipynb`](server/training/walkthrough.ipynb)
 
-<img src="results/real/results.png" width="640">
+<img src="data/results/real/results.png" width="640">
 
 ## How it works
 
 ```
-App (React Native / Expo) ──POST /api/recommend──► backend (Python) ──► gymcoach: features → random forest → guards
+App (React Native / Expo) ──POST /api/recommend──► server (Python) ──► server/coach: features → random forest → guards
    today's sets + history                            routes → validation → inference          G1 G2 G3, one step max
 ```
 
 1. When the last set of an exercise is ticked, the app sends today's sets and the user's history for that exercise.
-2. `gymcoach/features.py` turns the history into 21 numbers (reps compared to the user's usual, sessions at this
+2. `server/coach/features.py` turns the history into 21 numbers (reps compared to the user's usual, sessions at this
    weight, last weight change, estimated 1RM compared to recent sessions, …) plus the equipment type.
 3. The random forest gives probabilities for decrease / hold / increase.
-4. Safety rules in `gymcoach/guards.py`: **G1** no increase after a missed set, **G2** no cut after a complete session
+4. Safety rules in `server/coach/guards.py`: **G1** no increase after a missed set, **G2** no cut after a complete session
    at the usual reps, **G3** keep the weight when the model is under 40 % sure; the weight moves one equipment step at most.
 5. The app shows the next weight and a sentence that quotes the user's last sessions.
    An optional language model (Groq) can reword that sentence but can never change the action or the weight.
@@ -91,42 +91,47 @@ npm start               # backend on :8000 and the app on :8081
 |---|---|
 | `python run.py backend` | Backend only. Check http://localhost:8000/api/health |
 | `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
-| `python run.py test` | 101 Python tests (pytest) and 40 app tests (Jest) |
+| `python run.py test` | 113 Python tests (pytest) and 40 app tests (Jest) |
 | `python run.py lint` | ruff + mypy (Python), ESLint (app) |
 | `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
 | `python run.py build` | Build the web app; `python run.py backend` then serves app + API from one port |
 | `python run.py package` | Build the single-file desktop app |
 | `python run.py catalogue` | Regenerate the app's catalogue after editing `data/catalogue/*.csv` |
 
-The ML pipeline also runs directly: `python ml/pipeline.py --dataset real|synthetic [--steps prepare,train,guards]`.
+The ML pipeline also runs directly: `python server/training/pipeline.py --dataset real|synthetic [--steps prepare,train,guards]`.
 
-The Groq key is optional. Copy `backend/.env.example` to `backend/.env` and paste the key; `.env` is never committed.
+The Groq key is optional. Copy `server/.env.example` to `server/.env` and paste the key; `.env` is never committed.
 
 ## Project structure
 
 ```
-app/            mobile + web app (React Native, Expo SDK 58)
-  App.js          connects the parts below
-  src/hooks/      state and actions: account, workout plan, meals, server, coach
-  src/screens/    Workout, Progress, Nutrition, Profile, Auth, Onboarding, Splash
-  src/components/ reusable UI and charts
-  src/domain/     workout plans, calendar, statistics, coach request, banner text
-  src/services/   backend client and offline storage
-backend/        HTTP API: web server, routes, validation, inference, explanation, database, optional LLM
-gymcoach/       shared core used by backend and training: features, safety rules, model
-ml/             training pipeline (one command for both datasets)
-  datasets/       real (7 lifters), synthetic (weeks 2-4), shared steps
-data/
-  lifters/        real workout logs, one CSV per lifter (L1-L7), sources in SOURCES.md
-  catalogue/      exercises, foods, split templates (the only copy)
-models/         trained model the backend loads
-results/        logs, tables and figures of each training run (real, synthetic)
-notebooks/      step-by-step walkthrough with outputs
-tests/          pytest: features, safety rules, validation, API, pipeline, catalogue
-docs/           architecture, design, model card, data card, screenshots
-desktop/        single-file desktop build (PyInstaller)
-.github/        CI on every push; a release builds the Windows download
+app/                 what the user sees: mobile + web app (React Native, Expo)
+  App.js               connects the parts below
+  src/screens/         one file per page
+  src/components/      buttons, cards, charts
+  src/hooks/           state and actions: account, workout plan, meals, server, coach
+  src/domain/          workout plans, calendar, statistics, coach request, banner text
+  src/services/        server client and storage on the device
+server/              everything in Python
+  api/                 the web server: addresses, security, accounts, the live AI answer
+  coach/               the AI's core: features, safety rules, model (used by api and training)
+  training/            trains the model; walkthrough notebook
+data/                the data and what comes out of it
+  lifters/             real workout logs of 7 people (sources in SOURCES.md)
+  catalogue/           exercises, foods, split templates (the only copy)
+  model/               the trained model the server loads
+  results/             logs, tables and figures of each training run
+tests/               pytest: features, safety rules, input checks, API, security
+docs/                architecture, design, model card, data card, screenshots
+deploy/              putting it online (with Dockerfile and render.yaml in the root)
+tools/               desktop build, database backup, npm helper
 ```
+
+## Security and hosting
+
+Passwords are stored as scrypt hashes and login tokens as hashes that expire after 30 days; repeated
+guesses are blocked; input is size- and range-checked; production mode allows no other websites to call
+the API. How to put it online, what it costs and what is still open: [`deploy/README.md`](deploy/README.md).
 
 ## Limits
 

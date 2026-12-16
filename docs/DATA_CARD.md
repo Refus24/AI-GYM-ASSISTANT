@@ -21,7 +21,7 @@
 | L7 | Strong | 1,850 | 85 | 241 |
 | **Total** | | **28,690** | | **7,032** |
 
-### Processing (`python ml/pipeline.py --dataset real --steps prepare`)
+### Processing (`python server/training/pipeline.py --dataset real --steps prepare`)
 
 1. Read each export in its own format, convert pounds to kg.
 2. Drop warm-up sets, empty rows, reps outside 1–50 and weights over 500 kg (typos).
@@ -31,7 +31,7 @@
    (hold 45.7 %, increase 33.7 %, decrease 20.6 %).
 
 Generated files (`sets.csv`, `sessions.csv`, `examples.csv`) are rebuilt in seconds and are not committed.
-The report of each run is `results/real/data_report.txt`.
+The report of each run is `data/results/real/data_report.txt`.
 
 ### Known issues
 
@@ -40,7 +40,7 @@ ones visible. Exercise names differ between apps; equipment is read from the nam
 
 ## Synthetic data (weeks 2–4, comparison only)
 
-400 fictional lifters (beginner / intermediate / advanced) simulated for 12 weeks by `ml/datasets/synthetic.py`
+400 fictional lifters (beginner / intermediate / advanced) simulated for 12 weeks by `server/training/datasets/synthetic.py`
 with a fixed seed. Exercises and split templates come from `data/catalogue/`. 117,560 sessions → 107,187 examples.
 Not used by the app.
 

@@ -42,7 +42,7 @@ export default function App() {
   const plan = useWorkoutPlan(say);
   const food = useMeals(say);
   const server = useServer(say);
-  const account = useAccount({ server, plan, food });
+  const account = useAccount({ server, plan, food, say });
   const pager = usePager(width);
 
   const [splash, setSplash] = useState(true);
@@ -67,6 +67,7 @@ export default function App() {
   const signOut = async () => {
     await account.signOut();
     setSplitSheet(false);
+    pager.reset();
   };
   const addFood = (type, item) => {
     food.add(type, item);
@@ -129,6 +130,7 @@ export default function App() {
             running={plan.running}
             toggleTimer={plan.toggleTimer}
             onLogout={signOut}
+            onDeleteAccount={account.deleteAccount}
             nut={{ kcal: food.meals.reduce((sum, m) => sum + m.kcal, 0) }}
             goal={goal}
             account={account.session || {}}

@@ -6,12 +6,13 @@ import socket
 import sys
 import tempfile
 import threading
+import time
 import urllib.error
 import urllib.request
-from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+import uvicorn
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -19,8 +20,8 @@ sys.path.insert(0, str(ROOT))
 os.environ["GYM_DB"] = os.path.join(tempfile.mkdtemp(), "test.db")
 os.environ["GROQ_API_KEY"] = ""
 
-from backend import db  # noqa: E402
-from backend.http_server import Handler  # noqa: E402
+from server.api import app as web_app  # noqa: E402
+from server.api.security import limiter  # noqa: E402
 
 
 class Client:
@@ -53,18 +54,25 @@ class Client:
 @pytest.fixture(scope="session")
 def client(tmp_path_factory):
     # tests must not depend on whether the app's web build exists on this machine
-    from backend import http_server
-
-    http_server.WEB_DIR = tmp_path_factory.mktemp("no-web-build")
-    db.init_db()
+    web_app.WEB_DIR = tmp_path_factory.mktemp("no-web-build")
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+    config = uvicorn.Config(web_app.app, host="127.0.0.1", port=port, log_level="warning")
+    server = uvicorn.Server(config)
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while not server.started:
+        time.sleep(0.02)
     yield Client(f"http://127.0.0.1:{port}")
-    server.shutdown()
-    server.server_close()
+    server.should_exit = True
+    thread.join(timeout=5)
+
+
+@pytest.fixture(autouse=True)
+def fresh_rate_limits():
+    """Every test starts with nobody blocked."""
+    limiter.reset()
 
 
 def session(day, weight, reps, sets_total=None):

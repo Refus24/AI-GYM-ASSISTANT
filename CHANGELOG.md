@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.0 (not released)
+
+- New layout: `app/`, `server/` (api, coach, training), `data/` (datasets, model, results). The AI model is unchanged.
+- Server rebuilt on FastAPI and Uvicorn; same addresses and answers.
+- Security: scrypt password hashes, hashed login tokens that expire, log out ends the token, rate limits,
+  request and number limits, no error details or file paths in replies, strict CORS and security headers.
+- Accounts can be deleted; passwords need 8 characters; phone logins are kept in the system keychain.
+- Removed the offline accounts stored on the device (weak password hash). Guest mode still works offline.
+- Deployment: Dockerfile, Render blueprint, Docker Compose with HTTPS, database backup tool.
+- Fixed: blank screen after logging out and in again.
+
 ## 2.0.0 (December 2026)
 
 Restructured after the professor's review.

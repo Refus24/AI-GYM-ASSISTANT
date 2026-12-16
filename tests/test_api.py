@@ -1,9 +1,13 @@
 """End-to-end tests of the HTTP API against a real backend (see conftest.client)."""
 
+import hashlib
 import time
+import urllib.error
+import urllib.request
 
 import pytest
 
+from server.api import db
 from tests.conftest import CLIMB, STUCK, session
 
 # ---------- system ----------
@@ -28,12 +32,22 @@ def test_unknown_route_is_404(client):
     assert client.post("/api/nothing", {})[0] == 404
 
 
-def test_cors_preflight(client):
-    import urllib.request
+def _preflight(client, origin):
+    req = urllib.request.Request(
+        client.base + "/api/recommend",
+        method="OPTIONS",
+        headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
+    )
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.headers["Access-Control-Allow-Origin"]
+    except urllib.error.HTTPError as e:
+        return e.headers["Access-Control-Allow-Origin"]
 
-    req = urllib.request.Request(client.base + "/api/recommend", method="OPTIONS")
-    with urllib.request.urlopen(req) as r:
-        assert r.status == 204 and r.headers["Access-Control-Allow-Origin"] == "*"
+
+def test_cors_allows_the_dev_app_only(client):
+    assert _preflight(client, "http://localhost:8081") == "http://localhost:8081"
+    assert _preflight(client, "https://evil.example.com") is None
 
 
 # ---------- recommend: normal ----------
@@ -240,16 +254,96 @@ def test_average_response_under_200_ms(client, bench):
     assert (time.perf_counter() - t0) / 20 < 0.2
 
 
+# ---------- security ----------
+
+
+def test_password_guessing_is_blocked(client):
+    email, _ = _register(client)
+    codes = [
+        client.post("/api/login", {"email": email, "password": "wrongpass"})[0] for _ in range(12)
+    ]
+    assert codes == [401] * 10 + [429] * 2
+
+
+def test_logout_ends_the_token(client):
+    _, token = _register(client)
+    assert client.post("/api/logout", {}, token=token)[0] == 200
+    assert client.get("/api/state", token=token)[0] == 401
+
+
+def test_delete_account_needs_the_password(client):
+    email, token = _register(client)
+    wrong = client.request("DELETE", "/api/account", {"password": "nope-nope"}, token=token)
+    assert wrong[0] == 403
+    right = client.request("DELETE", "/api/account", {"password": "secret123"}, token=token)
+    assert right[0] == 200
+    assert client.get("/api/state", token=token)[0] == 401
+    assert client.post("/api/login", {"email": email, "password": "secret123"})[0] == 401
+
+
+def test_tokens_and_passwords_are_not_stored_readable(client):
+    _, token = _register(client)
+    with db.connect() as con:
+        stored = str([tuple(r) for r in con.execute("SELECT * FROM sessions")])
+        stored += str([tuple(r) for r in con.execute("SELECT pw FROM users")])
+    assert token not in stored and "secret123" not in stored
+
+
+def test_expired_token_is_refused(client):
+    _, token = _register(client)
+    with db.connect() as con:
+        con.execute("UPDATE sessions SET expires=1")
+    assert client.get("/api/state", token=token)[0] == 401
+
+
+def test_old_password_hashes_still_log_in_and_are_upgraded(client):
+    salt = "00" * 16
+    old = hashlib.pbkdf2_hmac("sha256", b"secret123", bytes.fromhex(salt), 120_000).hex()
+    with db.connect() as con:
+        con.execute(
+            "INSERT INTO users(email,name,salt,pw,created) VALUES(?,?,?,?,0)",
+            ("old@example.com", "Old", salt, old),
+        )
+    assert (
+        client.post("/api/login", {"email": "old@example.com", "password": "secret123"})[0] == 200
+    )
+    with db.connect() as con:
+        row = con.execute("SELECT pw FROM users WHERE email='old@example.com'").fetchone()
+    assert row["pw"].startswith("scrypt$")
+
+
+def test_too_large_request_is_refused(client):
+    assert client.post("/api/recommend", raw=b" " * 1_100_000)[0] == 413
+
+
+@pytest.mark.parametrize(
+    "raw", [b'{"weight_kg": NaN}', b'{"weight_kg": 1e999}', b'{"reps": [1e999]}']
+)
+def test_impossible_numbers_are_400(client, raw):
+    assert client.post("/api/recommend", raw=raw)[0] == 400
+
+
+def test_security_headers(client):
+    with urllib.request.urlopen(client.base + "/api/health") as r:
+        assert r.headers["X-Content-Type-Options"] == "nosniff"
+        assert "default-src 'self'" in r.headers["Content-Security-Policy"]
+        assert r.headers["Server"] != "GymAI/2.0"
+
+
+def test_health_shows_no_file_paths(client):
+    model = client.get("/api/health")[1]["model"]
+    assert "\\" not in model and "/" not in model
+
+
 # ---------- one-process mode: the backend also serves the app's web build ----------
 
 
 def test_serves_the_web_app_when_built(client, tmp_path, monkeypatch):
-    from backend import http_server
+    from server.api import app as web_app
 
     (tmp_path / "index.html").write_text("<html>app</html>")
     (tmp_path / "main.js").write_text("console.log(1)")
-    monkeypatch.setattr(http_server, "WEB_DIR", tmp_path)
-    import urllib.request
+    monkeypatch.setattr(web_app, "WEB_DIR", tmp_path)
 
     with urllib.request.urlopen(client.base + "/") as r:
         assert r.read() == b"<html>app</html>"

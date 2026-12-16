@@ -20,8 +20,8 @@ export function AuthScreen({ onAuth, onGuest, serverUp }) {
       setErr('Enter a valid email.');
       return;
     }
-    if (password.length < 6) {
-      setErr('Password needs at least 6 characters.');
+    if (signup && password.length < 8) {
+      setErr('Password needs at least 8 characters.');
       return;
     }
     if (signup && !name.trim()) {
@@ -90,7 +90,7 @@ export function AuthScreen({ onAuth, onGuest, serverUp }) {
             style={[styles.onboardingInput, { paddingRight: 64 }]}
             value={password}
             onChangeText={setPassword}
-            placeholder="Password (6+ characters)"
+            placeholder={signup ? 'Password (8+ characters)' : 'Password'}
             placeholderTextColor="#3a4560"
             secureTextEntry={!show}
             autoCapitalize="none"
@@ -119,7 +119,7 @@ export function AuthScreen({ onAuth, onGuest, serverUp }) {
         <Text style={[styles.hint, { marginTop: 18 }]}>
           {serverUp
             ? 'Server connected: your data is saved to your account.'
-            : 'Server not running: your data is saved on this device only.'}
+            : 'No server connection: you can still continue without an account.'}
         </Text>
       </ScrollView>
     </View>

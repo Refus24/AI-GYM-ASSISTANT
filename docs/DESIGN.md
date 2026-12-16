@@ -24,13 +24,13 @@ not tuned on the test lifter. Macro-F1 is the main metric because "always hold" 
 
 ## 4. One feature module for training and serving
 
-`gymcoach/features.py` is imported by the pipeline and by the backend. The app sends the raw history; the backend
+`server/coach/features.py` is imported by the pipeline and by the backend. The app sends the raw history; the backend
 computes features with the same function the model was trained with. A test checks that features of a session do not
 change when later sessions are added (no future leakage).
 
 ## 5. Rules on top of the model
 
-A model can be confidently wrong. Three explicit guards in `gymcoach/guards.py` protect the user (no increase after a
+A model can be confidently wrong. Three explicit guards in `server/coach/guards.py` protect the user (no increase after a
 missed set, no cut after a complete session, hold when the model is unsure) and the weight moves at most one equipment
 step. G3 is scored offline with the same function: it changes 11 % of answers and raises macro-F1 from 0.499 to 0.506.
 G1 and G2 need the planned sets and rep range, which public logs do not contain, so they are covered by unit and API tests.

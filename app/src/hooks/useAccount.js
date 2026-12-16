@@ -1,8 +1,8 @@
 // Sign in, sign out, and keeping the saved data up to date (on the device and on the server).
 import { useEffect, useState } from 'react';
-import { api, localAuth, store } from '../services/api';
+import { api, sessionStore, store } from '../services/api';
 
-export function useAccount({ server, plan, food }) {
+export function useAccount({ server, plan, food, say }) {
   const [session, setSession] = useState(null); // { email, name, token|null }
   const [booting, setBooting] = useState(true);
   const [sync, setSync] = useState('local');
@@ -12,6 +12,7 @@ export function useAccount({ server, plan, food }) {
     let saved = await store.get(`gym_state_${sess.email}`);
     if (sess.token) {
       const res = await api.getState(sess.token);
+      if (res.status === 401) return expired();
       const remote = res.ok && res.data.state;
       if (remote && (!saved || (remote.savedAt || 0) > (saved.savedAt || 0))) saved = remote;
     }
@@ -21,8 +22,20 @@ export function useAccount({ server, plan, food }) {
     }
   };
 
+  const forget = async () => {
+    await sessionStore.del();
+    setSession(null);
+    plan.clear();
+    food.clear();
+  };
+
+  const expired = async () => {
+    await forget();
+    say('Your login has expired. Please log in again.');
+  };
+
   const open = async (sess) => {
-    await store.set('gym_session', sess);
+    await sessionStore.set(sess);
     setSession(sess);
     await loadState(sess);
   };
@@ -30,8 +43,10 @@ export function useAccount({ server, plan, food }) {
   useEffect(() => {
     (async () => {
       await server.connect();
-      const sess = await store.get('gym_session');
+      // a session saved by version 2.0 sits in normal storage
+      const sess = (await sessionStore.get()) || (await store.get('gym_session'));
       if (sess) {
+        await sessionStore.set(sess);
         setSession(sess);
         await loadState(sess);
       }
@@ -40,28 +55,21 @@ export function useAccount({ server, plan, food }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once at start-up
   }, []);
 
-  // mode: 'signup' or 'login'. Uses an account on the device when the server is unreachable.
+  // mode: 'signup' or 'login'.
   const signIn = async (mode, { email, password, name }) => {
     const cleanEmail = email.trim().toLowerCase();
     const res =
       mode === 'signup'
         ? await api.register({ email: cleanEmail, password, name })
         : await api.login({ email: cleanEmail, password });
-    let sess;
     if (res.offline) {
       server.setServerUp(false);
-      const local =
-        mode === 'signup'
-          ? await localAuth.register(cleanEmail, password, name)
-          : await localAuth.login(cleanEmail, password);
-      if (local.error) return { error: local.error };
-      sess = { email: cleanEmail, name: local.name || name, token: null };
-    } else if (!res.ok) {
-      return { error: (res.data && res.data.error) || 'Something went wrong. Try again.' };
-    } else {
-      server.setServerUp(true);
-      sess = { email: cleanEmail, name: res.data.name || name, token: res.data.token };
+      return { error: 'Cannot reach the server. Try again, or continue without an account.' };
     }
+    if (!res.ok)
+      return { error: (res.data && res.data.error) || 'Something went wrong. Try again.' };
+    server.setServerUp(true);
+    const sess = { email: cleanEmail, name: res.data.name || name, token: res.data.token };
     await open(sess);
     return {};
   };
@@ -69,10 +77,18 @@ export function useAccount({ server, plan, food }) {
   const guest = () => open({ email: 'guest', name: 'Guest', token: null });
 
   const signOut = async () => {
-    await store.del('gym_session');
-    setSession(null);
-    plan.clear();
-    food.clear();
+    if (session && session.token) await api.logout(session.token); // ends the token on the server
+    await forget();
+  };
+
+  const deleteAccount = async (password) => {
+    const res = await api.deleteAccount(session.token, password);
+    if (res.offline) return { error: 'Cannot reach the server. Try again.' };
+    if (!res.ok) return { error: (res.data && res.data.error) || 'Could not delete the account.' };
+    await store.del(`gym_state_${session.email}`);
+    await forget();
+    say('Your account and its data were deleted.');
+    return {};
   };
 
   // Save 0.7 s after the last change.
@@ -85,11 +101,13 @@ export function useAccount({ server, plan, food }) {
       await store.set(`gym_state_${session.email}`, snapshot);
       if (session.token) {
         const res = await api.putState(session.token, snapshot);
-        setSync(res.ok ? 'synced' : 'offline');
+        if (res.status === 401) expired();
+        else setSync(res.ok ? 'synced' : 'offline');
       } else setSync('local');
     }, 700);
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- saves when the data changes
   }, [session, profile, weeks, todayIdx, streak, meals, mealsDate]);
 
-  return { session, booting, sync, signIn, guest, signOut };
+  return { session, booting, sync, signIn, guest, signOut, deleteAccount };
 }

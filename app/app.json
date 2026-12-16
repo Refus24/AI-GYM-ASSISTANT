@@ -6,7 +6,12 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#090c13",
-    "ios": { "supportsTablet": false },
-    "android": { "backgroundColor": "#090c13" }
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "backgroundColor": "#090c13"
+    },
+    "plugins": ["expo-secure-store"]
   }
 }

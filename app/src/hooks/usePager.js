@@ -38,5 +38,12 @@ export function usePager(width) {
     [scrollX, width, show],
   );
 
-  return { ref, scrollX, page, goTo, reset: () => show(0), onScroll };
+  // Back to the first page. The scroll value is reset too: the pages are fresh after a new
+  // sign-in and start at the left, so an old value would leave them faded out.
+  const reset = useCallback(() => {
+    show(0);
+    scrollX.setValue(0);
+  }, [show, scrollX]);
+
+  return { ref, scrollX, page, goTo, reset, onScroll };
 }
