@@ -77,7 +77,7 @@ export function Onboarding({ onDone, name: initName }) {
               </View>
               <Text style={styles.onboardingTitle}>Welcome to{'\n'}AI Gym Assistant</Text>
               <Text style={styles.onboardingSub}>
-                Create your account. What should we call you?
+                Let&rsquo;s set you up. What should we call you?
               </Text>
               <TextInput
                 style={styles.onboardingInput}
