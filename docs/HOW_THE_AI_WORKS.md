@@ -9,7 +9,10 @@
 | What it answers | Next time on this exercise: **increase**, **hold** or **decrease** the weight |
 | What it reads | 21 numbers about this session and the older ones, plus the type of equipment |
 | Trained by | Me, on this computer, from the CSV files in `data/lifters/` |
-| What it is **not** | Not a neural network, not a chat AI, no ChatGPT or other outside AI |
+| What it is **not** | Not a neural network, not a chat AI; no outside AI takes any decision |
+
+There is one optional extra in `server/api/llm.py`: with a Groq key it can **reword** the explanation
+sentence. It is off (no key is set) and it can never change the decision or the weight.
 
 ## 2. The nine steps (search the code for `TRAINING STEP`)
 

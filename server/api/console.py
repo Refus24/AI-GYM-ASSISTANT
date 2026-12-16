@@ -12,7 +12,7 @@ def print_decision(req, out):
         f"{time.strftime('%H:%M:%S')}  AI COACH  |  {out.get('exercise')}  |  today {req.weight_kg} kg x {req.reps}",
         f"  history sent by the app : {out.get('history_used', 0)} past sessions of this exercise",
     ]
-    inputs = coach.get("f") or {}
+    inputs = coach.get("inputs") or {}
     if inputs:
         lines.append(
             f"  features (21 numbers)   : reps vs usual {inputs.get('reps_vs_usual')}, sessions at this weight {inputs.get('sessions_at_weight')}, "
