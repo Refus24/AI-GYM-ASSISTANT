@@ -234,8 +234,13 @@ export function AuthScreen({ onAuth, onGuest, serverUp, clerk = null }) {
         </PressableScale>
         <Text style={[styles.hint, { marginTop: 18 }]}>
           {serverUp
-            ? 'Server connected: your data is saved to your account.'
-            : 'No server connection: you can still continue without an account.'}
+            ? 'Online: your data is saved to your account.'
+            : 'Offline: you can still continue without an account.'}
+        </Text>
+        <Text style={[styles.hint, { marginTop: 6 }]}>
+          {clerk
+            ? ''
+            : 'Forgot your password? Sign up with a new e-mail, or continue without an account.'}
         </Text>
       </ScrollView>
     </View>
