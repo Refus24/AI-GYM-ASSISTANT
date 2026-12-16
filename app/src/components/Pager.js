@@ -1,6 +1,6 @@
 // The four pages side by side; the neighbours fade and shrink while swiping.
 import React from 'react';
-import { Animated, ScrollView } from 'react-native';
+import { Animated, Platform, ScrollView } from 'react-native';
 import { PAGES } from '../constants';
 import { TOP } from '../theme';
 
@@ -11,6 +11,8 @@ export function Pager({ pager, width, height, children }) {
       ref={ref}
       horizontal
       pagingEnabled
+      // Swiping sideways fought with scrolling up and down on phones. The tab bar switches pages instead.
+      scrollEnabled={false}
       bounces={false}
       showsHorizontalScrollIndicator={false}
       scrollEventThrottle={16}
@@ -37,11 +39,13 @@ export function Pager({ pager, width, height, children }) {
             }}
           >
             <ScrollView
+              style={{ flex: 1 }}
               nestedScrollEnabled
               keyboardShouldPersistTaps="handled"
               automaticallyAdjustKeyboardInsets
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingTop: TOP, paddingHorizontal: 20, paddingBottom: 150 }}
+              // in a browser the scroll bar is visible so a mouse can drag it
+              showsVerticalScrollIndicator={Platform.OS === 'web'}
+              contentContainerStyle={{ paddingTop: TOP, paddingHorizontal: 22, paddingBottom: 160 }}
             >
               {screen}
             </ScrollView>

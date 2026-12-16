@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import {
   DAY_NAMES,
   DAY_SHORT,
@@ -63,7 +63,11 @@ export function SplitSheet({ visible, onClose, weeks, todayIdx, onPick }) {
         {DAY_NAMES[selDay].toUpperCase()}
         {selDay === todayIdx ? ' · TODAY' : ''}
       </Text>
-      <ScrollView style={{ maxHeight: 340 }} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={{ maxHeight: 340 }}
+        nestedScrollEnabled
+        showsVerticalScrollIndicator={Platform.OS === 'web'}
+      >
         {SPLITS.map((sp) => {
           const selected = day.split === sp;
           return (

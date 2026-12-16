@@ -16,7 +16,7 @@ export const profile = StyleSheet.create({
   profileName: { color: colors.text, fontSize: 28, fontWeight: '800' },
   profileSub: { color: colors.lime, fontSize: 14, fontWeight: '700', marginTop: 2 },
   profileSub2: { color: colors.muted, fontSize: 13, marginTop: 2 },
-  strip: { flexDirection: 'row', gap: 10, marginBottom: 14 },
+  strip: { flexDirection: 'row', gap: 10, marginBottom: 6 },
   stripBox: {
     flex: 1,
     backgroundColor: colors.card,
@@ -29,10 +29,11 @@ export const profile = StyleSheet.create({
   stripValue: { color: colors.text, fontSize: 24, fontWeight: '800' },
   stripLabel: {
     color: colors.dim,
-    fontSize: 9.5,
+    fontSize: 10.5,
     fontWeight: '800',
     letterSpacing: 0.6,
-    marginTop: 4,
+    marginTop: 6,
+    textAlign: 'center',
   },
   bodyRow: { flexDirection: 'row', gap: 10 },
   bodyBox: {
@@ -57,7 +58,7 @@ export const profile = StyleSheet.create({
   },
   bodyUnit: { color: colors.muted, fontSize: 12, marginLeft: 4 },
   bmi: { color: colors.muted, fontSize: 12.5, marginTop: 10 },
-  fieldQuestion: { color: colors.muted, fontSize: 13, marginBottom: 8 },
+  fieldQuestion: { color: colors.muted, fontSize: 14, lineHeight: 20, marginBottom: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 },
   gridItem: { width: '50%', padding: 4 },
   planRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 14, gap: 4 },

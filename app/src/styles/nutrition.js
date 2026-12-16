@@ -26,13 +26,13 @@ export const nutrition = StyleSheet.create({
   meal: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: 14,
     borderBottomWidth: 1,
     borderBottomColor: colors.line,
   },
   dot: { width: 10, height: 10, borderRadius: 5, marginRight: 12 },
   mealName: { color: colors.text, fontSize: 17, fontWeight: '800' },
-  mealDesc: { color: colors.muted, fontSize: 13, marginTop: 1 },
+  mealDesc: { color: colors.muted, fontSize: 14, marginTop: 3 },
   mealKcal: { color: colors.text, fontSize: 18, fontWeight: '800' },
   mealUnit: { color: colors.muted, fontSize: 12, fontWeight: '700' },
   tip: {

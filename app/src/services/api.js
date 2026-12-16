@@ -3,6 +3,7 @@
 // keeps accounts and saved data there, and asks the trained model for weight advice.
 import { Platform, NativeModules } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';
 
 export const store = {
@@ -86,6 +87,12 @@ function autoApi() {
       // Expo's dev server (8081) runs next to the backend on 8000; a built app is served by the backend itself.
       const dev = ['8081', '19006'].includes(window.location.port);
       return dev ? `http://${window.location.hostname}:8000` : window.location.origin;
+    }
+    // Expo Go: the address of the PC that sent the app (e.g. 192.168.1.20:8090) is also the backend's PC.
+    const hostUri = Constants.expoConfig && Constants.expoConfig.hostUri;
+    if (hostUri) {
+      const host = hostUri.split(':')[0];
+      if (host && host !== 'localhost' && host !== '127.0.0.1') return `http://${host}:8000`;
     }
     const url =
       (NativeModules && NativeModules.SourceCode && NativeModules.SourceCode.scriptURL) || '';

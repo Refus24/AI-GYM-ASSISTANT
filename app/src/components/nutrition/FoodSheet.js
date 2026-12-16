@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { FOODS, FOOD_CATEGORIES } from '../../data/catalogue';
 import { styles } from '../../styles';
 import { Pill } from '../Pill';
@@ -54,6 +54,7 @@ export function FoodSheet({ slot, onClose, onPick }) {
         style={{ maxHeight: 360 }}
         keyboardShouldPersistTaps="handled"
         nestedScrollEnabled
+        showsVerticalScrollIndicator={Platform.OS === 'web'}
       >
         {hits.map((f) => (
           <Pressable

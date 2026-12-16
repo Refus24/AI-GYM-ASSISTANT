@@ -4,6 +4,7 @@ import { AiBanner } from '../components/AiBanner';
 import { PressableScale, Reveal } from '../components/animation';
 import { Header } from '../components/Header';
 import { StatChip } from '../components/StatChip';
+import { DayStrip } from '../components/workout/DayStrip';
 import { ExerciseClosed, ExerciseOpen } from '../components/workout/ExerciseCard';
 import { workoutBanner } from '../domain/banner';
 import { titleOf } from '../domain/plan';
@@ -26,6 +27,7 @@ export function Workout({
   onTitle,
   onFinish,
   onNext,
+  onGoDay,
   letter,
   onAvatar,
   streak,
@@ -60,6 +62,7 @@ export function Workout({
         onTitle={onTitle}
         active={active}
       />
+      <DayStrip days={weeks[weeks.length - 1].days} todayIdx={todayIdx} onSelect={onGoDay} />
       {!!banner && (
         <Reveal active={active} delay={80} style={{ marginBottom: 12 }}>
           <AiBanner {...banner} />
@@ -134,6 +137,16 @@ export function Workout({
               </Text>
             </PressableScale>
           )}
+        </View>
+        <View style={[styles.buttonRow, { marginTop: 10 }]}>
+          <PressableScale
+            onPress={() => onGoDay(todayIdx - 1)}
+            wrapStyle={{ flex: 1, opacity: todayIdx === 0 ? 0.4 : 1 }}
+            to={0.96}
+            style={styles.buttonGhost}
+          >
+            <Text style={styles.buttonGhostText}>‹ Previous day</Text>
+          </PressableScale>
           <PressableScale
             onPress={onNext}
             wrapStyle={{ flex: 1 }}
@@ -144,9 +157,8 @@ export function Workout({
           </PressableScale>
         </View>
         <Text style={styles.hint}>
-          {
-            'Demo: "Next day" moves the calendar forward. Skip a training day and the streak resets.'
-          }
+          Tap Mon-Sun at the top to jump to a day. &ldquo;Next day&rdquo; is a demo button: it moves
+          the calendar forward, and skipping a training day resets the streak.
         </Text>
       </Reveal>
     </>

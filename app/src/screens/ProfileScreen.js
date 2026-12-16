@@ -13,6 +13,7 @@ import { daySets, dayVolume, weekFinished, weekVolume } from '../domain/stats';
 import { DEFAULT_API } from '../services/api';
 import { styles } from '../styles';
 import { colors } from '../theme';
+import { confirmAction } from '../utils/confirm';
 import { digits, fmtInt, hm } from '../utils/format';
 
 export function Profile({
@@ -37,6 +38,15 @@ export function Profile({
 }) {
   const [url, setUrl] = useState(apiUrl);
   const [adv, setAdv] = useState(false);
+  // Level, experience and training days rebuild the workout plan: ask first.
+  const changePlan = (field, value, label) => {
+    if (profile[field] === value) return;
+    confirmAction(
+      `Change ${label}?`,
+      'This rebuilds your workout plan for the days still ahead (weights, sets and exercises). Days you already trained stay as they are.',
+      () => onChange({ [field]: value }),
+    );
+  };
   const cur = weeks[weeks.length - 1];
   const totalWorkouts = weeks.reduce((a, weightKg) => a + weekFinished(weightKg), 0);
   const kg = benchKg(profile);
@@ -80,17 +90,17 @@ export function Profile({
         </View>
         <View style={styles.stripBox}>
           <CountUp
-            value={weekVolume(cur) / 1000}
+            value={weekVolume(cur)}
             active={active}
-            format={(n) => n.toFixed(1)}
-            suffix="k"
-            style={styles.stripValue}
+            format={fmtInt}
+            style={[styles.stripValue, { fontSize: 20 }]}
           />
-          <Text style={styles.stripLabel}>KG THIS WEEK</Text>
+          <Text style={styles.stripLabel}>KG LIFTED{'\n'}THIS WEEK</Text>
         </View>
       </Reveal>
-      <Text style={[styles.hint, { marginTop: 6 }]}>
-        Streak and workout count include sample history.
+      <Text style={[styles.hint, { marginTop: 6, marginBottom: 16 }]}>
+        &ldquo;Kg lifted&rdquo; is the weight of every rep you logged this week added together
+        (weight × reps). It is not your body weight. Streak and workouts include sample history.
       </Text>
 
       <Reveal active={active} delay={160} style={styles.card}>
@@ -128,7 +138,7 @@ export function Profile({
         <Segmented
           options={LEVELS}
           value={profile.level}
-          onChange={(v) => onChange({ level: v })}
+          onChange={(v) => changePlan('level', v, 'your level')}
         />
       </Reveal>
 
@@ -141,7 +151,7 @@ export function Profile({
               <Pill
                 label={e}
                 on={profile.experience === e}
-                onPress={() => onChange({ experience: e })}
+                onPress={() => changePlan('experience', e, 'your training time')}
               />
             </View>
           ))}
@@ -153,7 +163,7 @@ export function Profile({
               key={d}
               label={String(d)}
               on={profile.days === d}
-              onPress={() => onChange({ days: d })}
+              onPress={() => changePlan('days', d, 'training days')}
             />
           ))}
         </View>
@@ -270,25 +280,23 @@ export function Profile({
             }}
           />
           <Text style={styles.fieldQuestion}>
-            {serverUp ? 'AI backend connected' : 'AI backend not reachable'}
+            {serverUp ? 'Online · AI coach active' : 'Offline mode'}
           </Text>
         </View>
         <Text style={[styles.hint, { textAlign: 'left', marginTop: 4 }]}>
           {serverUp
-            ? 'Your account is saved on the backend and the AI coach (trained on real lifters) gives the weight advice.'
-            : 'No connection to the server. Until then the app saves on this device and uses the simple rule for advice.'}
+            ? 'Your data is saved to your account and the AI coach (trained on real lifters) gives the weight advice.'
+            : 'No internet or server connection. Your workouts are saved on this device and the simple rule gives the advice. It reconnects by itself.'}
         </Text>
         {/* a released app talks to one fixed server: the address cannot be changed there */}
-        {__DEV__ && (
+        {__DEV__ && !serverUp && (
           <>
             <PressableScale
               onPress={() => setAdv((x) => !x)}
               style={[styles.buttonGhost, { marginTop: 10, paddingVertical: 8 }]}
             >
               <Text style={styles.buttonGhostText}>
-                {adv
-                  ? 'Hide connection settings'
-                  : 'Connection settings (only if it does not connect)'}
+                {adv ? 'Hide' : 'Fix the connection (developer)'}
               </Text>
             </PressableScale>
             {adv && (

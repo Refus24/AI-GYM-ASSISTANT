@@ -15,7 +15,7 @@ Menu **Terminal > Run Task...** then pick:
 |---|---|
 | 1. Run the app (backend + app) | Starts the server (port 8000) and the app (port 8081). Open http://localhost:8081 in the browser. |
 | 2. Train the AI (shows the proof) | Trains the random forest from the raw data again (about 5 minutes). |
-| 3. Run all tests | 121 Python tests and 44 app tests. |
+| 3. Run all tests | 121 Python tests and 48 app tests. |
 
 Typing instead: open the terminal (**Terminal > New Terminal**) and type `npm start`, `npm run train` or `npm test`.
 

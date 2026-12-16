@@ -14,7 +14,7 @@ export const workout = StyleSheet.create({
   aiTitle: { color: colors.text, fontSize: 18, fontWeight: '800', marginTop: 4, lineHeight: 24 },
   aiSub: { color: '#c9d1b8', fontSize: 15, marginTop: 6, lineHeight: 21 },
 
-  chipRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
+  chipRow: { flexDirection: 'row', gap: 10, marginBottom: 18 },
   chip: {
     backgroundColor: colors.card,
     borderWidth: 1,
@@ -24,10 +24,10 @@ export const workout = StyleSheet.create({
     paddingHorizontal: 12,
     minHeight: 66,
   },
-  chipLabel: { color: colors.dim, fontSize: 10, fontWeight: '800', letterSpacing: 0.7 },
+  chipLabel: { color: colors.dim, fontSize: 11, fontWeight: '800', letterSpacing: 0.7 },
   chipValue: { color: colors.text, fontSize: 19, fontWeight: '800', marginTop: 3 },
   chipUnit: { color: colors.muted, fontSize: 12, fontWeight: '600' },
-  chipSub: { color: colors.dim, fontSize: 10.5, marginTop: 1 },
+  chipSub: { color: colors.dim, fontSize: 11.5, marginTop: 3 },
 
   exerciseHeader: {
     flexDirection: 'row',
@@ -56,9 +56,9 @@ export const workout = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1.5,
     borderRadius: 14,
-    paddingVertical: 8,
+    paddingVertical: 10,
     paddingHorizontal: 10,
-    marginBottom: 8,
+    marginBottom: 10,
   },
   setIndex: { width: 26, color: colors.muted, fontSize: 15, fontWeight: '700' },
   stepper: {

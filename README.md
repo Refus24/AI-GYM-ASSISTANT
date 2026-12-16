@@ -88,7 +88,7 @@ npm start               # backend on :8000 and the app on :8081
 |---|---|
 | `python run.py backend` | Backend only. Check http://localhost:8000/api/health |
 | `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
-| `python run.py test` | 121 Python tests (pytest) and 44 app tests (Jest) |
+| `python run.py test` | 121 Python tests (pytest) and 48 app tests (Jest) |
 | `python run.py lint` | ruff + mypy (Python), ESLint (app) |
 | `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
 | `python run.py build` | Build the web app; `python run.py backend` then serves app + API from one port |

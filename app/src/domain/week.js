@@ -51,6 +51,21 @@ export function advanceDay({ weeks, todayIdx, streak, seconds, profile }) {
   };
 }
 
+// Open another day of this week (tapping Monday-Sunday, or "Previous day").
+// The day you leave keeps its timer; a day that was never planned gets its exercises now.
+export function goToDay({ weeks, todayIdx, target, seconds, profile }) {
+  let next = updateDay(weeks, todayIdx, (d) => ({ ...d, secs: d.finished ? d.secs : seconds }));
+  const week = next[next.length - 1];
+  if (!week.days[target].ex) {
+    const splits = week.days.map((d) => d.split);
+    next = updateDay(next, target, (d) => ({
+      ...d,
+      ex: exercisesFor(d.split, next, profile, splits, target),
+    }));
+  }
+  return next;
+}
+
 // The user picks another workout for today or a later day of this week.
 export function changeSplit(weeks, { dayIdx, todayIdx, split, profile }) {
   const week = weeks[weeks.length - 1];

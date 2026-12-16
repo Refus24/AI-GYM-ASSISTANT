@@ -1,5 +1,5 @@
 import { makeSession, seedWeeks } from '../src/domain/plan';
-import { advanceDay, changeSplit, replanWeek, updateDay } from '../src/domain/week';
+import { advanceDay, changeSplit, goToDay, replanWeek, updateDay } from '../src/domain/week';
 
 const profile = {
   name: 'Test',
@@ -72,5 +72,28 @@ describe('changing the plan', () => {
     const after = result[result.length - 1].days;
     expect(after.slice(0, 4)).toEqual(before.slice(0, 4));
     expect(after.slice(4).map((d) => d.split)).toEqual(['Pull', 'Legs', 'Rest']);
+  });
+});
+
+describe('goToDay (tap Monday-Sunday, Previous day)', () => {
+  const open = (weeks, todayIdx, target, seconds = 40) =>
+    goToDay({ weeks, todayIdx, target, seconds, profile });
+
+  test('plans a day that was never opened', () => {
+    const result = open(newWeek(), 0, 2);
+    expect(result[0].days[2].ex.length).toBeGreaterThan(0);
+  });
+  test('keeps the timer of the day you leave and does not touch the streak', () => {
+    const result = open(newWeek(), 0, 2, 75);
+    expect(result[0].days[0].secs).toBe(75);
+  });
+  test('going back to a finished day keeps it finished', () => {
+    const weeks = updateDay(newWeek(), 2, (d) => ({ ...d, finished: true, secs: 1200 }));
+    const result = open(weeks, 4, 2);
+    expect(result[0].days[2].finished).toBe(true);
+    expect(result[0].days[2].secs).toBe(1200);
+  });
+  test('a rest day gets an empty list', () => {
+    expect(open(newWeek(), 0, 1)[0].days[1].ex).toEqual([]);
   });
 });

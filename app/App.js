@@ -119,6 +119,7 @@ function Main() {
             onTitle={() => setSplitSheet(true)}
             onFinish={plan.finish}
             onNext={plan.nextDay}
+            onGoDay={plan.goToDay}
           />
           <Progress
             {...header}

@@ -1,9 +1,9 @@
 // The user's profile, training weeks, streak and workout timer, plus every action on them.
 import { useEffect, useState } from 'react';
-import { START_DAY, START_STREAK } from '../constants';
-import { seedWeeks } from '../domain/plan';
+import { DAY_NAMES, START_DAY, START_STREAK } from '../constants';
+import { seedWeeks, titleOf } from '../domain/plan';
 import { daySets } from '../domain/stats';
-import { advanceDay, changeSplit, replanWeek, updateDay } from '../domain/week';
+import { advanceDay, changeSplit, goToDay as openDay, replanWeek, updateDay } from '../domain/week';
 
 // Profile fields that change which exercises and weights are planned.
 const PLAN_FIELDS = ['days', 'level', 'experience', 'sex', 'weight', 'age'];
@@ -81,6 +81,18 @@ export function useWorkoutPlan(say) {
     say(next.message);
   };
 
+  // Tap a day (Monday-Sunday) or "Previous day".
+  const goToDay = (target) => {
+    if (target === todayIdx || target < 0 || target > 6) return;
+    const next = openDay({ weeks, todayIdx, target, seconds, profile });
+    const day = next[next.length - 1].days[target];
+    setWeeks(next);
+    setTodayIdx(target);
+    setRunning(false);
+    setSeconds(day.finished ? 0 : day.secs || 0);
+    say(`${DAY_NAMES[target]} · ${titleOf(day.split)}`);
+  };
+
   const chooseSplit = (dayIdx, split) => {
     if (dayIdx < todayIdx) return;
     if (dayIdx === todayIdx && today.finished) {
@@ -115,6 +127,7 @@ export function useWorkoutPlan(say) {
     clear,
     finish,
     nextDay,
+    goToDay,
     chooseSplit,
     changeProfile,
   };
