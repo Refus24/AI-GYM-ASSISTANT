@@ -13,6 +13,10 @@ export function updateDay(weeks, dayIdx, fn) {
   );
 }
 
+// A day with a saved or ticked set. It is never re-planned, or the logged work would be lost
+// (this matters since the user can go back to an earlier day).
+const hasWork = (d) => d.finished || (!!d.ex && daySets(d).done > 0);
+
 const emptyWeek = (n, daysPerWeek) => ({
   n,
   days: PLAN_BY_DAYS[daysPerWeek].map((split) => ({ split, ex: null, finished: false, secs: 0 })),
@@ -39,7 +43,10 @@ export function advanceDay({ weeks, todayIdx, streak, seconds, profile }) {
   const week = newWeeks[newWeeks.length - 1];
   const next = week.days[newIdx];
   const splits = week.days.map((d) => d.split);
-  const ex = exercisesFor(next.split, newWeeks, profile, splits, newIdx);
+  const ex =
+    hasWork(next) && next.ex
+      ? next.ex
+      : exercisesFor(next.split, newWeeks, profile, splits, newIdx);
 
   return {
     weeks: updateDay(newWeeks, newIdx, (d) => ({ ...d, ex })),
@@ -70,6 +77,7 @@ export function goToDay({ weeks, todayIdx, target, seconds, profile }) {
 export function changeSplit(weeks, { dayIdx, todayIdx, split, profile }) {
   const week = weeks[weeks.length - 1];
   const splits = week.days.map((d, i) => (i === dayIdx ? split : d.split));
+  if (dayIdx !== todayIdx && hasWork(week.days[dayIdx])) return weeks;
   return updateDay(weeks, dayIdx, (d) => {
     if (dayIdx !== todayIdx) return { ...d, split, ex: null, finished: false };
     const ex = exercisesFor(split, weeks, profile, splits, dayIdx);
@@ -82,9 +90,8 @@ export function replanWeek(weeks, todayIdx, profile) {
   const plan = PLAN_BY_DAYS[profile.days];
   const week = weeks[weeks.length - 1];
   const days = week.days.map((d, i) => {
-    if (i < todayIdx) return d;
+    if (i < todayIdx || hasWork(d)) return d;
     if (i > todayIdx) return { split: plan[i], ex: null, finished: false, secs: 0 };
-    if (d.finished || daySets(d).done > 0) return d;
     return { ...d, split: plan[i], ex: exercisesFor(plan[i], weeks, profile, plan, i) };
   });
   return weeks.slice(0, -1).concat({ ...week, days });

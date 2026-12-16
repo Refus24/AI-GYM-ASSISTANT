@@ -99,6 +99,14 @@ export function useWorkoutPlan(say) {
       say('Today is already saved.');
       return;
     }
+    const picked = weeks[weeks.length - 1].days[dayIdx];
+    if (
+      dayIdx !== todayIdx &&
+      (picked.finished || picked.ex?.some((e) => e.sets.some((x) => x.done)))
+    ) {
+      say('That day already has a logged workout.');
+      return;
+    }
     setWeeks((all) => changeSplit(all, { dayIdx, todayIdx, split, profile }));
   };
 
