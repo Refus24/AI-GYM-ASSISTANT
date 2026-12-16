@@ -11,14 +11,18 @@ from server.coach.features import LABELS
 from server.coach.model import make_pipeline
 
 
+# The model settings that compete with each other. The best one is picked by testing, not by me.
 def candidates(names=None):
     c = {}
+    # single decision trees of different sizes
     for d in (3, 4, 5, 6, 8):
         c[f"tree_d{d}"] = lambda d=d: DecisionTreeClassifier(
             max_depth=d, min_samples_leaf=25, class_weight="balanced", random_state=RANDOM_SEED
         )
+    # random forests (the winner)
     for d in (6, 10):
         c[f"forest_d{d}"] = lambda d=d: RandomForestClassifier(**{**FOREST_PARAMS, "max_depth": d})
+    # gradient boosting, another common method
     c["boosting"] = lambda: HistGradientBoostingClassifier(
         max_depth=4,
         learning_rate=0.05,
@@ -57,6 +61,7 @@ def splitter(cfg):
 
 
 def cross_predict(make, X, y, g, cv):
+    # tr = the rows used for learning, te = the rows used for testing (a different person)
     p = np.empty(len(y), dtype=object)
     for tr, te in cv.split(X, y, g):
         p[te] = make_pipeline(make()).fit(X.iloc[tr], y[tr]).predict(X.iloc[te])

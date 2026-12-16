@@ -49,6 +49,8 @@ def confidence_guard(action, confidence, threshold=CONFIDENCE_THRESHOLD):
     return GuardResult(action)
 
 
+# ===== TRAINING STEP 9: SAFETY RULES (written by hand, not learned) =====
+# The AI is right about half of the time, so it never acts alone.
 def apply_guards(
     action, confidence, reps, sets_planned, rep_min, reps_vs_usual, threshold=CONFIDENCE_THRESHOLD
 ):

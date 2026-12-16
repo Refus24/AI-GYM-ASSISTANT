@@ -56,6 +56,8 @@ App (React Native / Expo) ──POST /api/recommend──► server (Python) ─
 5. The app shows the next weight and a sentence that quotes the user's last sessions.
    An optional language model (Groq) can reword that sentence but can never change the action or the weight.
 
+**How the AI works, step by step, with proof:** [`docs/HOW_THE_AI_WORKS.md`](docs/HOW_THE_AI_WORKS.md).
+
 **What changed after the professor's review, how the model was trained, where the data is:** [`docs/REVIEW_RESPONSE.md`](docs/REVIEW_RESPONSE.md).
 
 Without the backend the app still works offline with the double-progression rule. Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
@@ -90,6 +92,7 @@ npm start               # backend on :8000 and the app on :8081
 | `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
 | `python run.py test` | 121 Python tests (pytest) and 51 app tests (Jest) |
 | `python run.py lint` | ruff + mypy (Python), ESLint (app) |
+| `python run.py show` | Show the data, the labels, the model and how it answers |
 | `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
 | `python run.py build` | Build the web app; `python run.py backend` then serves app + API from one port |
 | `python run.py package` | Build the single-file desktop app |

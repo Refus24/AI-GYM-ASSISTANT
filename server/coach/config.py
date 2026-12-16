@@ -14,6 +14,9 @@ CATALOGUE_DIR = ROOT / "data" / "catalogue"
 # Real workout logs of the 7 lifters (one CSV per lifter, sources in data/SOURCES.md).
 LIFTERS_DIR = ROOT / "data" / "lifters"
 
+# Readable copy of the labelled training examples; written by server/training/pipeline.py.
+LABELLED_DIR = ROOT / "data" / "labelled"
+
 # Trained model used by the backend; written by server/training/pipeline.py.
 MODEL_PATH = ROOT / "data" / "model" / "coach_model.joblib"
 
@@ -24,12 +27,12 @@ RANDOM_SEED = 42
 
 # Model chosen by the leave-one-lifter-out search (see data/results/real/training_log.txt).
 FOREST_PARAMS = dict(
-    n_estimators=200,
-    max_depth=10,
-    min_samples_leaf=10,
-    class_weight="balanced",
-    random_state=RANDOM_SEED,
-    n_jobs=-1,
+    n_estimators=200,  # number of trees in the forest
+    max_depth=10,  # most questions one tree may ask in a row
+    min_samples_leaf=10,  # an answer must be based on at least 10 examples
+    class_weight="balanced",  # 'decrease' is rare, so its examples count for more
+    random_state=RANDOM_SEED,  # same result every time it is trained
+    n_jobs=-1,  # use all processor cores
 )
 
 # Safety rules (see server/coach/guards.py).

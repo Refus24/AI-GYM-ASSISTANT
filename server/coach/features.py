@@ -129,6 +129,9 @@ FIRST_SESSION_DEFAULTS = dict(
 )
 
 
+# ===== TRAINING STEP 4: FEATURES (what the model is allowed to see) =====
+# A model cannot read a workout log, only numbers. This turns one session plus the person's
+# older sessions into the 21 numbers above + the equipment. Used in training AND in the app.
 def features(history, exercise_name):
     """Feature dict for the last session of ``history`` (oldest first).
 
@@ -226,6 +229,9 @@ def _history_features(current, previous, weight, reps_avg):
     }
 
 
+# ===== TRAINING STEP 3: THE LABEL (the right answer the model learns from) =====
+# Nobody typed the labels by hand. The log itself shows what the person did next time:
+# more weight = increase, same = hold, less = decrease.
 def label(cur_weight, next_weight):
     """What the lifter actually did next session (the target the model learns).
 

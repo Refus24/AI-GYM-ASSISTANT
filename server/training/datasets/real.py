@@ -7,8 +7,13 @@ from server.coach.config import LIFTERS_DIR as RAW
 LB = 0.45359237
 
 
+# ===== TRAINING STEP 1: READ THE REAL DATA =====
+# The 7 files in data/lifters/ come from two gym apps (Strong and Hevy). Each app names its
+# columns differently, so there is one reader per app. Both give back the SAME columns:
+# lifter, date, exercise, set_type, weight_kg, reps  (one row = one set somebody really did).
 def strong(path, lifter, unit):
-    raw = pd.read_csv(path)
+    raw = pd.read_csv(path)  # open the CSV file
+    # pounds are converted to kilograms so all 7 people are on the same scale
     weight_kg = pd.to_numeric(raw["Weight"], errors="coerce") * (LB if unit == "lb" else 1.0)
     return pd.DataFrame(
         {
@@ -99,13 +104,15 @@ WARMUP = ["warmup", "warm_up", "warm up"]
 
 
 def load_sets(report):
+    # Reads all 7 files, removes bad rows, and writes how many rows were kept (the proof).
     """Working sets of all 7 lifters in the common format, with a line per source in the report."""
     frames = []
     for lifter, source, loader in SOURCES:
         sets = loader()
         rows_in_file = len(sets)
-        sets = sets[~sets["set_type"].isin(WARMUP)]
-        sets = sets.dropna(subset=["date", "weight_kg", "reps"])
+        sets = sets[~sets["set_type"].isin(WARMUP)]  # remove warm-up sets
+        sets = sets.dropna(subset=["date", "weight_kg", "reps"])  # remove empty rows
+        # remove impossible values: no weight, under 1 or over 50 reps, 500 kg or more
         sets = sets[
             (sets.weight_kg > 0) & (sets.reps >= 1) & (sets.reps <= 50) & (sets.weight_kg < 500)
         ]
@@ -115,4 +122,4 @@ def load_sets(report):
             f"({sets.exercise.nunique()} exercises, {sets.date.dt.date.nunique()} training days, "
             f"{sets.date.min():%Y-%m-%d} to {sets.date.max():%Y-%m-%d})"
         )
-    return pd.concat(frames, ignore_index=True)
+    return pd.concat(frames, ignore_index=True)  # one table with all sets of all 7 people

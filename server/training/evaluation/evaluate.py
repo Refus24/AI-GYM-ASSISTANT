@@ -38,6 +38,8 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
         f"Python {platform.python_version()} | scikit-learn {sklearn.__version__} "
         f"| pandas {pd.__version__} | seed {RANDOM_SEED}"
     )
+    # X = the inputs (21 numbers + equipment), y = the labels (right answers),
+    # groups = which person each row belongs to (needed for a fair test)
     X, y, groups = df[NUMERIC + CATEGORICAL], df.next_action.values, df.lifter.values
     log(
         f"Dataset '{cfg['name']}': {len(df)} examples, {df.lifter.nunique()} lifters, "
@@ -55,8 +57,9 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
 
     # 3. The model that goes into the app: the setting chosen most often, trained on ALL data.
     #    (Its own score is not reported, because it has seen every lifter.)
+    # ===== TRAINING STEP 7: TRAIN THE FINAL MODEL AND SAVE IT =====
     final_name = pd.Series([c[1] for c in chosen]).mode()[0]
-    final = make_pipeline(cands[final_name]()).fit(X, y)
+    final = make_pipeline(cands[final_name]()).fit(X, y)  # .fit = learn from all examples
     _save_final_model(final, final_name, len(df), deploy_path, log)
 
     per_lifter, wins = per_lifter_scores(df, y, groups, pred[AI_ROW], pred[RULE_ROW], out_dir, log)
@@ -96,6 +99,8 @@ def evaluate(df, cfg, out_dir, log, deploy_path=None):
     return results
 
 
+# ===== TRAINING STEP 6: TEST ON PEOPLE THE MODEL HAS NEVER SEEN =====
+# Hide 1 person, learn from the other 6, predict the hidden one. Repeat for all 7 people.
 def _nested_selection(X, y, groups, cfg, cands, log):
     """For each held-out group, choose the model setting using only the other groups.
 
@@ -126,8 +131,8 @@ def _nested_selection(X, y, groups, cfg, cands, log):
         else:
             best = cfg["default_model"]
             chosen.append((f"fold of {len(set(groups[test]))} lifters", best, None))
-        model = make_pipeline(cands[best]()).fit(X.iloc[train], y[train])
-        ai_pred[test] = model.predict(X.iloc[test])
+        model = make_pipeline(cands[best]()).fit(X.iloc[train], y[train])  # learn from 6 people
+        ai_pred[test] = model.predict(X.iloc[test])  # answer for the 7th, never seen
     for held_out, best, inner_f1 in chosen:
         note = f" (inner macro-F1 {inner_f1})" if inner_f1 is not None else ""
         log(f"held-out {held_out}: setting chosen on the other lifters = {best}{note}")
@@ -155,6 +160,6 @@ def _save_final_model(final, final_name, n_examples, deploy_path, log):
         )
         return
     deploy_path.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(final, deploy_path, compress=3)
+    joblib.dump(final, deploy_path, compress=3)  # the trained model file the app uses
     shown = deploy_path.relative_to(deploy_path.parents[1])
     log(f"Final model: {final_name}, trained on all {n_examples} examples, saved to {shown}")

@@ -12,6 +12,7 @@ python run.py package    build the single-file desktop app (dist/AI-Gym-Assistan
 python run.py test       run the Python tests (pytest) and the app tests (Jest)
 python run.py lint       ruff + mypy for Python, ESLint + Prettier for the app
 python run.py train      rebuild the real-data examples and retrain the model
+python run.py show       show the data, the labels, the model and how it answers
 python run.py catalogue  regenerate app/src/data/catalogue.js from data/catalogue/*.csv
 """
 
@@ -234,6 +235,7 @@ COMMANDS = {
         sh([NPM, "run", "lint"], cwd=APP),
     ),
     "train": lambda: sh([PY, "server/training/pipeline.py", "--dataset", "real"]),
+    "show": lambda: sh([PY, "-m", "server.training.show_the_ai"]),
     "catalogue": catalogue_js,
 }
 

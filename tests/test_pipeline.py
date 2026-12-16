@@ -2,7 +2,8 @@
 
 import pandas as pd
 
-from server.coach.features import NUMERIC
+from server.coach.config import LABELLED_DIR
+from server.coach.features import NUMERIC, label
 from server.training.datasets.common import MAX_GAP_DAYS, build_examples, build_sessions
 
 
@@ -56,3 +57,16 @@ def test_long_breaks_are_not_coaching_decisions():
         )
     )
     assert build_examples(sessions).empty
+
+
+def test_labelled_file_matches_the_labelling_rule():
+    """Every row of the readable labelled data must agree with features.label()."""
+    table = pd.read_csv(LABELLED_DIR / "real_labelled_examples.csv")
+    assert len(table) == 7032
+    assert table.person.nunique() == 7
+    wrong = [
+        row.example
+        for row in table.itertuples()
+        if label(row.weight_kg, row.next_weight_kg).upper() != row.LABEL
+    ]
+    assert wrong == []

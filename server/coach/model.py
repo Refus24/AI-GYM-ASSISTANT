@@ -9,6 +9,10 @@ from .config import FOREST_PARAMS
 from .features import CATEGORICAL
 
 
+# ===== TRAINING STEP 5: THE MODEL (what type of AI this is) =====
+# Supervised machine learning, classification: a RANDOM FOREST from scikit-learn.
+# It is 200 decision trees; each tree gives its opinion and the average is the answer.
+# It is NOT a neural network and NOT a chat AI (no ChatGPT or other outside AI is used).
 def make_pipeline(estimator=None):
     """One-hot encode the equipment column, pass the numeric features through.
 
@@ -16,9 +20,11 @@ def make_pipeline(estimator=None):
     The estimator is a random forest (many small decision trees that vote), set in config.py.
     handle_unknown='ignore' means a new equipment word in live use cannot crash the server.
     """
+    # part 1: turn the word column (equipment) into numbers
     pre = ColumnTransformer(
         [("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL)], remainder="passthrough"
     )
+    # part 2: the forest. .fit() on this object is the moment the model LEARNS.
     return Pipeline(
         [
             ("pre", pre),

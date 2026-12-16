@@ -17,6 +17,8 @@ SOURCE_MODEL = "AI coach (real data)"
 SOURCE_RULE = "rule baseline"
 
 
+# ===== TRAINING STEP 8: THE APP USES THE TRAINED MODEL =====
+# The server does not train. It opens the file saved in step 7 and asks it questions.
 def load_model(path=MODEL_PATH):
     """Return (model or None, description). Falls back to the rule baseline if loading fails."""
     try:
@@ -26,7 +28,7 @@ def load_model(path=MODEL_PATH):
     if not path.exists():
         return None, "no model file; run: python server/training/pipeline.py --dataset real"
     try:
-        model = joblib.load(path)
+        model = joblib.load(path)  # open data/model/coach_model.joblib
         return model, "real-data coach (random forest, 7 real lifters)"
     except Exception as e:  # e.g. saved with another scikit-learn version
         return None, f"could not load {path.name} ({type(e).__name__}); using rule baseline only"

@@ -13,7 +13,8 @@
     "build": "node tools/run.js build",
     "test": "node tools/run.js test",
     "lint": "node tools/run.js lint",
-    "train": "node tools/run.js train"
+    "train": "node tools/run.js train",
+    "show": "node tools/run.js show"
   },
   "engines": {
     "node": ">=20"

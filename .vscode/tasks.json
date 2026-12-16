@@ -34,6 +34,13 @@
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
     {
+      "label": "2b. Show the data and how the AI answers",
+      "type": "shell",
+      "command": "npm run show",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
       "label": "3. Run all tests",
       "type": "shell",
       "command": "npm test",

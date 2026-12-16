@@ -19,9 +19,10 @@ if str(ROOT) not in sys.path:
 
 import pandas as pd  # noqa: E402
 
-from server.coach.config import MODEL_PATH, RESULTS_DIR  # noqa: E402
+from server.coach.config import LABELLED_DIR, MODEL_PATH, RESULTS_DIR  # noqa: E402
 from server.training import evaluation as training  # noqa: E402
 from server.training.datasets import common, real, synthetic  # noqa: E402
+from server.training.datasets.labelled import labelled_table  # noqa: E402
 
 # Each dataset is just a settings dictionary; the rest of the code is shared.
 # This is how one pipeline replaces the two separate synthetic and real scripts.
@@ -63,6 +64,11 @@ def prepare(cfg, out_dir):
     sets.to_csv(out_dir / "sets.csv", index=False)
     sessions.to_csv(out_dir / "sessions.csv", index=False)
     examples.to_csv(out_dir / "examples.csv", index=False)
+    if cfg["deploy"]:  # real data: also save the labelled examples in a readable form
+        LABELLED_DIR.mkdir(parents=True, exist_ok=True)
+        labelled_table(examples).to_csv(
+            LABELLED_DIR / "real_labelled_examples.csv", index=False, lineterminator="\n"
+        )
     report += [
         "",
         f"TOTAL: {len(sets)} working sets, {len(sessions)} exercise sessions, {len(examples)} training examples "
