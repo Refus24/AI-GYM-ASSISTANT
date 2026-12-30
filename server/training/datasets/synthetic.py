@@ -27,7 +27,8 @@ def _num(x):
 
 
 def _load_catalogue():
-    """E[name] = (equipment, step, min, (ratios), female_factor, role, muscle); T = templates; SPLITS."""
+    """E[name] = (equipment, step, min, (ratios), female_factor, role, muscle);
+    T[(level, day_type)] = exercises (day names repeat across levels); SPLITS."""
     e = {}
     for r in catalogue.exercises():
         e[r["exercise"]] = (
@@ -46,7 +47,7 @@ def _load_catalogue():
     t, splits = {}, defaultdict(dict)
     for r in catalogue.split_templates():
         if r["day_type"] != "Rest":
-            t[r["day_type"]] = [x.strip() for x in r["exercises"].split("|")]
+            t[(r["level"], r["day_type"])] = [x.strip() for x in r["exercises"].split("|")]
             splits[(r["level"], int(r["days_per_week"]))][DAYS.index(r["weekday"])] = r["day_type"]
     return e, t, dict(splits)
 
@@ -146,7 +147,7 @@ def make_plan(p):
             )
             continue
         tpl = split[d]
-        for pos, ex in enumerate(T[tpl]):
+        for pos, ex in enumerate(T[(p["level"], tpl)]):
             equip, step, minimum, ratios, ff, role, muscle = E[ex]
             lo, hi = rep_range(role, p["goal"], p["level"])
             rows.append(

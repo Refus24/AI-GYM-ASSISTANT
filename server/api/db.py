@@ -8,7 +8,7 @@ from contextlib import contextmanager
 
 from server.api import clerk
 from server.api.security import hash_password, hash_token, verify_password
-from server.api.settings import DB_PATH, TOKEN_DAYS
+from server.api.settings import CONSENT_VERSION, DB_PATH, OWNER_EMAILS, TOKEN_DAYS
 
 CLERK_PW = "clerk"  # stored instead of a password hash for Clerk users
 
@@ -40,6 +40,10 @@ def init_db():
         )
         con.execute(
             "CREATE TABLE IF NOT EXISTS state(user_id INTEGER PRIMARY KEY, data TEXT, updated REAL)"
+        )
+        # who agreed to saving health data, to which text and when (GDPR article 7 asks for this proof)
+        con.execute(
+            "CREATE TABLE IF NOT EXISTS consent(user_id INTEGER PRIMARY KEY, version INTEGER, agreed REAL)"
         )
         # version 2.0 stored login tokens readable and they never expired
         con.execute("DROP TABLE IF EXISTS tokens")
@@ -96,13 +100,24 @@ def user_for_token(token):
     if not token:
         return None
     if clerk.looks_like_clerk_token(token):  # logged in through Clerk
-        sub = clerk.user_id(token)
-        return clerk_user(sub) if sub else None
+        claims = clerk.read_token(token)
+        return clerk_user(claims["sub"]) if claims else None
     with connect() as con:
         return con.execute(
             "SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>?",
             (hash_token(token), time.time()),
         ).fetchone()
+
+
+def is_owner(token):
+    """True for the owner's own login. Decided here on the server: the app cannot claim it.
+
+    Only Clerk logins count, because the project's own login does not confirm email addresses.
+    """
+    if not clerk.looks_like_clerk_token(token):
+        return False
+    claims = clerk.read_token(token)
+    return bool(claims) and clerk.verified_email(claims) in OWNER_EMAILS
 
 
 def clerk_user(sub):
@@ -129,8 +144,32 @@ def delete_user(user, password):
     with connect() as con:
         con.execute("DELETE FROM sessions WHERE user_id=?", (user["id"],))
         con.execute("DELETE FROM state WHERE user_id=?", (user["id"],))
+        con.execute("DELETE FROM consent WHERE user_id=?", (user["id"],))
         con.execute("DELETE FROM users WHERE id=?", (user["id"],))
     return True
+
+
+def consent_of(user_id):
+    """When this user agreed to the current text (a time), or None."""
+    with connect() as con:
+        row = con.execute(
+            "SELECT agreed FROM consent WHERE user_id=? AND version=?", (user_id, CONSENT_VERSION)
+        ).fetchone()
+    return row["agreed"] if row else None
+
+
+def give_consent(user_id):
+    with connect() as con:
+        con.execute(
+            "INSERT OR REPLACE INTO consent VALUES(?,?,?)", (user_id, CONSENT_VERSION, time.time())
+        )
+
+
+def withdraw_consent(user_id):
+    """Forget the consent and delete everything that was saved because of it. The login stays."""
+    with connect() as con:
+        con.execute("DELETE FROM consent WHERE user_id=?", (user_id,))
+        con.execute("DELETE FROM state WHERE user_id=?", (user_id,))
 
 
 def load_state(user_id):
@@ -139,10 +178,28 @@ def load_state(user_id):
     return (json.loads(row["data"]), row["updated"]) if row else (None, None)
 
 
-def save_state(user_id, data):
-    # Upsert: insert the row, or update it if this user already has one (latest upload wins).
+def totals():
+    """Numbers for the owner page. Counts only: nobody's name, email or workouts."""
+    week_ago = time.time() - 7 * 86400
     with connect() as con:
-        con.execute(
-            "INSERT INTO state VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated=excluded.updated",
-            (user_id, json.dumps(data), time.time()),
+
+        def count(sql, *args):
+            return con.execute(sql, args).fetchone()[0]
+
+        return {
+            "users": count("SELECT COUNT(*) FROM users"),
+            "new_this_week": count("SELECT COUNT(*) FROM users WHERE created>?", week_ago),
+            "active_this_week": count("SELECT COUNT(*) FROM state WHERE updated>?", week_ago),
+        }
+
+
+def save_state(user_id, data):
+    """Save the app state (latest upload wins). False, and nothing saved, without consent."""
+    # Consent is checked in the same statement, so a late upload cannot slip in after a withdrawal.
+    with connect() as con:
+        cur = con.execute(
+            "INSERT INTO state SELECT ?,?,? WHERE EXISTS"
+            " (SELECT 1 FROM consent WHERE user_id=? AND version=?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated=excluded.updated",
+            (user_id, json.dumps(data), time.time(), user_id, CONSENT_VERSION),
         )
+        return cur.rowcount > 0

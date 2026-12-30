@@ -45,6 +45,24 @@ DEV_ORIGIN_REGEX = (
 # Proxies whose X-Forwarded-For header is believed (the rate limits count per visitor address).
 FORWARDED_ALLOW_IPS = os.environ.get("FORWARDED_ALLOW_IPS", "127.0.0.1")
 
+# People with the owner page, comma separated. Counts only for a login whose email Clerk has confirmed.
+OWNER_EMAILS = {
+    email.strip().lower()
+    for email in os.environ.get("OWNER_EMAILS", "").split(",")
+    if email.strip()
+}
+# Where the Android app file (.apk) can be downloaded, e.g. the link that Expo gives after a build.
+ANDROID_APP_URL = os.environ.get("ANDROID_APP_URL", "").strip()
+# Shown on the privacy and terms pages, so people know whom to ask.
+CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
+
+# The person responsible for the data (GDPR calls this the controller), shown on the privacy page.
+CONTROLLER_NAME = os.environ.get("CONTROLLER_NAME", "").strip()
+# Where the server stands and who runs it, e.g. "Frankfurt, Germany, at the American company Render".
+SERVER_LOCATION = os.environ.get("SERVER_LOCATION", "").strip()
+
+# Raise this when the consent text changes in meaning: everybody is then asked again.
+CONSENT_VERSION = 1
 TOKEN_DAYS = 30
 MIN_PASSWORD = 8
 MAX_PASSWORD = 128

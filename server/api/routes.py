@@ -3,10 +3,11 @@
 The web application that calls these is in app.py.
 """
 
-from server.api import db, inference, llm, settings
+from server.api import clerk, db, inference, llm, settings
 from server.api.console import print_decision
 from server.api.security import limiter
 from server.api.validation import (
+    parse_consent,
     parse_food_query,
     parse_login,
     parse_recommend,
@@ -35,14 +36,25 @@ def _require_user(token):
     return user
 
 
-def health():
+def system_info():
     return {
-        "ok": True,
         "model": inference.MODEL_INFO,
         "groq": bool(settings.GROQ_API_KEY),
         "foods": len(catalogue.foods()),
         "exercises": len(catalogue.exercises()),
     }
+
+
+def health():
+    """Is the server up? The details are for development; online, strangers only see "ok"."""
+    return {"ok": True} if settings.PRODUCTION else {"ok": True, **system_info()}
+
+
+def owner_summary(token):
+    _require_user(token)
+    if not db.is_owner(token):
+        raise HttpError(403, "This page is for the owner.")
+    return {**db.totals(), **system_info()}
 
 
 def search_foods(q, limit):
@@ -63,17 +75,51 @@ def get_state(token):
     return {
         "state": state,
         "updated": updated,
-        "user": {"email": user["email"], "name": user["name"]},
+        "owner": db.is_owner(token),
+        "consent": db.consent_of(user["id"]),
     }
 
 
 def put_state(token, data):
     user = _require_user(token)
-    db.save_state(user["id"], data)
+    if not db.save_state(user["id"], data):
+        raise HttpError(403, "Please agree to saving your health data first.")
     return {"ok": True}
 
 
+def give_consent(token, data):
+    user = _require_user(token)
+    parse_consent(data)
+    db.give_consent(user["id"])
+    return {"ok": True}
+
+
+def withdraw_consent(token):
+    user = _require_user(token)
+    db.withdraw_consent(user["id"])
+    return {"ok": True}
+
+
+def export(token):
+    """Everything the server keeps about this user (GDPR articles 15 and 20)."""
+    user = _require_user(token)
+    state, updated = db.load_state(user["id"])
+    return {
+        "account": {"login": user["email"], "name": user["name"], "created": user["created"]},
+        "agreed_to_saving_health_data": db.consent_of(user["id"]),
+        "last_saved": updated,
+        "data": state,
+    }
+
+
+def _own_login_only():
+    """With Clerk on, Clerk is the only way in: the project's own login would be a second door."""
+    if clerk.ENABLED:
+        raise HttpError(403, "Please update the app and log in there.")
+
+
 def register(data, ip):
+    _own_login_only()
     # Rate limits: at most 10 sign-ups per address per hour, and 300 in total per hour.
     _limit(("register", ip), 10, 3600)
     _limit("register-total", 300, 3600)  # holds even if addresses are faked
@@ -86,6 +132,7 @@ def register(data, ip):
 
 
 def login(data, ip):
+    _own_login_only()
     email, password = parse_login(data)
     # Three limits stop password guessing: per address, per address+email, and per email.
     _limit(("login-ip", ip), 30, 300)

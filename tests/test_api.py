@@ -16,7 +16,7 @@ from tests.conftest import CLIMB, STUCK, session
 def test_health(client):
     status, body = client.get("/api/health")
     assert status == 200 and body["ok"] is True
-    assert body["foods"] == 177 and body["exercises"] == 49
+    assert body["foods"] == 561 and body["exercises"] == 136
 
 
 def test_root_shows_health(client):
@@ -165,18 +165,20 @@ def test_food_search(client):
 
 def test_exercise_catalogue(client):
     status, ex = client.get("/api/exercises")
-    assert status == 200 and len(ex) == 49 and {"exercise", "weight_step_kg"} <= set(ex[0])
+    assert status == 200 and len(ex) == 136 and {"exercise", "weight_step_kg"} <= set(ex[0])
 
 
 # ---------- accounts ----------
 
 
-def _register(client, name="T"):
+def _register(client, name="T", agree=True):
     email = f"user{time.time_ns()}@example.com"
     status, body = client.post(
         "/api/register", {"email": email, "password": "secret123", "name": name}
     )
     assert status == 200 and body["token"]
+    if agree:
+        client.agree(body["token"])
     return email, body["token"]
 
 
@@ -242,6 +244,59 @@ def test_state_is_private_to_each_user(client):
 def test_state_must_be_json_object(client):
     _, token = _register(client)
     assert client.put("/api/state", raw=b"[1,2]", token=token)[0] == 400
+
+
+# ---------- consent and the user's rights (GDPR) ----------
+
+
+def test_health_data_is_only_saved_with_consent(client):
+    _, token = _register(client, agree=False)
+    assert client.get("/api/state", token=token)[1]["consent"] is None
+    assert client.put("/api/state", {"v": 1}, token=token)[0] == 403
+    assert client.get("/api/state", token=token)[1]["state"] is None
+    client.agree(token)
+    assert client.get("/api/state", token=token)[1]["consent"] > 0
+    assert client.put("/api/state", {"v": 1}, token=token)[0] == 200
+
+
+@pytest.mark.parametrize(
+    "ticked",
+    [{}, {"health_data": True}, {"age_16": True}, {"health_data": "yes", "age_16": 1}],
+)
+def test_both_boxes_must_be_ticked(client, ticked):
+    _, token = _register(client, agree=False)
+    assert client.post("/api/consent", ticked, token=token)[0] == 400
+    assert client.get("/api/state", token=token)[1]["consent"] is None
+
+
+def test_withdrawing_consent_deletes_the_data_and_stops_saving(client):
+    _, token = _register(client)
+    _, other = _register(client)
+    client.put("/api/state", {"v": 1}, token=token)
+    client.put("/api/state", {"v": 2}, token=other)
+    assert client.request("DELETE", "/api/consent", token=token)[0] == 200
+    body = client.get("/api/state", token=token)[1]  # the login itself still works
+    assert body["state"] is None and body["consent"] is None
+    assert client.put("/api/state", {"v": 1}, token=token)[0] == 403
+    assert client.get("/api/state", token=other)[1]["state"] == {"v": 2}
+
+
+def test_a_new_consent_text_asks_everybody_again(client, monkeypatch):
+    _, token = _register(client)
+    monkeypatch.setattr(db, "CONSENT_VERSION", 2)
+    assert client.get("/api/state", token=token)[1]["consent"] is None
+    assert client.put("/api/state", {"v": 1}, token=token)[0] == 403
+
+
+def test_a_user_can_download_only_their_own_data(client):
+    email, token = _register(client, "Ana")
+    client.put("/api/state", {"weeks": [1]}, token=token)
+    status, body = client.get("/api/export", token=token)
+    assert status == 200 and body["account"]["login"] == email and body["data"] == {"weeks": [1]}
+    assert "scrypt" not in str(body)
+    assert client.get("/api/export")[0] == 401
+    for call in (("POST", "/api/consent"), ("DELETE", "/api/consent")):
+        assert client.request(*call, {} if call[0] == "POST" else None)[0] == 401
 
 
 # ---------- performance ----------

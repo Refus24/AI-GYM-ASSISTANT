@@ -5,7 +5,7 @@ from typing import Any
 
 import pandas as pd
 
-from server.api.explain import coach_reason
+from server.api.explain import coach_feedback, coach_reason
 from server.api.validation import RecommendRequest, clean_history
 from server.coach import catalogue, guards
 from server.coach.config import DEFAULT_STEP_KG, MODEL_PATH
@@ -59,7 +59,13 @@ def _model_decision(req: RecommendRequest, history, model):
     confidence = float(proba.max())  # how sure the model is (0 to 1)
     # The safety rules get the last word (G1, G2, G3).
     result = guards.apply_guards(
-        best, confidence, req.reps, req.sets_planned, req.rep_min, f["reps_vs_usual"]
+        best,
+        confidence,
+        req.reps,
+        req.sets_planned,
+        req.rep_min,
+        f["reps_vs_usual"],
+        rep_max=req.rep_max,
     )
     coach = {
         "action": result.action,
@@ -101,13 +107,22 @@ def recommend(req: RecommendRequest, model: Any = None) -> dict[str, Any]:
     new_weight = guards.next_weight(
         req.weight_kg, action, step, float(item.get("min_weight_kg") or 0)
     )
+    feedback = None
     if used_model and coach is not None:
-        guard = coach["guard"]
-        reason = coach_reason(
-            req.exercise, sessions, action, None if guard else coach["confidence"], new_weight
+        # The same numbers the model read, so the reasons match what the AI actually saw.
+        details = dict(
+            inputs=coach["inputs"],
+            guard=coach["guard"],
+            sets_planned=req.sets_planned,
+            rep_min=req.rep_min,
+            rep_max=req.rep_max,
         )
-        if guard:
-            reason += f" (Safety rule: {guard}.)"
+        reason = coach_reason(
+            req.exercise, sessions, action, coach["confidence"], new_weight, **details
+        )
+        feedback = coach_feedback(
+            req.exercise, sessions, action, coach["confidence"], new_weight, **details
+        )
     return {
         "exercise": req.exercise,
         "rule": {"action": rule, "reason": rule_reason},
@@ -118,4 +133,5 @@ def recommend(req: RecommendRequest, model: Any = None) -> dict[str, Any]:
         "step": step,
         "source": SOURCE_MODEL if used_model else SOURCE_RULE,
         "reason": reason,
+        "feedback": feedback,  # headline, what_happened, why[], next_time, confidence, safety
     }

@@ -27,6 +27,14 @@ def test_g2_never_cut_after_a_complete_session_at_usual_reps():
     assert r.action == "hold" and "G2" in r.guard
 
 
+def test_g2_never_cuts_when_every_set_reached_the_target():
+    """More weight and one rep fewer than usual, but still on target: keep the weight."""
+    session = dict(reps=[8, 8, 8], sets_planned=3, rep_min=6, reps_vs_usual=-1)
+    r = guards.apply_guards("decrease", 0.9, **session, rep_max=8)
+    assert r.action == "hold" and "G2" in r.guard
+    assert guards.apply_guards("decrease", 0.9, **session, rep_max=9).action == "decrease"
+
+
 def test_g2_allows_a_cut_when_reps_fell():
     r = guards.apply_guards(
         "decrease", 0.9, reps=[8, 7, 7], sets_planned=3, rep_min=6, reps_vs_usual=-1
@@ -80,3 +88,14 @@ def test_next_weight_is_bounded(weight, action, step, minimum, expected):
 )
 def test_rule_baseline(reps, expected):
     assert guards.rule_action(reps, 8, 12)[0] == expected
+
+
+def test_hold_after_reaching_the_target_asks_for_one_more_rep():
+    from server.api.explain import coach_feedback
+
+    def advice(reps):
+        session = {"day": 1, "weight": 60, "reps": reps, "sets_total": 3}
+        return coach_feedback("Bench", [session], "hold", 0.5, 60, rep_max=8)["next_time"]
+
+    assert "aim for 9 reps" in advice([8, 8, 8])
+    assert "aim for 8 reps" in advice([8, 7, 6])

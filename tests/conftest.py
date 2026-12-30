@@ -18,7 +18,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 # must be set before the backend modules are imported
 os.environ["GYM_DB"] = os.path.join(tempfile.mkdtemp(), "test.db")
-os.environ["GROQ_API_KEY"] = ""
+for name in (
+    "GROQ_API_KEY",
+    "CLERK_PUBLISHABLE_KEY",
+    "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY",
+    "OWNER_EMAILS",
+    "ANDROID_APP_URL",
+    "CONTACT_EMAIL",
+    "CONTROLLER_NAME",
+    "SERVER_LOCATION",
+):
+    os.environ[name] = ""  # tests must not depend on the keys of this PC
 
 from server.api import app as web_app  # noqa: E402
 from server.api.security import limiter  # noqa: E402
@@ -49,6 +59,12 @@ class Client:
 
     def put(self, path, body=None, **kw):
         return self.request("PUT", path, body, **kw)
+
+    def agree(self, token):
+        """Tick both boxes of the consent screen."""
+        assert (
+            self.post("/api/consent", {"health_data": True, "age_16": True}, token=token)[0] == 200
+        )
 
 
 @pytest.fixture(scope="session")

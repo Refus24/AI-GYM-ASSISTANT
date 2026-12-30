@@ -122,6 +122,12 @@ def parse_login(body: dict):
     return email, password
 
 
+def parse_consent(body: dict):
+    """Both boxes must really be ticked: health data (GDPR article 9) and the age (article 8)."""
+    if body.get("health_data") is not True or body.get("age_16") is not True:
+        raise ValidationError("Both boxes must be ticked.")
+
+
 def parse_food_query(q: str, limit: str):
     count = _number(limit, "limit", int)
     return q.lower()[:80], max(0, min(count, 200))

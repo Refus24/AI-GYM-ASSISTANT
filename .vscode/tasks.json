@@ -3,7 +3,15 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "1. Run the app (backend + app)",
+      "label": "0. Open the app (easiest, same as START.bat)",
+      "type": "shell",
+      "command": "npm run open",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "1. Run the app while changing code (backend + app)",
       "type": "shell",
       "command": "npm start",
       "isBackground": true,

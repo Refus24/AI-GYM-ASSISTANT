@@ -48,11 +48,11 @@ def looks_like_clerk_token(token: str | None) -> bool:
     return bool(ENABLED and token and token.count(".") == 2)
 
 
-def user_id(token: str, keys=None) -> str | None:
-    """The Clerk user id ('user_...') of a valid, unexpired token, otherwise None."""
+def read_token(token: str, keys=None) -> dict | None:
+    """What a valid, unexpired token says (user id in "sub", email), otherwise None."""
     try:
         key = (keys or _keys()).get_signing_key_from_jwt(token).key
-        claims = jwt.decode(
+        return jwt.decode(
             token,
             key,
             algorithms=["RS256"],
@@ -62,4 +62,10 @@ def user_id(token: str, keys=None) -> str | None:
         )
     except Exception:  # bad signature, expired, wrong issuer, Clerk unreachable
         return None
-    return claims["sub"]
+
+
+def verified_email(claims: dict) -> str:
+    """The email in the token, but only if Clerk confirmed that it belongs to this person."""
+    if claims.get("email_verified") not in (True, "true"):
+        return ""
+    return str(claims.get("email") or "").strip().lower()

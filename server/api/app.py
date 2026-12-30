@@ -8,24 +8,50 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from starlette.exceptions import HTTPException
 
-from server.api import db, routes, settings
+from server.api import clerk, db, pages, routes, settings
 from server.api.security import limiter
 from server.api.validation import ValidationError, parse_json
 from server.coach.config import WEB_DIR
 
 log = logging.getLogger("gym")
 
+
+def content_policy(clerk_address: str) -> str:
+    """What a page may load. Everything not listed is blocked by the browser.
+
+    With Clerk on, its login script, its bot checks and its profile pictures are added.
+    """
+    bot_check = (
+        "https://challenges.cloudflare.com https://*.protect.clerk.com:*" if clerk_address else ""
+    )
+    pictures = "https://img.clerk.com" if clerk_address else ""
+    rules = {
+        "default-src": "'self'",
+        "script-src": f"'self' {clerk_address} {bot_check}",
+        "connect-src": f"'self' {clerk_address} {bot_check}",
+        "frame-src": f"'self' {bot_check}",
+        "worker-src": "'self' blob:",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": f"'self' data: blob: {pictures}",
+        "font-src": "'self' data:",
+        "frame-ancestors": "'none'",
+        "base-uri": "'self'",
+        "form-action": "'self'",
+        "object-src": "'none'",
+    }
+    return "; ".join(f"{name} {' '.join(allowed.split())}" for name, allowed in rules.items())
+
+
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Referrer-Policy": "no-referrer",
-    "Content-Security-Policy": (
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-        "img-src 'self' data:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'"
-    ),
+    # Clerk needs to know which website asks; other sites never see the full address
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Content-Security-Policy": content_policy(clerk.ISSUER),
 }
 
 
@@ -132,6 +158,21 @@ def put_state(auth=Depends(token), data=Depends(body)):
     return routes.put_state(auth, data)
 
 
+@app.post("/api/consent")
+def give_consent(auth=Depends(token), data=Depends(body)):
+    return routes.give_consent(auth, data)
+
+
+@app.delete("/api/consent")
+def withdraw_consent(auth=Depends(token)):
+    return routes.withdraw_consent(auth)
+
+
+@app.get("/api/export")
+def export(auth=Depends(token)):
+    return routes.export(auth)
+
+
 @app.post("/api/register")
 def register(data=Depends(body), ip=Depends(visitor)):
     return routes.register(data, ip)
@@ -155,6 +196,29 @@ def delete_account(auth=Depends(token), data=Depends(body), ip=Depends(visitor))
 @app.post("/api/recommend")
 def recommend(auth=Depends(token), data=Depends(body), ip=Depends(visitor)):
     return routes.recommend(data, auth, ip)
+
+
+@app.get("/api/owner/summary")
+def owner_summary(auth=Depends(token)):
+    return routes.owner_summary(auth)
+
+
+# ---------- pages around the app ----------
+
+
+@app.get("/download")
+def download_page():
+    return HTMLResponse(pages.download())
+
+
+@app.get("/privacy")
+def privacy_page():
+    return HTMLResponse(pages.privacy())
+
+
+@app.get("/terms")
+def terms_page():
+    return HTMLResponse(pages.terms())
 
 
 # ---------- the app's web build (one server serves both) ----------

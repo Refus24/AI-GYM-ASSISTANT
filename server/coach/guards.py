@@ -5,7 +5,7 @@ The same functions are used live (server/api/inference.py) and offline
 
 G1  never add weight after a missed set or a set below the rep range
 G2  never cut weight after a session where every set was done in range and
-    the reps were not below the lifter's usual
+    the reps were at the lifter's usual or every set reached the target
 G3  if the model is unsure (top probability under the threshold), keep the weight
 """
 
@@ -52,7 +52,14 @@ def confidence_guard(action, confidence, threshold=CONFIDENCE_THRESHOLD):
 # ===== TRAINING STEP 9: SAFETY RULES (written by hand, not learned) =====
 # The AI is right about half of the time, so it never acts alone.
 def apply_guards(
-    action, confidence, reps, sets_planned, rep_min, reps_vs_usual, threshold=CONFIDENCE_THRESHOLD
+    action,
+    confidence,
+    reps,
+    sets_planned,
+    rep_min,
+    reps_vs_usual,
+    threshold=CONFIDENCE_THRESHOLD,
+    rep_max=None,
 ):
     """Apply G1, G2 and G3 (in that order) to the model's action.
 
@@ -64,9 +71,11 @@ def apply_guards(
         return GuardResult(
             "hold", "a set was missed or fell below the rep range, so no weight is added (G1)"
         )
-    if action == "decrease" and done and reps_vs_usual >= 0:
+    # One rep fewer than usual is normal right after adding weight, so reaching the target is enough.
+    on_target = rep_max is not None and done and min(reps) >= rep_max
+    if action == "decrease" and done and (reps_vs_usual >= 0 or on_target):
         return GuardResult(
-            "hold", "every set was done at your usual reps, so the weight is not cut (G2)"
+            "hold", "every set reached your target or usual reps, so the weight is not cut (G2)"
         )
     return confidence_guard(action, confidence, threshold)
 

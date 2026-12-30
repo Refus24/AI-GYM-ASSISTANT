@@ -5,6 +5,7 @@
   "description": "React Native app (app/) with a Python server and its own AI model (server/, data/)",
   "scripts": {
     "setup": "node tools/run.js setup",
+    "open": "node tools/run.js open",
     "start": "node tools/run.js start",
     "backend": "node tools/run.js backend",
     "app": "node tools/run.js app",
