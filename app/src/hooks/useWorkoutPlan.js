@@ -1,39 +1,82 @@
-// The user's profile, training weeks, streak and workout timer, plus every action on them.
-import { useEffect, useState } from 'react';
+// The user's profile, training weeks and streak, plus every action on them.
+import { useState } from 'react';
 import { DAY_NAMES, START_DAY, START_STREAK } from '../constants';
-import { seedWeeks, titleOf } from '../domain/plan';
+import { exerciseFor, seedWeeks, titleOf, withSwap } from '../domain/plan';
 import { daySets } from '../domain/stats';
-import { advanceDay, changeSplit, goToDay as openDay, replanWeek, updateDay } from '../domain/week';
+import {
+  advanceDay,
+  changeSplit,
+  goToDay as openDay,
+  replanWeek,
+  swapExercise,
+  updateDay,
+} from '../domain/week';
+import { useTimer } from './useTimer';
 
 // Profile fields that change which exercises and weights are planned.
-const PLAN_FIELDS = ['days', 'level', 'experience', 'sex', 'weight', 'age'];
+const PLAN_FIELDS = ['days', 'level', 'experience', 'sex', 'weight', 'age', 'load'];
 
 export function useWorkoutPlan(say) {
   const [profile, setProfile] = useState(null); // null until onboarding is done
   const [weeks, setWeeks] = useState(null);
   const [todayIdx, setTodayIdx] = useState(START_DAY);
   const [streak, setStreak] = useState(START_STREAK);
-  const [seconds, setSeconds] = useState(0);
-  const [running, setRunning] = useState(false);
-
-  useEffect(() => {
-    if (!running) return undefined;
-    const id = setInterval(() => setSeconds((x) => x + 1), 1000);
-    return () => clearInterval(id);
-  }, [running]);
-
-  const toggleTimer = () => setRunning((r) => !r);
-  const resetTimer = () => {
-    setRunning(false);
-    setSeconds(0);
-  };
+  const timer = useTimer(say);
+  const { seconds, running } = timer;
+  const resetTimer = () => timer.set(0);
 
   const today = weeks ? weeks[weeks.length - 1].days[todayIdx] : null;
   const updateToday = (fn) => setWeeks((all) => updateDay(all, todayIdx, fn));
   const setExercise = (i, exercise) =>
     updateToday((d) => ({ ...d, ex: d.ex.map((e, k) => (k === i ? exercise : e)) }));
-  const setAdvice = (i, ai) =>
-    updateToday((d) => ({ ...d, ex: d.ex.map((e, k) => (k === i ? { ...e, ai } : e)) }));
+  // By name, not by place: the list can change (add, remove, replace) while the coach is thinking.
+  const setAdvice = (name, ai) =>
+    updateToday((d) => ({
+      ...d,
+      ex: (d.ex || []).map((e) => (e.name === name ? { ...e, ai } : e)),
+    }));
+
+  // An exercise the user picked (ExercisePicker checks it first). at = place in today's list.
+  const addExercise = (name, at) => {
+    if (!today || today.finished || !today.ex) return;
+    if (today.ex.some((e) => e.name === name)) {
+      say(`${name} is already in today's workout.`);
+      return;
+    }
+    const exercise = exerciseFor(name, weeks, profile);
+    updateToday((d) => {
+      const ex = [...d.ex];
+      ex.splice(at >= 0 && at <= ex.length ? at : ex.length, 0, exercise);
+      return { ...d, ex };
+    });
+    say(`${name} added`);
+  };
+  // Only exercises with no set done yet can be removed.
+  const removeExercise = (i) => {
+    if (!today || today.finished || !today.ex || !today.ex[i]) return;
+    if (today.ex[i].rows.some((r) => r.done)) {
+      say('This exercise already has a set done.');
+      return;
+    }
+    const { name } = today.ex[i];
+    updateToday((d) => ({ ...d, ex: d.ex.filter((_, k) => k !== i) }));
+    say(`${name} removed`);
+  };
+
+  // Do another exercise instead, today and in every later plan (kept in profile.swaps).
+  const replaceExercise = (from, to) => {
+    if (!today || today.finished || !today.ex) return;
+    const current = today.ex.find((e) => e.name === from);
+    if (!current || today.ex.some((e) => e.name === to)) return;
+    if (current.rows.some((r) => r.done)) {
+      say('This exercise already has a set done.');
+      return;
+    }
+    const newProfile = { ...profile, swaps: withSwap(profile.swaps, from, to) };
+    setProfile(newProfile);
+    setWeeks((all) => swapExercise(all, { todayIdx, from, to, profile: newProfile }));
+    say(`${to} replaces ${from} from now on`);
+  };
 
   // Restore a saved state.
   const load = (state) => {
@@ -41,7 +84,7 @@ export function useWorkoutPlan(say) {
     setWeeks(state.weeks);
     setTodayIdx(state.todayIdx);
     setStreak(state.streak);
-    resetTimer();
+    timer.restore();
   };
   // Start fresh after onboarding.
   const start = (newProfile) => {
@@ -54,7 +97,7 @@ export function useWorkoutPlan(say) {
   const clear = () => {
     setProfile(null);
     setWeeks(null);
-    setRunning(false);
+    resetTimer();
   };
 
   const finish = () => {
@@ -68,7 +111,7 @@ export function useWorkoutPlan(say) {
     }
     updateToday((d) => ({ ...d, finished: true, secs: seconds }));
     setStreak(streak + 1);
-    setRunning(false);
+    timer.pause();
     say(`Workout saved · streak ${streak + 1} days`);
   };
 
@@ -88,8 +131,7 @@ export function useWorkoutPlan(say) {
     const day = next[next.length - 1].days[target];
     setWeeks(next);
     setTodayIdx(target);
-    setRunning(false);
-    setSeconds(day.finished ? 0 : day.secs || 0);
+    timer.set(day.finished ? 0 : day.secs || 0);
     say(`${DAY_NAMES[target]} · ${titleOf(day.split)}`);
   };
 
@@ -102,7 +144,7 @@ export function useWorkoutPlan(say) {
     const picked = weeks[weeks.length - 1].days[dayIdx];
     if (
       dayIdx !== todayIdx &&
-      (picked.finished || picked.ex?.some((e) => e.sets.some((x) => x.done)))
+      (picked.finished || picked.ex?.some((e) => e.rows.some((x) => x.done)))
     ) {
       say('That day already has a logged workout.');
       return;
@@ -126,10 +168,13 @@ export function useWorkoutPlan(say) {
     seconds,
     running,
     today,
-    toggleTimer,
+    toggleTimer: timer.toggle,
     resetTimer,
     setExercise,
     setAdvice,
+    addExercise,
+    removeExercise,
+    replaceExercise,
     load,
     start,
     clear,

@@ -14,9 +14,9 @@ export function coachRequest({ exercise, weeks, weekNo, todayIdx, profile }) {
   return {
     exercise: exercise.name,
     weight_kg: kg,
-    // One entry per finished set at the top weight. The app tracks done/not done, so each
-    // finished set counts as the target reps.
-    reps: exercise.rows.filter((r) => r.done && r.kg === kg).map(() => exercise.reps),
+    // One entry per finished set at the top weight: the reps the user really did on that set
+    // (row.reps). Older saved sets have no row.reps, so they count as the target reps.
+    reps: exercise.rows.filter((r) => r.done && r.kg === kg).map((r) => r.reps ?? exercise.reps),
     sets_planned: exercise.rows.length,
     rep_min: Math.max(1, exercise.reps - 2),
     rep_max: exercise.reps,
@@ -33,10 +33,14 @@ export function coachRequest({ exercise, weeks, weekNo, todayIdx, profile }) {
 }
 
 // The part of the reply that is stored on the exercise. `for` is the weight it was asked for.
-export const adviceFrom = (reply, kg) => ({
+// `result` is the logged result it answers (feedback.resultKey), so a changed rep count asks again.
+export const adviceFrom = (reply, kg, result) => ({
   for: kg,
+  result,
   action: reply.action,
   suggested_weight: reply.suggested_weight,
   source: reply.source,
   reason: reply.llm || reply.reason,
+  // The parts of the explanation for the "Why?" view (null when the rule answered, not the AI).
+  feedback: reply.feedback || null,
 });

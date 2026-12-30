@@ -1,7 +1,7 @@
 // The training calendar: what happens to the weeks when the user acts.
 // Pure functions: they take the weeks and return new ones, without changing the input.
 import { DAY_NAMES } from '../constants';
-import { PLAN_BY_DAYS, makeSession, nthOf, titleOf } from './plan';
+import { PLAN_BY_DAYS, exerciseFor, makeSession, nthOf, titleOf } from './plan';
 import { daySets } from './stats';
 
 // Replace one day of the current (last) week with fn(day).
@@ -83,6 +83,20 @@ export function changeSplit(weeks, { dayIdx, todayIdx, split, profile }) {
     const ex = exercisesFor(split, weeks, profile, splits, dayIdx);
     return { ...d, split, finished: false, ex };
   });
+}
+
+// Replace an exercise in today's workout and in the later days that are already planned.
+// Days not planned yet get it from profile.swaps. Exercises with a ticked set are never touched.
+export function swapExercise(weeks, { todayIdx, from, to, profile }) {
+  const week = weeks[weeks.length - 1];
+  const days = week.days.map((d, i) => {
+    if (i < todayIdx || d.finished || !d.ex || d.ex.some((e) => e.name === to)) return d;
+    const ex = d.ex.map((e) =>
+      e.name === from && !e.rows.some((r) => r.done) ? exerciseFor(to, weeks, profile) : e,
+    );
+    return { ...d, ex };
+  });
+  return weeks.slice(0, -1).concat({ ...week, days });
 }
 
 // After a profile change: re-plan today (if untouched) and the days still ahead.

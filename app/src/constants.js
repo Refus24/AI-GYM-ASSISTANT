@@ -38,7 +38,14 @@ export const MEAL_COLOR = {
 
 export const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
+// How heavy the plan starts, whatever the level: share of the normal start weight.
+export const LOADS = ['Light', 'Medium', 'Full'];
+export const LOAD_FACTOR = { Light: 0.7, Medium: 0.85, Full: 1 };
+
 export const SEXES = ['Male', 'Female'];
+
+// For this age a young person may agree to the use of their own data in the whole EU (GDPR article 8).
+export const MIN_AGE = 16;
 
 export const GOALS = ['Build muscle', 'Lose fat', 'Stay fit'];
 

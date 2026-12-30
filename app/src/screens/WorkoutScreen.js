@@ -29,12 +29,16 @@ export function Workout({
   onNext,
   onGoDay,
   letter,
+  photo,
   onAvatar,
   streak,
   onAi,
   weeks,
   todayIdx,
   onResetTimer,
+  onAddExercise,
+  onRemoveExercise,
+  onReplaceExercise,
 }) {
   const [open, setOpen] = useState(0);
   // open the first exercise again when the day's workout changes (adjust state during render, no effect)
@@ -49,7 +53,15 @@ export function Workout({
   const volume = dayVolume(day);
   const currentIdx = Math.min(open, Math.max(0, ex.length - 1));
   const current = ex[currentIdx];
-  useCoach({ day, exercise: current, index: currentIdx, weekNo, todayIdx, weeks, profile, onAi });
+  const coachStatus = useCoach({
+    day,
+    exercise: current,
+    weekNo,
+    todayIdx,
+    weeks,
+    profile,
+    onAi,
+  });
   const banner = workoutBanner({ day, exercise: current, profile, streak, volume });
 
   return (
@@ -58,6 +70,7 @@ export function Workout({
         kicker={`${dayName} · Week ${weekNo}`}
         title={titleOf(day.split)}
         letter={letter}
+        photo={photo}
         onAvatar={onAvatar}
         onTitle={onTitle}
         active={active}
@@ -116,12 +129,31 @@ export function Workout({
         ex.map((e, i) => (
           <Reveal key={e.name + i} active={active} delay={160 + i * 60}>
             {open === i ? (
-              <ExerciseOpen ex={e} index={i} onChange={(ne) => setEx(i, ne)} />
+              <ExerciseOpen
+                ex={e}
+                index={i}
+                onChange={(ne) => setEx(i, ne)}
+                profile={profile}
+                coachStatus={i === currentIdx ? coachStatus : null}
+                onRemove={day.finished ? null : () => onRemoveExercise(i)}
+                onReplace={day.finished ? null : () => onReplaceExercise(e.name)}
+              />
             ) : (
               <ExerciseClosed ex={e} index={i} onPress={() => setOpen(i)} />
             )}
           </Reveal>
         ))}
+
+      {!rest && !day.finished && (
+        <Reveal active={active} delay={200}>
+          <PressableScale
+            onPress={onAddExercise}
+            style={[styles.buttonGhost, { marginBottom: 10 }]}
+          >
+            <Text style={styles.buttonGhostText}>+ Add exercise</Text>
+          </PressableScale>
+        </Reveal>
+      )}
 
       <Reveal active={active} delay={240} style={{ marginTop: 6 }}>
         <View style={styles.buttonRow}>

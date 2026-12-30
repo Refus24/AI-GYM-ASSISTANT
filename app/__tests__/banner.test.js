@@ -33,6 +33,17 @@ test('the AI advice is shown only for the weight it was asked for', () => {
   expect(banner(exercise({ ai }, [true, true], 45)).label).toBe('ALL SETS CHECKED');
 });
 
+test('without AI advice the banner follows the plan rule: more weight only after extra reps', () => {
+  expect(banner(exercise({}, [true, true])).title).toBe('Next time: keep 40 kg');
+  const beat = exercise({
+    rows: [
+      { kg: 40, done: true, reps: 11 },
+      { kg: 40, done: true, reps: 12 },
+    ],
+  });
+  expect(banner(beat).title).toBe('Next time: 42.5 kg');
+});
+
 test('the request to the coach describes the finished exercise', () => {
   const body = coachRequest({
     exercise: exercise({}, [true, true]),

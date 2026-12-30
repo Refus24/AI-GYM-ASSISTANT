@@ -10,30 +10,22 @@ import { MacroBar } from '../components/charts/MacroBar';
 import { Ring } from '../components/charts/Ring';
 import { Header } from '../components/Header';
 import { MEAL_COLOR, MEAL_TYPES } from '../constants';
+import { nutritionTip } from '../domain/nutritionFeedback';
 import { styles } from '../styles';
 import { colors } from '../theme';
 
-function nutritionTip(tipText, g, any) {
-  if (!any) return { label: 'AI SUGGESTS', text: 'Nothing logged today. Tap + Add on a meal.' };
-  const over = tipText.kcal - g.kcal;
-  if (over > 0)
-    return {
-      label: 'WATCH OUT',
-      text: `Calories are ${over} above your target. Make the next meal lighter, for example a salad with a lean protein.`,
-    };
-  const gap = g.protein - tipText.protein;
-  if (gap > 15)
-    return {
-      label: 'AI SUGGESTS',
-      text: `Add about ${gap} g of protein at your next meal to reach your goal.`,
-    };
-  return {
-    label: 'ON TRACK',
-    text: 'You are within your targets so far. Keep the next meal balanced.',
-  };
-}
-
-export function Nutrition({ active, dayName, letter, onAvatar, meals, goal, onOpen, onRemove }) {
+export function Nutrition({
+  active,
+  dayName,
+  letter,
+  photo,
+  onAvatar,
+  meals,
+  goal,
+  profileGoal,
+  onOpen,
+  onRemove,
+}) {
   const tip = useAnimatedValue(0);
   useEffect(() => {
     if (!active) return undefined;
@@ -49,13 +41,14 @@ export function Nutrition({ active, dayName, letter, onAvatar, meals, goal, onOp
   }, [active, tip]);
   const sum = (k) => meals.reduce((tween, m) => tween + m[k], 0);
   const NUT = { kcal: sum('kcal'), protein: sum('protein'), carbs: sum('carbs'), fat: sum('fat') };
-  const tipText = nutritionTip(NUT, goal, meals.length > 0);
+  const tipText = nutritionTip(NUT, goal, meals, new Date().getHours(), profileGoal);
   return (
     <>
       <Header
         kicker={`Today · ${dayName}`}
         title="Nutrition"
         letter={letter}
+        photo={photo}
         onAvatar={onAvatar}
         active={active}
       />

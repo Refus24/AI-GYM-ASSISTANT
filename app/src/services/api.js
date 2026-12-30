@@ -111,11 +111,16 @@ export const setApiBase = (user) => {
 };
 export const getApiBase = () => base;
 
-async function call(path, { method = 'GET', body, token, timeout = 5000 } = {}) {
+async function call(
+  path,
+  { method = 'GET', body, token, timeout = 5000, loginOptional = false } = {},
+) {
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), timeout) : null;
   try {
     const bearer = token === 'clerk' ? await tokenProvider() : token;
+    // Clerk did not answer: treat it like being offline, not like being logged out
+    if (token && !bearer && !loginOptional) return { ok: false, offline: true, data: {} };
     const res = await fetch(base + path, {
       method,
       headers: {
@@ -138,13 +143,24 @@ export const api = {
   health: () => call('/api/health', { timeout: 2500 }),
   register: (b) => call('/api/register', { method: 'POST', body: b }),
   login: (b) => call('/api/login', { method: 'POST', body: b }),
-  getState: (token) => call('/api/state', { token }),
+  getState: (token) => call('/api/state', { token, timeout: 15000 }), // a cloud server may need to wake up
   putState: (token, state) => call('/api/state', { method: 'PUT', token, body: state }),
   logout: (token) => call('/api/logout', { method: 'POST', body: {}, token }),
   deleteAccount: (token, password) =>
     call('/api/account', { method: 'DELETE', body: { password }, token }),
+  giveConsent: (token) =>
+    call('/api/consent', { method: 'POST', body: { health_data: true, age_16: true }, token }),
+  withdrawConsent: (token) => call('/api/consent', { method: 'DELETE', token }),
+  exportData: (token) => call('/api/export', { token, timeout: 15000 }),
+  ownerSummary: (token) => call('/api/owner/summary', { token }),
   recommend: (b) =>
-    call('/api/recommend', { method: 'POST', body: b, token: authToken, timeout: 9000 }),
+    call('/api/recommend', {
+      method: 'POST',
+      body: b,
+      token: authToken,
+      timeout: 9000,
+      loginOptional: true,
+    }),
 };
 
 // Daily targets: Mifflin-St Jeor BMR x 1.5 activity, goal adjustment, protein 1.8 g/kg, fat 28 % of energy.

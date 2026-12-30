@@ -1,12 +1,12 @@
 import { CATALOGUE } from '../src/data/catalogue';
 import {
-  ageFactor,
   makeSession,
   nthOf,
   PLAN_BY_DAYS,
   repsFor,
   seedWeeks,
   setsFor,
+  setsForLevel,
   startKg,
   templateFor,
 } from '../src/domain/plan';
@@ -23,7 +23,7 @@ const profile = {
 describe('start weights', () => {
   test('follow body weight x level ratio, rounded to the equipment step', () => {
     const c = CATALOGUE['Barbell Bench Press'];
-    const kg = startKg('Barbell Bench Press', profile);
+    const kg = startKg('Barbell Bench Press', { ...profile, age: '30' });
     expect(kg % c[1]).toBe(0);
     expect(kg).toBeCloseTo(Math.round((80 * c[3][1]) / c[1]) * c[1]);
   });
@@ -37,10 +37,31 @@ describe('start weights', () => {
     expect(startKg('Back Squat', { ...profile, sex: 'Female' })).toBeLessThan(
       startKg('Back Squat', profile),
     );
-    expect(ageFactor(25)).toBe(1);
-    expect(ageFactor(55)).toBeCloseTo(0.9);
-    expect(ageFactor(200)).toBe(0.8);
+    const at = (age) => startKg('Back Squat', { ...profile, age });
+    expect(at('50')).toBeLessThan(at('30'));
+    expect(at('70')).toBeLessThan(at('50'));
+    expect(at('15')).toBeLessThan(at('25'));
   });
+  test('grow with body weight, but slower than body weight itself', () => {
+    const at = (weight) => startKg('Back Squat', { ...profile, weight });
+    expect(at('120')).toBeGreaterThan(at('80'));
+    expect(at('120') / at('80')).toBeLessThan(120 / 80);
+  });
+  test('work for every age and weight a user can type', () => {
+    ['', '5', '14', '80', '120'].forEach((age) =>
+      ['', '20', '50', '160', '400'].forEach((weight) =>
+        ['Male', 'Female'].forEach((sex) =>
+          expect(startKg('Lat Pulldown', { ...profile, age, weight, sex })).toBeGreaterThan(0),
+        ),
+      ),
+    );
+  });
+});
+
+test('staying fit takes one set less than building muscle, never under 2', () => {
+  expect(setsForLevel('Advanced', 'Build muscle')).toBe(4);
+  expect(setsForLevel('Advanced', 'Stay fit')).toBe(3);
+  expect(setsForLevel('Beginner', 'Stay fit')).toBe(2);
 });
 
 test('compound lifts get fewer reps than isolation lifts', () => {
@@ -78,6 +99,21 @@ describe('next session', () => {
     session
       .filter((e) => e.prev !== null)
       .forEach((e) => expect(e.sug).toBeCloseTo(e.prev + e.step));
+  });
+  test('keeps the weight when the sets only reached the target (no extra reps)', () => {
+    const exact = JSON.parse(JSON.stringify(weeks));
+    exact.forEach((w) =>
+      w.days.forEach((d) =>
+        (d.ex || []).forEach((e) => {
+          e.rows.forEach((r) => {
+            r.reps = e.reps;
+          });
+        }),
+      ),
+    );
+    makeSession('Upper', exact, profile)
+      .filter((e) => e.prev !== null)
+      .forEach((e) => expect(e.sug).toBe(e.prev));
   });
   test('keeps the weight after a missed set', () => {
     const missed = JSON.parse(JSON.stringify(weeks));

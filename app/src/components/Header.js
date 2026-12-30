@@ -4,7 +4,7 @@ import { styles } from '../styles';
 import { PressableScale, Reveal } from './animation';
 import { Avatar } from './Avatar';
 
-export function Header({ kicker, title, letter, onAvatar, onTitle, active }) {
+export function Header({ kicker, title, letter, photo, onAvatar, onTitle, active }) {
   const left = (
     <View>
       <Text style={styles.kicker}>
@@ -28,7 +28,7 @@ export function Header({ kicker, title, letter, onAvatar, onTitle, active }) {
       )}
       {!!onAvatar && (
         <PressableScale onPress={onAvatar} hitSlop={10}>
-          <Avatar letter={letter} />
+          <Avatar letter={letter} photo={photo} />
         </PressableScale>
       )}
     </Reveal>

@@ -14,6 +14,7 @@ export function Pill({ label, on, onPress, flex = true }) {
       <Animated.View
         style={[
           styles.pill,
+          !flex && { paddingHorizontal: 14 },
           {
             backgroundColor: col.interpolate({
               inputRange: [0, 1],

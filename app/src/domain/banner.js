@@ -2,9 +2,20 @@
 import { BENCH, STEP } from '../constants';
 import { fmtInt, kgText } from '../utils/format';
 import { topWeight } from './coach';
-import { benchKg } from './plan';
+import { adviceIsCurrent } from './feedback';
+import { benchKg, ruleAdvice } from './plan';
 
-const banner = (label, title, sub) => ({ label, title, sub });
+// details = the "Why?" lines under the banner (only for AI advice), or undefined.
+const banner = (label, title, sub, details) => ({ label, title, sub, details });
+
+// The AI's reasons in the order the user should read them.
+function whyLines(feedback) {
+  if (!feedback) return undefined;
+  const lines = [...(feedback.why || [])];
+  if (feedback.safety) lines.push(feedback.safety);
+  if (feedback.confidence) lines.push(feedback.confidence);
+  return lines.length ? lines : undefined;
+}
 
 function adviceTitle(advice, kg) {
   if (advice.action === 'increase') return `Next time: ${kgText(advice.suggested_weight)} kg`;
@@ -50,14 +61,25 @@ export function workoutBanner({ day, exercise, profile, streak, volume }) {
 
   if (done === exercise.rows.length) {
     const advice = exercise.ai;
-    if (advice && advice.for === kg) {
+    if (adviceIsCurrent(exercise)) {
       const source = String(advice.source || '').toUpperCase();
-      return banner(`AI MODEL · ${source}`, adviceTitle(advice, kg), advice.reason);
+      return banner(
+        `AI MODEL · ${source}`,
+        adviceTitle(advice, kg),
+        advice.reason,
+        whyLines(advice.feedback),
+      );
     }
+    // No AI answer yet (or offline): the plan's own rule, the same one the card explains.
+    const rule = ruleAdvice(exercise, profile.level);
     return banner(
       'ALL SETS CHECKED',
-      `Next time: add ${step} kg`,
-      'All sets done. An unchecked set would mean: keep the weight.',
+      rule.action === 'increase'
+        ? `Next time: ${kgText(rule.weight)} kg`
+        : `Next time: keep ${kgText(kg)} kg`,
+      rule.action === 'increase'
+        ? `Every set beat ${exercise.reps} reps, so the weight goes up ${step} kg.`
+        : `Weight goes up once every set reaches ${exercise.reps + rule.over} reps. Details under the exercise.`,
     );
   }
   if (kg > exercise.sug) {
@@ -78,7 +100,7 @@ export function workoutBanner({ day, exercise, profile, streak, volume }) {
     return banner(
       'ON PLAN',
       `Keep ${kgText(kg)} kg`,
-      `${done} of ${exercise.rows.length} sets done. Hit ${exercise.reps} reps on every set to earn +${step} kg next time.`,
+      `${done} of ${exercise.rows.length} sets done. Get ${exercise.reps + 1}+ reps on every set to earn +${step} kg next time.`,
     );
   }
   return startBanner(exercise, profile);

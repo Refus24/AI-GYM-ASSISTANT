@@ -4,7 +4,15 @@ const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
   expoConfig,
-  { ignores: ['dist/*', 'dist-android/*', 'src/data/catalogue.js'] },
+  {
+    ignores: [
+      'dist/*',
+      'dist-android/*',
+      'src/data/catalogue.js',
+      'src/data/usdaFoods.js',
+      'src/data/strength.js',
+    ],
+  },
   {
     files: ['__tests__/**/*.js', 'jest.setup.js'],
     languageOptions: {

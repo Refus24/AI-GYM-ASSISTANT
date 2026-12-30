@@ -10,7 +10,7 @@ const tokenCache =
 
 export function ClerkRoot({ children }) {
   return (
-    <ClerkProvider publishableKey={CLERK_KEY} tokenCache={tokenCache}>
+    <ClerkProvider publishableKey={CLERK_KEY} tokenCache={tokenCache} telemetry={false}>
       {children}
     </ClerkProvider>
   );

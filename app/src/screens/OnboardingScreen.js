@@ -4,7 +4,7 @@ import { PressableScale, USE_NATIVE_DRIVER, useAnimatedValue } from '../componen
 import { Pill } from '../components/Pill';
 import { BodyField } from '../components/profile/BodyField';
 import { Segmented } from '../components/Segmented';
-import { EXPERIENCE, GOALS, LEVELS, SEXES } from '../constants';
+import { EXPERIENCE, GOALS, LEVELS, LOADS, MIN_AGE, SEXES } from '../constants';
 import { styles } from '../styles';
 import { colors, TOP } from '../theme';
 import { digits } from '../utils/format';
@@ -23,11 +23,12 @@ export function Onboarding({ onDone, name: initName }) {
     experience: '6–12 months',
     days: 6,
     goal: 'Build muscle',
+    load: 'Full',
   });
   const set = (patch) => setForm({ ...form, ...patch });
-  const canContinue = [form.name.trim().length > 0, form.weight && form.height && form.age, true][
-    step
-  ];
+  const tooYoung = !!form.age && parseInt(form.age, 10) < MIN_AGE;
+  const bodyDone = form.weight && form.height && form.age && !tooYoung;
+  const canContinue = [form.name.trim().length > 0, bodyDone, true][step];
   const next = () => {
     if (!canContinue) return;
     if (step < 2) setStep(step + 1);
@@ -138,6 +139,11 @@ export function Onboarding({ onDone, name: initName }) {
                   unit="yrs"
                 />
               </View>
+              {tooYoung && (
+                <Text style={[styles.hint, { textAlign: 'left' }]}>
+                  The app is for people aged {MIN_AGE} or older.
+                </Text>
+              )}
             </>
           )}
           {step === 2 && (
@@ -148,6 +154,13 @@ export function Onboarding({ onDone, name: initName }) {
               </Text>
               <Text style={styles.fieldQuestion}>Are you a beginner lifter?</Text>
               <Segmented options={LEVELS} value={form.level} onChange={(t) => set({ level: t })} />
+              <Text style={[styles.fieldQuestion, { marginTop: 18 }]}>
+                How heavy do you want to start?
+              </Text>
+              <Segmented options={LOADS} value={form.load} onChange={(t) => set({ load: t })} />
+              <Text style={[styles.hint, { textAlign: 'left' }]}>
+                Light is 30% under the normal weight for your level, Medium is 15% under.
+              </Text>
               <Text style={[styles.fieldQuestion, { marginTop: 18 }]}>
                 How long have you been training?
               </Text>

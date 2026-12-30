@@ -1,16 +1,27 @@
-import React, { useState } from 'react';
-import { Animated, Text, TextInput, View } from 'react-native';
+import React from 'react';
+import { Animated, Text, View } from 'react-native';
 import { CountUp, PressableScale, Reveal, usePop } from '../components/animation';
-import { Avatar } from '../components/Avatar';
 import { Header } from '../components/Header';
 import { Pill } from '../components/Pill';
+import { AccountCard } from '../components/profile/AccountCard';
 import { BodyField } from '../components/profile/BodyField';
+import { DataCard } from '../components/profile/DataCard';
 import { DeleteAccount } from '../components/profile/DeleteAccount';
+import { OwnerCard } from '../components/profile/OwnerCard';
+import { ProfileCard } from '../components/profile/ProfileCard';
 import { Segmented } from '../components/Segmented';
-import { DAY_SHORT, EXPERIENCE, GOALS, LEVELS, SEXES, SPLIT_SHORT } from '../constants';
-import { PLAN_BY_DAYS, PLAN_NAME, benchKg, setsFor } from '../domain/plan';
+import {
+  DAY_SHORT,
+  EXPERIENCE,
+  GOALS,
+  LEVELS,
+  LOADS,
+  MIN_AGE,
+  SEXES,
+  SPLIT_SHORT,
+} from '../constants';
+import { PLAN_BY_DAYS, PLAN_NAME, benchKg, repsFor, rulesFor, setsForLevel } from '../domain/plan';
 import { daySets, dayVolume, weekFinished, weekVolume } from '../domain/stats';
-import { DEFAULT_API } from '../services/api';
 import { styles } from '../styles';
 import { colors } from '../theme';
 import { confirmAction } from '../utils/confirm';
@@ -28,6 +39,11 @@ export function Profile({
   toggleTimer,
   onLogout,
   onDeleteAccount,
+  onDownload,
+  onWithdraw,
+  photo,
+  onPhoto,
+  owner,
   nut,
   goal,
   account,
@@ -36,8 +52,6 @@ export function Profile({
   apiUrl,
   onApiUrl,
 }) {
-  const [url, setUrl] = useState(apiUrl);
-  const [adv, setAdv] = useState(false);
   // Level, experience and training days rebuild the workout plan: ask first.
   const changePlan = (field, value, label) => {
     if (profile[field] === value) return;
@@ -50,7 +64,13 @@ export function Profile({
   const cur = weeks[weeks.length - 1];
   const totalWorkouts = weeks.reduce((a, weightKg) => a + weekFinished(weightKg), 0);
   const kg = benchKg(profile);
-  const nSets = setsFor(profile.experience);
+  const nSets = setsForLevel(profile.level, profile.goal);
+  const rules = rulesFor(profile.level);
+  const benchReps = repsFor('Barbell Bench Press', profile.level);
+  const daysAdvice =
+    profile.days < rules.days_per_week_min || profile.days > rules.days_per_week_max
+      ? ` Research suggests ${rules.days_per_week_min}-${rules.days_per_week_max} days a week at your level.`
+      : '';
   const splits = PLAN_BY_DAYS[profile.days];
   const planPop = usePop(`${kg}-${profile.days}-${nSets}-${profile.goal}`);
   const weightKg = parseFloat(profile.weight);
@@ -67,16 +87,7 @@ export function Profile({
       <Header kicker="Your account" title="Profile" active={active} />
 
       <Reveal active={active} delay={60} style={styles.profileCard}>
-        <Avatar letter={profile.name.charAt(0).toUpperCase() || 'R'} size={62} ring />
-        <View style={{ marginLeft: 16, flex: 1 }}>
-          <Text style={styles.profileName} numberOfLines={1}>
-            {profile.name}
-          </Text>
-          <Text style={styles.profileSub}>
-            {profile.level} lifter · {profile.goal}
-          </Text>
-          <Text style={styles.profileSub2}>Training for {profile.experience}</Text>
-        </View>
+        <ProfileCard profile={profile} photo={photo} onChange={onChange} onPhoto={onPhoto} />
       </Reveal>
 
       <Reveal active={active} delay={110} style={styles.strip}>
@@ -130,6 +141,11 @@ export function Profile({
             unit="yrs"
           />
         </View>
+        {!!profile.age && parseInt(profile.age, 10) < MIN_AGE && (
+          <Text style={[styles.hint, { textAlign: 'left' }]}>
+            The app is for people aged {MIN_AGE} or older.
+          </Text>
+        )}
         {bmi !== null && <Text style={styles.bmi}>BMI {bmi.toFixed(1)}</Text>}
       </Reveal>
 
@@ -140,6 +156,17 @@ export function Profile({
           value={profile.level}
           onChange={(v) => changePlan('level', v, 'your level')}
         />
+        <Text style={[styles.fieldQuestion, { marginTop: 14 }]}>
+          How heavy do you want to train?
+        </Text>
+        <Segmented
+          options={LOADS}
+          value={profile.load || 'Full'}
+          onChange={(v) => changePlan('load', v, 'your weights')}
+        />
+        <Text style={[styles.hint, { textAlign: 'left' }]}>
+          Light is 30% under the normal weight for your level, Medium is 15% under.
+        </Text>
       </Reveal>
 
       <Reveal active={active} delay={260} style={styles.card}>
@@ -182,11 +209,12 @@ export function Profile({
         <Animated.View style={[styles.ai, { transform: [{ scale: planPop }] }]}>
           <Text style={styles.aiLabel}>AI PLAN READY</Text>
           <Text style={styles.aiTitle}>
-            Based on your profile: start Bench Press at {kg} kg × 8.
+            Based on your profile: start Bench Press at {kg} kg × {benchReps}.
           </Text>
           <Text style={styles.aiSub}>
-            {profile.days} days a week → {PLAN_NAME[profile.days]} split. {profile.experience} of
-            training → {nSets} sets per exercise.
+            {profile.days} days a week → {PLAN_NAME[profile.days]} split. {profile.level} level →{' '}
+            {nSets} sets per exercise, {rules.weekly_sets_min}-{rules.weekly_sets_max} sets per
+            muscle each week.{daysAdvice}
           </Text>
           <View style={styles.planRow}>
             {splits.map((sp, i) => (
@@ -256,75 +284,21 @@ export function Profile({
         </Text>
       </Reveal>
 
-      <Reveal active={active} delay={450} style={styles.card}>
-        <Text style={styles.cardLabel}>ACCOUNT</Text>
-        <Text style={styles.fieldQuestion}>
-          {account.name || 'Guest'}
-          {account.email && account.email !== 'guest' ? ` · ${account.email}` : ''}
-        </Text>
-        <Text style={[styles.hint, { textAlign: 'left', marginTop: 4 }]}>
-          {sync === 'synced'
-            ? 'Saved to the server.'
-            : sync === 'offline'
-              ? 'Server not reachable. Saved on this device, will sync next time.'
-              : 'Saved on this device.'}
-        </Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 14 }}>
-          <View
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: 5,
-              backgroundColor: serverUp ? colors.lime : '#f87171',
-              marginRight: 8,
-            }}
-          />
-          <Text style={styles.fieldQuestion}>
-            {serverUp ? 'Online · AI coach active' : 'Offline mode'}
-          </Text>
-        </View>
-        <Text style={[styles.hint, { textAlign: 'left', marginTop: 4 }]}>
-          {serverUp
-            ? 'Your data is saved to your account and the AI coach (trained on real lifters) gives the weight advice.'
-            : 'No internet or server connection. Your workouts are saved on this device and the simple rule gives the advice. It reconnects by itself.'}
-        </Text>
-        {/* a released app talks to one fixed server: the address cannot be changed there */}
-        {__DEV__ && !serverUp && (
-          <>
-            <PressableScale
-              onPress={() => setAdv((x) => !x)}
-              style={[styles.buttonGhost, { marginTop: 10, paddingVertical: 8 }]}
-            >
-              <Text style={styles.buttonGhostText}>
-                {adv ? 'Hide' : 'Fix the connection (developer)'}
-              </Text>
-            </PressableScale>
-            {adv && (
-              <>
-                <Text style={[styles.hint, { textAlign: 'left', marginTop: 10 }]}>
-                  {
-                    "Backend address. It is found automatically; change it only if a phone cannot connect (use the PC's Wi-Fi IP, e.g. http://192.168.1.20:8000). Leave it empty to go back to automatic."
-                  }
-                </Text>
-                <TextInput
-                  style={styles.onboardingInput}
-                  value={url}
-                  onChangeText={setUrl}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  placeholder={DEFAULT_API}
-                  placeholderTextColor="#3a4560"
-                />
-                <PressableScale
-                  onPress={() => onApiUrl(url)}
-                  style={[styles.buttonPrimary, { marginTop: 10, paddingVertical: 12 }]}
-                >
-                  <Text style={styles.buttonPrimaryText}>Test connection</Text>
-                </PressableScale>
-              </>
-            )}
-          </>
-        )}
+      {owner && (
+        <Reveal active={active} delay={445}>
+          <OwnerCard active={active} token={account.token} />
+        </Reveal>
+      )}
+
+      <Reveal active={active} delay={450}>
+        <AccountCard
+          account={account}
+          sync={sync}
+          serverUp={serverUp}
+          apiUrl={apiUrl}
+          onApiUrl={onApiUrl}
+        />
+        <DataCard hasAccount={!!account.token} onDownload={onDownload} onWithdraw={onWithdraw} />
       </Reveal>
 
       <Reveal active={active} delay={460}>

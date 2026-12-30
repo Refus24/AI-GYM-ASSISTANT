@@ -12,7 +12,7 @@ import { styles } from '../styles';
 import { colors } from '../theme';
 import { fmtInt, kgText } from '../utils/format';
 
-export function Progress({ active, weeks, todayIdx, streak, letter, onAvatar }) {
+export function Progress({ active, weeks, todayIdx, streak, letter, photo, onAvatar }) {
   const curI = weeks.length - 1;
   const [selW, setSelW] = useState(curI);
   const [selD, setSelD] = useState(todayIdx);
@@ -51,6 +51,7 @@ export function Progress({ active, weeks, todayIdx, streak, letter, onAvatar }) 
         kicker={`${DAY_NAMES[todayIdx]} · Week ${weeks[curI].n}`}
         title="Progress"
         letter={letter}
+        photo={photo}
         onAvatar={onAvatar}
         active={active}
       />

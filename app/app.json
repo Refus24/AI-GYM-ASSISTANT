@@ -7,11 +7,44 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#090c13",
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "com.aigymassistant.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
-      "backgroundColor": "#090c13"
+      "package": "com.aigymassistant.app",
+      "versionCode": 1,
+      "backgroundColor": "#090c13",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#090d15"
+      },
+      "blockedPermissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
-    "plugins": ["expo-secure-store", "@clerk/expo"]
+    "plugins": [
+      "expo-secure-store",
+      "@clerk/expo",
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a picture for your profile.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "scheme": "aigymassistant",
+    "icon": "./assets/icon.png",
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
   }
 }

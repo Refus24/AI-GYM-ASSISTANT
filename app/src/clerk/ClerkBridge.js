@@ -1,77 +1,63 @@
-// Turns Clerk's hooks into one plain object ("adapter") that the login screen and the account hook use.
-// Renders nothing. Every method returns { error } or {} (and { needsCode: true } after sign-up).
-import { useEffect, useRef } from 'react';
-import { useAuth, useSignIn, useSignUp, useUser } from '@clerk/expo';
-
-const message = (error) =>
-  (error && (error.longMessage || error.message)) || 'Something went wrong. Try again.';
-const done = async (resource) => {
-  const { error } = await resource.finalize({ navigate: () => {} });
-  return error ? { error: message(error) } : {};
-};
+// Turns Clerk's hooks into one plain object ("adapter") that the screens and the account hook use,
+// so the rest of the app does not depend on Clerk. Renders nothing.
+import { useEffect, useRef, useState } from 'react';
+import { useAuth, useClerk, useSignIn, useSignUp, useUser } from '@clerk/expo';
+import { useSSO } from '@clerk/expo/experimental';
+import { emailLogin, message } from './emailLogin';
+import { finishGoogleLogin, googleLogin, returningFromGoogle } from './googleLogin';
 
 export function ClerkBridge({ onAdapter }) {
+  const clerk = useClerk();
   const { isLoaded, isSignedIn, getToken, signOut } = useAuth();
   const { user } = useUser();
   const { signIn } = useSignIn();
   const { signUp } = useSignUp();
+  const { startSSOFlow } = useSSO();
+  const [returning, setReturning] = useState(returningFromGoogle);
+  const [googleError, setGoogleError] = useState('');
+
+  // Clerk replaces these objects while a login is going on: always use the newest ones.
   const latest = useRef({});
   useEffect(() => {
-    latest.current = { signIn, signUp, user, getToken, signOut };
+    latest.current = { signIn, signUp, startSSOFlow, user, getToken, signOut };
   });
 
   useEffect(() => {
+    if (!isLoaded || !returning) return;
+    finishGoogleLogin(clerk).then((result) => {
+      setGoogleError(result.error || '');
+      setReturning(false);
+    });
+  }, [clerk, isLoaded, returning]);
+
+  const photo = user && user.hasImage ? user.imageUrl : '';
+  useEffect(() => {
     const now = () => latest.current;
+    const setPhoto = async (file) => {
+      try {
+        await now().user.setProfileImage({ file });
+        return {};
+      } catch (error) {
+        return { error: message(error) };
+      }
+    };
     onAdapter({
-      loaded: isLoaded,
+      loaded: isLoaded && !returning,
       signedIn: !!isSignedIn,
-      email: (user && user.primaryEmailAddress && user.primaryEmailAddress.emailAddress) || '',
-      name: (user && user.firstName) || '',
+      email: user?.primaryEmailAddress?.emailAddress || '',
+      name: user?.firstName || '',
+      photo,
+      googleError,
+      ...emailLogin(now),
+      google: () => googleLogin(now()),
       getToken: () => now().getToken(),
       signOut: () => now().signOut(),
       deleteUser: () => now().user.delete(),
-
-      async signIn(email, password) {
-        const si = now().signIn;
-        const { error } = await si.password({ emailAddress: email, password });
-        if (error) return { error: message(error) };
-        if (si.status === 'complete') return done(si);
-        return { error: 'More steps are needed for this account.' };
-      },
-      async signUp(email, password) {
-        const su = now().signUp;
-        let res = await su.password({ emailAddress: email, password });
-        if (res.error) return { error: message(res.error) };
-        res = await su.verifications.sendEmailCode();
-        if (res.error) return { error: message(res.error) };
-        return { needsCode: true };
-      },
-      async verifySignUp(code) {
-        const su = now().signUp;
-        const { error } = await su.verifications.verifyEmailCode({ code });
-        if (error) return { error: message(error) };
-        if (su.status === 'complete') return done(su);
-        return { error: 'The sign-up is not finished yet.' };
-      },
-      async sendReset(email) {
-        const si = now().signIn;
-        let res = await si.create({ identifier: email });
-        if (res.error) return { error: message(res.error) };
-        res = await si.resetPasswordEmailCode.sendCode();
-        return res.error ? { error: message(res.error) } : {};
-      },
-      async resetPassword(code, password) {
-        const si = now().signIn;
-        let res = await si.resetPasswordEmailCode.verifyCode({ code });
-        if (res.error) return { error: message(res.error) };
-        res = await si.resetPasswordEmailCode.submitPassword({ password });
-        if (res.error) return { error: message(res.error) };
-        if (si.status === 'complete') return done(si);
-        return { error: 'The password was changed. Please log in.' };
-      },
+      setPhoto, // a picture as text ("data:image/jpeg;base64,...")
+      removePhoto: () => setPhoto(null),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only what the screens read
-  }, [isLoaded, isSignedIn, user && user.id]);
+  }, [isLoaded, returning, isSignedIn, user?.id, photo, googleError]);
 
   return null;
 }
