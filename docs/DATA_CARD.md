@@ -42,10 +42,11 @@ ones visible. Exercise names differ between apps; equipment is read from the nam
 
 400 fictional lifters (beginner / intermediate / advanced) simulated for 12 weeks by `server/training/datasets/synthetic.py`
 with a fixed seed. Exercises and split templates come from `data/catalogue/`. 117,560 sessions → 107,187 examples.
-Not used by the app.
+Not used by the app. These counts are from the December run; the day plans have changed since, so a new run gives
+slightly different numbers.
 
 ## Catalogue data (`data/catalogue/`)
 
-`exercises.csv` (49 exercises: equipment, weight step, minimum weight, strength ratios per level, female factor,
-muscle, role), `foods.csv` (177 foods per 100 g with a typical serving; approximate values),
+`exercises.csv` (136 exercises: equipment, weight step, minimum weight, strength ratios per level, female factor,
+muscle, role), `foods.csv` (561 foods per 100 g with a typical serving; approximate values), `meal_foods.csv` (which foods fit which meal),
 `split_templates.csv` (weekly plans per level and days per week). Written for this project; the only copy.

@@ -69,7 +69,7 @@ answer, whether a safety rule stepped in, and the final weight.
 | Safety rule | It stops |
 |---|---|
 | G1 | adding weight after a missed set |
-| G2 | cutting weight after a session where everything was done as usual |
+| G2 | cutting weight after a session where every set was done at the usual reps or reached the target |
 | G3 | changing the weight when the model is less than 40 % sure |
 
 ## 6. Is the model good enough?

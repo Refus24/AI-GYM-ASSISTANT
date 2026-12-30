@@ -7,7 +7,8 @@ The app is **React Native (Expo)** in `app/`. The server and the AI are **Python
 | Command | What happens |
 |---|---|
 | `npm run setup` | First time only: installs everything |
-| `npm start` | Starts the server and the app, opens the browser. Ctrl+C stops both |
+| `npm run open` | Opens the app (same as double-clicking `START.bat`). Light: one program |
+| `npm start` | For changing code: server + app that reloads after every save. Ctrl+C stops both |
 | `npm run phone` | App for Expo Go on your phone (also run `npm run backend` in a second terminal) |
 | `npm test` | All tests |
 
@@ -32,6 +33,10 @@ The app is **React Native (Expo)** in `app/`. The server and the AI are **Python
 |---|---|
 | Colors, sizes | `app/src/theme.js`, `app/src/styles/` |
 | A page | `app/src/screens/` |
+| Login screen | `app/src/screens/AuthScreen.js`, `app/src/clerk/` |
+| Who is the owner, what the owner sees | `server/api/db.py` (`is_owner`, `totals`), `app/src/components/profile/OwnerCard.js` |
+| Training clock and its buzz | `app/src/hooks/useTimer.js`, `app/src/utils/buzz.js` |
+| Download, privacy and terms pages | `server/api/pages.py` |
 | Passwords, logins, rate limits | `server/api/security.py`, `server/api/db.py` |
 | Putting it online | `Dockerfile`, `deploy/README.md` |
 | Sign-in and saving | `app/src/hooks/useAccount.js` |

@@ -1,5 +1,38 @@
 # Changelog
 
+## Unreleased
+
+- Replace any exercise with another one, today and in every later plan; add or remove an exercise for today.
+  The picker warns when a choice is a poor fit (level, weekly sets, back-to-back days).
+- "How heavy do you want to start/train?": Light (-30 %), Medium (-15 %) or Full, whatever the level.
+- Catalogue: 136 exercises (was 49) and 561 foods (was 177). Portions in grams, and your own foods.
+- Reps are logged per set and sent to the AI. Feedback with the reasons appears under each finished exercise.
+- Without the AI, weight goes up only when every set beats the target by 1 rep (ACSM 2009).
+- Safety rule G2 also blocks a weight cut when every set reached the target reps (one rep fewer after adding weight is normal).
+- Fixed: the app crashed when changing the workout of a later day that was already planned.
+- Fixed: the AI's answer could land on the wrong exercise if the list changed while it was thinking.
+- The AI model and its results are unchanged. Training without the 1,008 noisy examples was tested and not adopted:
+  see "Label cleaning" in `docs/DATA_GUIDE.md`.
+- Login runs on Clerk: email and password with a code on new devices, Google login, password reset.
+- Owner account: a normal user with an extra card with totals. The server decides who it is.
+- Profile picture (from Google or your own) and name can be changed. Server details are gone from the Profile page.
+- Privacy: logging out removes your data from the device; online, `/api/health` only says "ok".
+- The app opens offline with the last user's data, and never starts from zero when the server does not answer.
+- The food window offers foods that fit the meal, in groups (eggs, soups, fruit ...); the rest is under "All foods".
+- 187 more places in the meal lists, and the sourced next-step rules in `data/catalogue/progression/` (reference only, not used yet).
+- 182 foods with a source number each: 126 from USDA (54 of them Asian) and 56 from the French Ciqual 2025 table (3 of them Asian). 29 exercises.
+  The meal lists have a fixed order, and baked beans and bean soup are out of them (they are still under "All foods").
+- Start weights now follow age and body weight as learned from 495,749 real first competitions (OpenPowerlifting);
+  results in `data/results/real/start_strength.txt`. The goal "Stay fit" plans one set less per exercise.
+- Privacy (GDPR): before health data goes to the server, the app asks for consent and for an age of 16 or older; the
+  server refuses to save without it. Profile > Your data: download everything, or stop saving and delete it.
+- The privacy page names who is responsible (`CONTROLLER_NAME`), the reasons, the rights and where the server is.
+  Render is set to Frankfurt.
+- The training clock keeps the right time when the app is closed; it vibrates every 30 minutes.
+- `START.bat`: a double click starts everything as one light program. Pages `/download`, `/privacy` and `/terms`.
+- Ready for hosting on Render and for an Android download file; steps in `deploy/README.md`.
+- Tests: 149 pytest and 91 Jest.
+
 ## 2.1.0 (December 2026)
 
 - A workout already logged is never overwritten when you go back to an earlier day.

@@ -9,6 +9,11 @@
 
 ## Run it: no typing needed
 
+**Easiest:** double-click `START.bat` in the project folder. The app opens at http://localhost:8000. The first start after
+a change takes about a minute longer. Close the black window to stop it.
+
+Or in VS Code:
+
 Menu **Terminal > Run Task...** then pick:
 
 | Task | What it does |
@@ -16,7 +21,7 @@ Menu **Terminal > Run Task...** then pick:
 | 1. Run the app (backend + app) | Starts the server (port 8000) and the app (port 8081). Open http://localhost:8081 in the browser. |
 | 2. Train the AI (shows the proof) | Trains the random forest from the raw data again (about 5 minutes). |
 | 2b. Show the data and how the AI answers | Prints the data per person, the labels, the model type and example answers (a few seconds). |
-| 3. Run all tests | 122 Python tests and 51 app tests. |
+| 3. Run all tests | 149 Python tests and 91 app tests. |
 
 Typing instead: open the terminal (**Terminal > New Terminal**) and type `npm start`, `npm run train` or `npm test`.
 

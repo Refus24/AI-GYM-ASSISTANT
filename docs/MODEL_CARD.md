@@ -51,7 +51,7 @@ Full outputs: `data/results/real/` (training log, results table, per-lifter tabl
 | Rule | What it does | Evidence |
 |---|---|---|
 | G1 | No increase after a missed set or a set below the rep range | unit and API tests |
-| G2 | No decrease after a complete session at the usual reps | unit and API tests |
+| G2 | No decrease after a complete session at the usual reps, or when every set reached the target | unit and API tests |
 | G3 | Hold when the top probability is under 0.40 | changes 11 % of answers; macro-F1 0.499 → 0.506, accuracy 0.511 → 0.528 |
 | Step | At most one equipment step, never more than 5 kg, never below the bar / machine minimum | unit tests |
 

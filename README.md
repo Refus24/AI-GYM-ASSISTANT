@@ -52,7 +52,7 @@ App (React Native / Expo) ──POST /api/recommend──► server (Python) ─
    weight, last weight change, estimated 1RM compared to recent sessions, …) plus the equipment type.
 3. The random forest gives probabilities for decrease / hold / increase.
 4. Safety rules in `server/coach/guards.py`: **G1** no increase after a missed set, **G2** no cut after a complete session
-   at the usual reps, **G3** keep the weight when the model is under 40 % sure; the weight moves one equipment step at most.
+   at the usual or target reps, **G3** keep the weight when the model is under 40 % sure; the weight moves one equipment step at most.
 5. The app shows the next weight and a sentence that quotes the user's last sessions.
    An optional language model (Groq) can reword that sentence but can never change the action or the weight.
 
@@ -80,8 +80,11 @@ The AI runs on your own computer. A single-file Windows build is prepared in `to
 git clone https://github.com/Refus24/AI-GYM-ASSISTANT.git
 cd AI-GYM-ASSISTANT
 npm run setup           # .venv + pinned Python packages + npm packages
-npm start               # backend on :8000 and the app on :8081
+npm run open            # the app on http://localhost:8000
 ```
+
+On Windows a double click on **`START.bat`** does all of this. To change the code use `npm start`: the app then reloads
+after every save (http://localhost:8081).
 
 `npm run setup`, `start`, `backend`, `app`, `phone`, `build`, `test`, `lint` and `train` do the same as the
 `python run.py` commands below. Where to find each part of the code: [`docs/CODE_GUIDE.md`](docs/CODE_GUIDE.md).
@@ -90,7 +93,7 @@ npm start               # backend on :8000 and the app on :8081
 |---|---|
 | `python run.py backend` | Backend only. Check http://localhost:8000/api/health |
 | `python run.py phone` | App for **Expo Go** on a phone on the same Wi-Fi. Add `--tunnel` if the phone cannot reach the PC (university Wi-Fi often blocks it). Install the latest Expo Go (SDK 58). |
-| `python run.py test` | 121 Python tests (pytest) and 51 app tests (Jest) |
+| `python run.py test` | 149 Python tests (pytest) and 91 app tests (Jest) |
 | `python run.py lint` | ruff + mypy (Python), ESLint (app) |
 | `python run.py show` | Show the data, the labels, the model and how it answers |
 | `python run.py train` | Rebuild the examples from the raw logs and retrain the model (about 3 minutes) |
@@ -112,7 +115,7 @@ app/                 what the user sees: mobile + web app (React Native, Expo)
   src/hooks/           state and actions: account, workout plan, meals, server, coach
   src/domain/          workout plans, calendar, statistics, coach request, banner text
   src/services/        server client and storage on the device
-  src/clerk/           optional Clerk login (only used when a key is set)
+  src/clerk/           login with Clerk (used when a key is set)
 server/              everything in Python
   api/                 the web server: addresses, security, accounts, the live AI answer
   coach/               the AI's core: features, safety rules, model (used by api and training)
@@ -128,7 +131,7 @@ deploy/              putting it online (with Dockerfile and render.yaml in the r
 tools/               desktop build, database backup, npm helper
 ```
 
-Optional login with Clerk (sign-up, email code, password reset): [`docs/CLERK_SETUP.md`](docs/CLERK_SETUP.md). Public demo link from your own PC: `npm run share`.
+Login with Clerk (email, Google, password reset, owner account): [`docs/CLERK_SETUP.md`](docs/CLERK_SETUP.md). Public demo link from your own PC: `npm run share`.
 
 ## Security and hosting
 
