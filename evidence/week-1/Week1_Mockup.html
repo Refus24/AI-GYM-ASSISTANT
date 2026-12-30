@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>3 AI Apps · Interface Preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090d;--scr:#0b0f15;--card:#141a23;--card2:#10151c;--line:#222b37;--tx:#f3f6fa;--mut:#8b97a6;--ac:#a3e635;--on:#0a0d12;--glow:rgba(163,230,53,.15);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e9edf2;--scr:#f6f8fb;--card:#fff;--card2:#eef2f6;--line:#d9e0e8;--tx:#10151c;--mut:#5d6a7a}}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;background-image:radial-gradient(800px 380px at 50% -10%,var(--glow),transparent 65%);transition:background .4s}
+body[data-app=nut]{--ac:#38bdf8;--glow:rgba(56,189,248,.16)}
+body[data-app=stu]{--ac:#f59e0b;--glow:rgba(245,158,11,.16)}
+.top{max-width:1000px;margin:0 auto;padding:28px 20px 10px;text-align:center}
+.top h1{font-size:26px;font-weight:800;letter-spacing:-.6px}.top p{color:var(--mut);font-size:14px;margin:6px 0 18px}
+.seg{display:inline-flex;gap:4px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:99px;flex-wrap:wrap;justify-content:center}
+.seg button{border:0;background:none;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;padding:10px 18px;border-radius:99px;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--on)}
+.stage{display:flex;justify-content:center;gap:48px;align-items:center;padding:24px 20px 60px;flex-wrap:wrap}
+.info{max-width:300px}.info h2{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}.info h2 span{color:var(--ac)}
+.info p{color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:14px}
+.info li{list-style:none;font-size:13.5px;margin:8px 0;display:flex;gap:10px;align-items:center}.info li:before{content:"";width:8px;height:8px;border-radius:3px;background:var(--ac);flex:none}
+.phone{width:372px;height:760px;border-radius:46px;background:#000;padding:11px;border:1px solid #2a3340;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 70px var(--glow);position:relative;max-width:100%}
+.phone:before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#000;border-radius:99px;z-index:3}
+.scr{width:100%;height:100%;border-radius:36px;background:var(--scr);overflow:hidden;position:relative}
+.pg{display:none;height:100%;overflow-y:auto;padding:54px 18px 96px;scrollbar-width:none}.pg::-webkit-scrollbar{display:none}.pg.on{display:block}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hd small{color:var(--mut);font-size:12px}.hd h3{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,var(--ac));display:grid;place-items:center;font-weight:800;color:#0a0d12}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;font-weight:700;font-size:15px}.sec span{font-size:12px;color:var(--ac);font-weight:600}
+.mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px}.mini small{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.mini b{display:block;font-size:17px;margin-top:3px}
+.row{display:grid;grid-template-columns:28px 1fr 1fr 34px;gap:7px;align-items:center;margin-bottom:7px}
+.n{width:28px;height:28px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--mut)}
+.in{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center;font-weight:700;font-size:14px}
+.ck{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:transparent;font-weight:800;cursor:pointer}.ck.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.ai{display:flex;gap:10px;align-items:flex-start;border-radius:13px;padding:11px 12px;background:var(--glow);border:1px solid var(--ac);margin-top:10px}
+.ai i{width:28px;height:28px;border-radius:8px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
+.ai b{font-size:13px;display:block}.ai p{font-size:11.5px;color:var(--mut);line-height:1.45;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:6px}.bars div{flex:1;border-radius:7px 7px 3px 3px;background:var(--card2);position:relative}.bars div.h{background:var(--ac)}
+.lab{display:flex;gap:8px;font-size:10px;color:var(--mut);margin-top:6px}.lab span{flex:1;text-align:center}
+.ring{display:flex;gap:16px;align-items:center}.ringw{position:relative;width:128px;height:128px;flex:none}.ringw svg{transform:rotate(-90deg)}
+.ringw div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ringw b{font-size:24px;letter-spacing:-.5px}.ringw small{font-size:10px;color:var(--mut)}
+.mac{flex:1}.mac div{margin-bottom:10px}.mac p{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-bottom:4px}.mac p b{color:var(--tx)}
+.tr{height:6px;background:var(--card2);border-radius:9px;overflow:hidden}.tr i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.meal{display:flex;gap:12px;align-items:center;cursor:pointer}.meal .e{width:44px;height:44px;border-radius:13px;background:var(--card2);display:grid;place-items:center;font-size:21px;flex:none}
+.meal div.t{flex:1}.meal b{font-size:14px;display:block}.meal small{color:var(--mut);font-size:11px}.meal .k{font-weight:700;font-size:13px;text-align:right}
+.meal.dn{opacity:.55}.meal .ck{flex:none}
+.chips{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}.chip{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font:600 12px Inter,system-ui,sans-serif;color:var(--mut);cursor:pointer}.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.res{display:flex;gap:12px;align-items:center;margin-bottom:10px}.res .m{width:50px;height:50px;border-radius:14px;background:var(--glow);border:1px solid var(--ac);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--ac);flex:none}
+.res b{font-size:13.5px;display:block;margin-bottom:2px}.res small{font-size:11px;color:var(--mut);display:block;line-height:1.4}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--ac);margin-right:6px}
+.srch{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mut);font-size:13px;margin-bottom:12px}
+.nav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-around;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px}
+.nav span{font-size:11px;font-weight:600;color:var(--mut);padding:9px 12px;border-radius:16px}.nav span.on{background:var(--ac);color:var(--on)}
+</style></head><body data-app="gym">
+<div class="top"><h1>3 AI Apps · Interface Preview</h1><p>Tap around. The screens are interactive.</p>
+<div class="seg"><button class="on" data-a="gym">🏋️ AI Gym Assistant</button><button data-a="nut">🥗 AI Nutritionist</button><button data-a="stu">📚 Study Recommender</button></div></div>
+<div class="stage">
+<div class="info" id="info"></div>
+<div class="phone"><div class="scr">
+
+<div class="pg on" id="gym">
+<div class="hd"><div><small>Thursday · Push Day</small><h3>Let's build 💪</h3></div><div class="av">R</div></div>
+<div class="mini"><div><small>Volume</small><b>12.4k kg</b></div><div><small>Streak</small><b>9 days</b></div><div><small>PRs</small><b>4</b></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b style="font-size:15px">Barbell Bench Press</b><small style="color:var(--mut);font-size:11px">Last: 80 kg × 8/8/8</small></div>
+<div class="row" style="font-size:10px;color:var(--mut);text-transform:uppercase"><span>Set</span><span style="text-align:center">Kg</span><span style="text-align:center">Reps</span><span></span></div>
+<div id="sets"></div>
+<div class="ai" id="gai"></div></div>
+<div class="sec">Bench progress <span>6 weeks</span></div>
+<div class="card"><div class="bars"><div style="height:40%"></div><div style="height:52%"></div><div style="height:64%"></div><div style="height:76%"></div><div style="height:88%"></div><div class="h" style="height:100%"></div></div><div class="lab"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span></div></div>
+<div class="nav"><span class="on">Workout</span><span>Progress</span><span>Coach</span><span>Profile</span></div></div>
+
+<div class="pg" id="nut">
+<div class="hd"><div><small>Today · Bulking goal</small><h3>Fuel up 🥗</h3></div><div class="av">R</div></div>
+<div class="card ring"><div class="ringw"><svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--card2)" stroke-width="12"/><circle id="rg" cx="64" cy="64" r="54" fill="none" stroke="var(--ac)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" style="transition:stroke-dashoffset .5s"/></svg><div><b id="kc">0</b><small>of 2,600 kcal</small></div></div>
+<div class="mac" id="mac"></div></div>
+<div class="sec">Meals <span>Tap to log</span></div>
+<div id="meals"></div>
+<div class="ai"><i>✦</i><div><b>AI tip</b><p id="ntip"></p></div></div>
+<div class="nav"><span class="on">Today</span><span>Plan</span><span>Coach</span><span>Profile</span></div></div>
+
+<div class="pg" id="stu">
+<div class="hd"><div><small>Goal · Intro to AI exam</small><h3>Study smart 📚</h3></div><div class="av">R</div></div>
+<div class="srch">🔍 Neural networks basics…</div>
+<div class="chips" id="tm"></div>
+<div class="chips" id="fm"></div>
+<div class="sec">Top picks for you <span id="cnt"></span></div>
+<div id="rs"></div>
+<div class="card"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><b>Exam readiness</b><span style="color:var(--ac);font-weight:700">64%</span></div><div class="tr"><i style="width:64%"></i></div></div>
+<div class="nav"><span class="on">For you</span><span>Library</span><span>Progress</span><span>Profile</span></div></div>
+
+</div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const INFO={gym:["AI Gym <span>Assistant</span>","Log sets, then get an explainable suggestion: keep the weight or add a small increase.",["Track sets, reps and weights","Rule-based progression baseline","Progress charts over time"]],
+nut:["AI <span>Nutritionist</span>","Daily calories and macros from your goal, with meal suggestions and a short AI tip.",["Calorie ring and macro bars","Tap meals to log them","Pairs with your workouts"]],
+stu:["Study <span>Resource Recommender</span>","Ranked study resources matched to your level, time and preferred format, each with a reason.",["Match score for every pick","Filter by time and format","Exam readiness tracker"]]};
+function info(a){const i=INFO[a];$('info').innerHTML=`<h2>${i[0]}</h2><p>${i[1]}</p><ul>${i[2].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));document.body.dataset.app=b.dataset.a;document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id===b.dataset.a));info(b.dataset.a)});
+info('gym');
+/* gym */
+const sets=[{w:80,r:8,d:1},{w:80,r:8,d:1},{w:80,r:7,d:0}];
+function gym(){$('sets').innerHTML=sets.map((s,i)=>`<div class="row"><div class="n">${i+1}</div><div class="in">${s.w}</div><div class="in" data-r="${i}" style="cursor:pointer">${s.r}</div><button class="ck ${s.d?'on':''}" data-d="${i}">✓</button></div>`).join('');
+ const ok=sets.every(s=>s.r>=8);$('gai').innerHTML=ok?`<i>↑</i><div><b>AI suggests: increase to 82.5 kg</b><p>All sets hit 8 reps two sessions in a row. Try +2.5 kg next time.</p></div>`:`<i>=</i><div><b>AI suggests: maintain 80 kg</b><p>A set is under 8 reps. Keep the weight until every set hits the target. Tap a rep count to change it.</p></div>`}
+$('sets').onclick=e=>{const t=e.target;if(t.dataset.d!==undefined){sets[t.dataset.d].d^=1}else if(t.dataset.r!==undefined){const s=sets[t.dataset.r];s.r=s.r>=10?6:s.r+1}gym()};gym();
+/* nutrition */
+const meals=[["🍳","Oats & eggs","Breakfast",520,32,58,14,1],["🍚","Chicken rice bowl","Lunch",680,52,75,16,1],["🥛","Greek yogurt","Snack",220,22,14,6,0],["🐟","Salmon & potatoes","Dinner",640,45,48,26,0]].map(m=>({e:m[0],n:m[1],t:m[2],k:m[3],p:m[4],c:m[5],f:m[6],d:m[7]}));
+const G={k:2600,p:180,c:300,f:80};
+function nut(){const s=k=>meals.filter(m=>m.d).reduce((a,m)=>a+m[k],0),K=s('k'),P=s('p'),Cc=s('c'),F=s('f');
+ $('kc').textContent=K.toLocaleString();$('rg').style.strokeDashoffset=339.3*(1-Math.min(K/G.k,1));
+ $('mac').innerHTML=[["Protein",P,G.p],["Carbs",Cc,G.c],["Fat",F,G.f]].map(x=>`<div><p><span>${x[0]}</span><b>${x[1]} / ${x[2]} g</b></p><div class="tr"><i style="width:${Math.min(x[1]/x[2]*100,100)}%"></i></div></div>`).join('');
+ $('meals').innerHTML=meals.map((m,i)=>`<div class="card meal ${m.d?'dn':''}" data-m="${i}"><div class="e">${m.e}</div><div class="t"><b>${m.n}</b><small>${m.t} · P${m.p} C${m.c} F${m.f}</small></div><div class="k">${m.k}<br><small style="color:var(--mut);font-weight:500">kcal</small></div><button class="ck ${m.d?'on':''}" data-m="${i}">✓</button></div>`).join('');
+ $('ntip').textContent=P<G.p*0.7?`You are ${G.p-P} g short on protein. Add a high-protein snack to support recovery.`:'Protein is on track. Keep your remaining carbs for your pre-workout meal.'}
+$('meals').onclick=e=>{const c=e.target.closest('[data-m]');if(c){meals[c.dataset.m].d^=1;nut()}};nut();
+/* study */
+const R=[["Neural Networks, Explained","Video",18,96,"Matches your level and your free time"],["Intro to ML Pipelines","Article",12,91,"Covers the next topic in your syllabus"],["Practice: Classification Quiz","Practice",25,87,"Tests what you just studied"],["Python for Data: Cheat Sheet","Article",8,82,"Quick refresher before practice"],["Backprop in 10 Minutes","Video",10,79,"Short and visual, fits a small gap"]];
+let tf=30,ff="All";
+function stu(){$('tm').innerHTML=[15,30,60].map(t=>`<div class="chip ${t==tf?'on':''}" data-t="${t}">⏱ ${t} min</div>`).join('');
+ $('fm').innerHTML=["All","Video","Article","Practice"].map(f=>`<div class="chip ${f==ff?'on':''}" data-f="${f}">${f}</div>`).join('');
+ const l=R.filter(r=>r[2]<=tf&&(ff=="All"||r[1]==ff));$('cnt').textContent=l.length+" found";
+ $('rs').innerHTML=l.length?l.map(r=>`<div class="card res"><div class="m">${r[3]}%</div><div><b>${r[0]}</b><small><span class="pill">${r[1]}</span>${r[2]} min</small><small>${r[4]}</small></div></div>`).join(''):`<div class="card"><small style="color:var(--mut)">Nothing fits. Try more time or another format.</small></div>`}
+$('stu').addEventListener('click',e=>{const t=e.target;if(t.dataset.t){tf=+t.dataset.t;stu()}if(t.dataset.f){ff=t.dataset.f;stu()}});stu();
+</script></body></html>

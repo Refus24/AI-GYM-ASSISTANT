@@ -42,3 +42,7 @@ Thumbs.db
 .claude/
 CLAUDE.md
 graphify-out/
+
+# The files behind the weekly reports
+!evidence/**/*.zip
+!evidence/**/*.mp4
