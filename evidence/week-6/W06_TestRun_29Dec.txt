@@ -1,0 +1,205 @@
+AI Gym Assistant - test run, 29 December 2026 (clean copy of the project)
+
+$ python -m pytest -v
+tests/test_api.py::test_health PASSED                                    [  0%]
+tests/test_api.py::test_root_shows_health PASSED                         [  1%]
+tests/test_api.py::test_real_data_model_is_loaded PASSED                 [  2%]
+tests/test_api.py::test_unknown_route_is_404 PASSED                      [  2%]
+tests/test_api.py::test_cors_allows_the_dev_app_only PASSED              [  3%]
+tests/test_api.py::test_rule_baseline_is_returned PASSED                 [  4%]
+tests/test_api.py::test_reads_the_whole_history PASSED                   [  4%]
+tests/test_api.py::test_same_session_different_history_different_advice PASSED [  5%]
+tests/test_api.py::test_reason_quotes_the_users_history PASSED           [  6%]
+tests/test_api.py::test_same_request_same_answer PASSED                  [  6%]
+tests/test_api.py::test_probabilities_sum_to_one PASSED                  [  7%]
+tests/test_api.py::test_g1_through_the_api PASSED                        [  8%]
+tests/test_api.py::test_g2_through_the_api PASSED                        [  8%]
+tests/test_api.py::test_one_step_at_most PASSED                          [  9%]
+tests/test_api.py::test_edge_cases_answer_safely[kw0-<lambda>] PASSED    [ 10%]
+tests/test_api.py::test_edge_cases_answer_safely[kw1-<lambda>] PASSED    [ 10%]
+tests/test_api.py::test_edge_cases_answer_safely[kw2-<lambda>] PASSED    [ 11%]
+tests/test_api.py::test_edge_cases_answer_safely[kw3-<lambda>] PASSED    [ 12%]
+tests/test_api.py::test_edge_cases_answer_safely[kw4-<lambda>] PASSED    [ 12%]
+tests/test_api.py::test_edge_cases_answer_safely[kw5-<lambda>] PASSED    [ 13%]
+tests/test_api.py::test_edge_cases_answer_safely[kw6-<lambda>] PASSED    [ 14%]
+tests/test_api.py::test_malformed_json_is_400[{not json] PASSED          [ 14%]
+tests/test_api.py::test_malformed_json_is_400[[]] PASSED                 [ 15%]
+tests/test_api.py::test_malformed_json_is_400[null] PASSED               [ 16%]
+tests/test_api.py::test_malformed_json_is_400["text"] PASSED             [ 16%]
+tests/test_api.py::test_wrong_types_are_400[kw0] PASSED                  [ 17%]
+tests/test_api.py::test_wrong_types_are_400[kw1] PASSED                  [ 18%]
+tests/test_api.py::test_wrong_types_are_400[kw2] PASSED                  [ 18%]
+tests/test_api.py::test_wrong_types_are_400[kw3] PASSED                  [ 19%]
+tests/test_api.py::test_food_search PASSED                               [ 20%]
+tests/test_api.py::test_exercise_catalogue PASSED                        [ 20%]
+tests/test_api.py::test_register_validation[body0] PASSED                [ 21%]
+tests/test_api.py::test_register_validation[body1] PASSED                [ 22%]
+tests/test_api.py::test_register_login_and_duplicates PASSED             [ 22%]
+tests/test_api.py::test_state_needs_login PASSED                         [ 23%]
+tests/test_api.py::test_new_account_has_no_state PASSED                  [ 24%]
+tests/test_api.py::test_offline_state_is_uploaded_and_read_back PASSED   [ 24%]
+tests/test_api.py::test_latest_upload_wins PASSED                        [ 25%]
+tests/test_api.py::test_state_is_private_to_each_user PASSED             [ 26%]
+tests/test_api.py::test_state_must_be_json_object PASSED                 [ 26%]
+tests/test_api.py::test_health_data_is_only_saved_with_consent PASSED    [ 27%]
+tests/test_api.py::test_both_boxes_must_be_ticked[ticked0] PASSED        [ 28%]
+tests/test_api.py::test_both_boxes_must_be_ticked[ticked1] PASSED        [ 28%]
+tests/test_api.py::test_both_boxes_must_be_ticked[ticked2] PASSED        [ 29%]
+tests/test_api.py::test_both_boxes_must_be_ticked[ticked3] PASSED        [ 30%]
+tests/test_api.py::test_withdrawing_consent_deletes_the_data_and_stops_saving PASSED [ 30%]
+tests/test_api.py::test_a_new_consent_text_asks_everybody_again PASSED   [ 31%]
+tests/test_api.py::test_a_user_can_download_only_their_own_data PASSED   [ 32%]
+tests/test_api.py::test_average_response_under_200_ms PASSED             [ 32%]
+tests/test_api.py::test_password_guessing_is_blocked PASSED              [ 33%]
+tests/test_api.py::test_logout_ends_the_token PASSED                     [ 34%]
+tests/test_api.py::test_delete_account_needs_the_password PASSED         [ 34%]
+tests/test_api.py::test_tokens_and_passwords_are_not_stored_readable PASSED [ 35%]
+tests/test_api.py::test_expired_token_is_refused PASSED                  [ 36%]
+tests/test_api.py::test_old_password_hashes_still_log_in_and_are_upgraded PASSED [ 36%]
+tests/test_api.py::test_too_large_request_is_refused PASSED              [ 37%]
+tests/test_api.py::test_impossible_numbers_are_400[{"weight_kg": NaN}] PASSED [ 38%]
+tests/test_api.py::test_impossible_numbers_are_400[{"weight_kg": 1e999}] PASSED [ 38%]
+tests/test_api.py::test_impossible_numbers_are_400[{"reps": [1e999]}] PASSED [ 39%]
+tests/test_api.py::test_security_headers PASSED                          [ 40%]
+tests/test_api.py::test_health_shows_no_file_paths PASSED                [ 40%]
+tests/test_api.py::test_serves_the_web_app_when_built PASSED             [ 41%]
+tests/test_catalogue.py::test_app_catalogue_is_up_to_date PASSED         [ 42%]
+tests/test_catalogue.py::test_program_rules_cover_every_level_and_are_in_order PASSED [ 42%]
+tests/test_catalogue.py::test_default_plans_stay_inside_the_weekly_set_limits PASSED [ 43%]
+tests/test_catalogue.py::test_exercise_rules_name_real_exercises PASSED  [ 44%]
+tests/test_catalogue.py::test_no_other_copies_of_the_catalogue PASSED    [ 44%]
+tests/test_catalogue.py::test_templates_only_use_known_exercises PASSED  [ 45%]
+tests/test_catalogue.py::test_meal_foods_exist_and_fit_the_meal PASSED   [ 46%]
+tests/test_catalogue.py::test_strength_table_is_complete_and_sensible PASSED [ 46%]
+tests/test_clerk.py::test_issuer_comes_from_the_publishable_key PASSED   [ 47%]
+tests/test_clerk.py::test_valid_token_gives_the_user_id PASSED           [ 48%]
+tests/test_clerk.py::test_expired_token_is_refused PASSED                [ 48%]
+tests/test_clerk.py::test_token_from_another_issuer_is_refused PASSED    [ 49%]
+tests/test_clerk.py::test_token_signed_with_another_key_is_refused PASSED [ 50%]
+tests/test_clerk.py::test_garbage_is_refused PASSED                      [ 51%]
+tests/test_clerk.py::test_clerk_user_is_created_once_and_can_be_deleted PASSED [ 51%]
+tests/test_clerk.py::test_own_login_tokens_still_work_when_clerk_is_on PASSED [ 52%]
+tests/test_clerk.py::test_the_owner_gets_totals_and_no_private_data PASSED [ 53%]
+tests/test_clerk.py::test_the_owner_is_also_a_normal_user PASSED         [ 53%]
+tests/test_clerk.py::test_everyone_else_is_refused PASSED                [ 54%]
+tests/test_clerk.py::test_the_own_login_never_makes_an_owner PASSED      [ 55%]
+tests/test_clerk.py::test_with_clerk_on_the_own_login_is_closed PASSED   [ 55%]
+tests/test_clerk.py::test_online_the_health_page_only_says_ok PASSED     [ 56%]
+tests/test_clerk.py::test_the_browser_may_load_clerk_but_nothing_else PASSED [ 57%]
+tests/test_clerk.py::test_download_page_links_only_to_a_safe_address PASSED [ 57%]
+tests/test_clerk.py::test_privacy_and_terms_pages_open PASSED            [ 58%]
+tests/test_features.py::test_every_feature_is_produced PASSED            [ 59%]
+tests/test_features.py::test_first_session_uses_neutral_defaults PASSED  [ 59%]
+tests/test_features.py::test_reads_reps_against_the_lifters_usual PASSED [ 60%]
+tests/test_features.py::test_weight_change_is_relative PASSED            [ 61%]
+tests/test_features.py::test_no_future_leakage PASSED                    [ 61%]
+tests/test_features.py::test_no_nan_or_inf PASSED                        [ 62%]
+tests/test_features.py::test_equipment_from_name[Barbell Bench Press-barbell] PASSED [ 63%]
+tests/test_features.py::test_equipment_from_name[Lat Pulldown (Cable)-cable] PASSED [ 63%]
+tests/test_features.py::test_equipment_from_name[Smith Machine Squat-machine] PASSED [ 64%]
+tests/test_features.py::test_equipment_from_name[Pull Up-bodyweight] PASSED [ 65%]
+tests/test_features.py::test_equipment_from_name[Yoga-other] PASSED      [ 65%]
+tests/test_features.py::test_label_tolerance_is_half_kg_or_one_percent[60-62.5-increase] PASSED [ 66%]
+tests/test_features.py::test_label_tolerance_is_half_kg_or_one_percent[60-60.4-hold] PASSED [ 67%]
+tests/test_features.py::test_label_tolerance_is_half_kg_or_one_percent[60-57.5-decrease] PASSED [ 67%]
+tests/test_features.py::test_label_tolerance_is_half_kg_or_one_percent[200-201.9-hold] PASSED [ 68%]
+tests/test_features.py::test_label_tolerance_is_half_kg_or_one_percent[200-202.5-increase] PASSED [ 69%]
+tests/test_features.py::test_epley_one_rep_max PASSED                    [ 69%]
+tests/test_guards.py::test_g1_never_increase_after_a_missed_set PASSED   [ 70%]
+tests/test_guards.py::test_g1_never_increase_after_a_set_below_range PASSED [ 71%]
+tests/test_guards.py::test_g2_never_cut_after_a_complete_session_at_usual_reps PASSED [ 71%]
+tests/test_guards.py::test_g2_never_cuts_when_every_set_reached_the_target PASSED [ 72%]
+tests/test_guards.py::test_g2_allows_a_cut_when_reps_fell PASSED         [ 73%]
+tests/test_guards.py::test_g3_unsure_keeps_the_weight[0.39-hold] PASSED  [ 73%]
+tests/test_guards.py::test_g3_unsure_keeps_the_weight[0.4-increase] PASSED [ 74%]
+tests/test_guards.py::test_g3_never_changes_hold PASSED                  [ 75%]
+tests/test_guards.py::test_confident_model_passes_through PASSED         [ 75%]
+tests/test_guards.py::test_empty_session_counts_as_not_done PASSED       [ 76%]
+tests/test_guards.py::test_next_weight_is_bounded[60-increase-2.5-0-62.5] PASSED [ 77%]
+tests/test_guards.py::test_next_weight_is_bounded[60-decrease-2.5-0-57.5] PASSED [ 77%]
+tests/test_guards.py::test_next_weight_is_bounded[60-hold-2.5-0-60] PASSED [ 78%]
+tests/test_guards.py::test_next_weight_is_bounded[60-increase-20-0-65.0] PASSED [ 79%]
+tests/test_guards.py::test_next_weight_is_bounded[0-hold-2.5-20-20] PASSED [ 79%]
+tests/test_guards.py::test_next_weight_is_bounded[-20-decrease-2.5-0-0] PASSED [ 80%]
+tests/test_guards.py::test_rule_baseline[reps0-increase] PASSED          [ 81%]
+tests/test_guards.py::test_rule_baseline[reps1-hold] PASSED              [ 81%]
+tests/test_guards.py::test_rule_baseline[reps2-decrease] PASSED          [ 82%]
+tests/test_guards.py::test_rule_baseline[reps3-hold] PASSED              [ 83%]
+tests/test_guards.py::test_hold_after_reaching_the_target_asks_for_one_more_rep PASSED [ 83%]
+tests/test_pipeline.py::test_session_keeps_top_weight_and_its_reps PASSED [ 84%]
+tests/test_pipeline.py::test_label_is_what_happened_next PASSED          [ 85%]
+tests/test_pipeline.py::test_long_breaks_are_not_coaching_decisions PASSED [ 85%]
+tests/test_pipeline.py::test_labelled_file_matches_the_labelling_rule PASSED [ 86%]
+tests/test_usda_import.py::test_sr_legacy_rows_keep_values_ids_and_servings PASSED [ 87%]
+tests/test_usda_import.py::test_foundation_wins_over_sr_legacy_and_missing_kcal_uses_atwater PASSED [ 87%]
+tests/test_usda_import.py::test_written_file_has_the_columns_the_catalogue_reads PASSED [ 88%]
+tests/test_validation.py::test_body_must_be_a_json_object[{not json] PASSED [ 89%]
+tests/test_validation.py::test_body_must_be_a_json_object[[]] PASSED     [ 89%]
+tests/test_validation.py::test_body_must_be_a_json_object[null] PASSED   [ 90%]
+tests/test_validation.py::test_body_must_be_a_json_object[\xff\xfe] PASSED [ 91%]
+tests/test_validation.py::test_empty_body_is_an_empty_object PASSED      [ 91%]
+tests/test_validation.py::test_recommend_rejects_wrong_types[body0] PASSED [ 92%]
+tests/test_validation.py::test_recommend_rejects_wrong_types[body1] PASSED [ 93%]
+tests/test_validation.py::test_recommend_rejects_wrong_types[body2] PASSED [ 93%]
+tests/test_validation.py::test_recommend_rejects_wrong_types[body3] PASSED [ 94%]
+tests/test_validation.py::test_recommend_rejects_wrong_types[body4] PASSED [ 95%]
+tests/test_validation.py::test_recommend_defaults PASSED                 [ 95%]
+tests/test_validation.py::test_broken_history_rows_are_skipped PASSED    [ 96%]
+tests/test_validation.py::test_history_is_sorted_and_limited PASSED      [ 97%]
+tests/test_validation.py::test_register_rules[body0] PASSED              [ 97%]
+tests/test_validation.py::test_register_rules[body1] PASSED              [ 98%]
+tests/test_validation.py::test_register_normalises_email PASSED          [ 99%]
+tests/test_validation.py::test_food_limit_must_be_a_number PASSED        [100%]
+============================= 149 passed in 7.19s ==============================
+
+$ npx jest --ci --verbose
+  console.warn
+    expo-notifications: Android Push notifications (remote notifications) functionality provided by expo-notifications was removed from Expo Go with the release of SDK 53. Use a development build instead of Expo Go. Learn more at https://docs.expo.dev/develop/development-builds/introduction/.
+
+      23 |
+      24 | // Loaded only when needed: Expo Go does not support every part of it.
+    > 25 | const notifications = () => require('expo-notifications');
+         |                             ^
+      26 |
+      27 | // Call this when the clock starts. `seconds` is what it shows, `until` is when it stops by itself.
+      28 | export async function planBuzzes(seconds, until) {
+
+      at warn (node_modules/expo-notifications/build/warnOfExpoGoPushUsage.ts:13:15)
+      at addPushTokenListener (node_modules/expo-notifications/build/TokenEmitter.ts:44:3)
+      at Object.<anonymous> (node_modules/expo-notifications/build/DevicePushTokenAutoRegistration.fx.ts:109:3)
+      at Object.require (node_modules/expo-notifications/build/getExpoPushTokenAsync.ts:5:1)
+      at Object.require (node_modules/expo-notifications/build/index.ts:16:1)
+      at require (src/utils/buzz.js:25:29)
+      at notifications (src/utils/buzz.js:71:11)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (src/utils/buzz.js:75:2)
+      at apply (src/utils/buzz.js:68:35)
+      at Object.stopAt [as set] (src/hooks/useTimer.js:31:17)
+      at set (src/hooks/useWorkoutPlan.js:26:34)
+      at Object.resetTimer [as start] (src/hooks/useWorkoutPlan.js:95:5)
+      at start (App.js:97:10)
+      at Object.onDone [as onPress] (src/screens/OnboardingScreen.js:96:19)
+      at onPress (__tests__/app.test.js:22:13)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at __tests__/app.test.js:21:12
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/app.test.js:16:21)
+      at Object.press (__tests__/app.test.js:58:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 15 passed, 15 total
+Tests:       91 passed, 91 total
+Snapshots:   0 total
+Time:        11.71 s
+Ran all test suites.
