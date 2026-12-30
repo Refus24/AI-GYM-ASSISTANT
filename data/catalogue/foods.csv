@@ -4,7 +4,7 @@ food,category,kcal_per_100g,protein_g,carbs_g,fat_g,typical_serving_g,kcal_check
 "White beans, cooked",legumes,140,8.2,25.1,0.6,150,1.0,approximate; verify in USDA FoodData Central
 "Pinto beans, cooked",legumes,143,9.0,26.2,0.7,150,2.9,approximate; verify in USDA FoodData Central
 "Baked beans, canned in tomato sauce",legumes,92,4.8,17.0,0.5,200,0.3,approximate; verify in USDA FoodData Central
-"Tavce gravce (Macedonian baked beans), approx.",legumes,130,6.0,16.0,4.5,250,1.2,approximate; verify in USDA FoodData Central
+"Tavce gravce (Macedonian baked beans), approx.",balkan,130,6.0,16.0,4.5,250,1.2,approximate; verify in USDA FoodData Central
 "Chickpeas, cooked",legumes,164,8.9,27.4,2.6,150,2.8,approximate; verify in USDA FoodData Central
 "Lentils, cooked",legumes,116,9.0,20.1,0.4,150,3.4,approximate; verify in USDA FoodData Central
 "Green peas, cooked",legumes,81,5.4,14.5,0.4,100,2.7,approximate; verify in USDA FoodData Central
@@ -17,7 +17,6 @@ Hummus,legumes,166,7.9,14.3,9.6,50,5.5,approximate; verify in USDA FoodData Cent
 "Ground beef 90% lean, cooked",meat,217,26.0,0.0,11.8,150,3.1,approximate; verify in USDA FoodData Central
 "Beef sirloin steak, cooked",meat,183,27.0,0.0,7.6,150,3.6,approximate; verify in USDA FoodData Central
 "Pork loin, cooked",meat,195,27.0,0.0,9.0,150,3.1,approximate; verify in USDA FoodData Central
-"Cevapi, grilled (approx.)",meat,230,17.0,2.0,17.0,150,0.4,approximate; verify in USDA FoodData Central
 "Salmon, cooked",fish,206,22.1,0.0,12.4,150,2.9,approximate; verify in USDA FoodData Central
 "Tuna, canned in water",fish,116,25.5,0.0,0.8,100,5.9,approximate; verify in USDA FoodData Central
 "Cod, cooked",fish,105,22.8,0.0,0.9,150,5.4,approximate; verify in USDA FoodData Central
@@ -36,7 +35,7 @@ White brined cheese (sirenje / feta),dairy_eggs,264,14.2,4.1,21.3,50,0.3,approxi
 Mozzarella,dairy_eggs,280,28.0,3.1,17.1,50,0.6,approximate; verify in USDA FoodData Central
 Cheddar,dairy_eggs,403,25.0,1.3,33.0,30,0.2,approximate; verify in USDA FoodData Central
 Whey protein powder,supplement,400,80.0,8.0,6.0,30,1.5,approximate; verify in USDA FoodData Central
-Protein bar (typical),supplement,368,30.0,35.0,12.0,60,0.0,approximate; verify in USDA FoodData Central
+Protein bar,supplement,368,30.0,35.0,12.0,60,0.0,approximate; verify in USDA FoodData Central
 "White rice, cooked",grains,130,2.7,28.2,0.3,180,2.8,approximate; verify in USDA FoodData Central
 "Brown rice, cooked",grains,123,2.7,25.6,1.0,180,0.7,approximate; verify in USDA FoodData Central
 "Pasta, cooked",grains,158,5.8,30.9,0.9,200,2.0,approximate; verify in USDA FoodData Central
@@ -67,10 +66,6 @@ Cabbage,vegetables,25,1.3,5.8,0.1,100,17.2,approximate; verify in USDA FoodData 
 "Green beans, cooked",vegetables,35,1.9,7.9,0.3,100,19.7,approximate; verify in USDA FoodData Central
 Mushrooms,vegetables,22,3.1,3.3,0.3,100,28.6,approximate; verify in USDA FoodData Central
 Sauerkraut,vegetables,19,0.9,4.3,0.1,50,14.2,approximate; verify in USDA FoodData Central
-"Ajvar (roasted pepper spread), approx.",vegetables,100,1.5,9.0,6.5,30,0.5,approximate; verify in USDA FoodData Central
-"Shopska salad, approx.",vegetables,90,3.0,5.0,6.5,200,0.6,approximate; verify in USDA FoodData Central
-"Turli tava (baked vegetables), approx.",vegetables,70,1.5,7.0,4.0,250,0.0,approximate; verify in USDA FoodData Central
-"Sarma (cabbage roll with meat and rice), approx.",vegetables,122,7.0,10.0,6.0,200,0.0,approximate; verify in USDA FoodData Central
 Banana,fruit,89,1.1,22.8,0.3,120,10.4,approximate; verify in USDA FoodData Central
 Apple,fruit,52,0.3,13.8,0.2,180,11.9,approximate; verify in USDA FoodData Central
 Orange,fruit,47,0.9,11.8,0.1,150,10.0,approximate; verify in USDA FoodData Central
@@ -106,7 +101,7 @@ Sugar,sweets,387,0.0,100.0,0.0,10,3.4,approximate; verify in USDA FoodData Centr
 Orange juice,drinks,45,0.7,10.4,0.2,250,2.7,approximate; verify in USDA FoodData Central
 Cola,drinks,42,0.0,10.6,0.0,330,1.0,approximate; verify in USDA FoodData Central
 "Soy milk, unsweetened",drinks,33,2.9,1.7,1.6,250,0.6,approximate; verify in USDA FoodData Central
-"Burek with cheese, approx.",fast_food,284,9.0,26.0,16.0,200,0.0,approximate; verify in USDA FoodData Central
+"Burek with cheese, approx.",balkan,284,9.0,26.0,16.0,200,0.0,approximate; verify in USDA FoodData Central
 "Pizza, margherita",fast_food,266,11.0,33.0,10.0,150,0.0,approximate; verify in USDA FoodData Central
 French fries,fast_food,312,3.4,41.0,15.0,120,0.2,approximate; verify in USDA FoodData Central
 "Melon, cantaloupe",fruit,34,0.8,8.2,0.2,200,11.2,approximate; verify in USDA FoodData Central
@@ -120,7 +115,6 @@ Grapefruit,fruit,42,0.8,10.7,0.1,200,11.7,approximate; verify in USDA FoodData C
 Tangerine,fruit,53,0.8,13.3,0.3,90,11.5,approximate; verify in USDA FoodData Central
 Dried apricots,fruit,241,3.4,62.6,0.5,30,11.4,approximate; verify in USDA FoodData Central
 Banana chips,snacks,519,2.3,58.4,33.6,30,5.0,approximate; verify in USDA FoodData Central
-Protein bar,snacks,370,33.0,35.0,10.0,60,2.2,approximate; verify in USDA FoodData Central
 Granola bar,snacks,420,7.0,65.0,15.0,40,0.7,approximate; verify in USDA FoodData Central
 "Popcorn, air-popped",snacks,387,12.9,77.8,4.5,25,4.2,approximate; verify in USDA FoodData Central
 Salted pretzels,snacks,380,9.0,80.0,3.0,30,0.8,approximate; verify in USDA FoodData Central
@@ -134,31 +128,20 @@ Oat cookie,snacks,430,6.0,68.0,15.0,30,0.2,approximate; verify in USDA FoodData 
 Chocolate wafer,sweets,520,5.5,62.0,27.0,35,1.3,approximate; verify in USDA FoodData Central
 Milk chocolate,sweets,535,7.7,59.4,29.7,25,0.1,approximate; verify in USDA FoodData Central
 "Ice cream, vanilla",sweets,207,3.5,23.6,11.0,70,0.2,approximate; verify in USDA FoodData Central
-"Baklava, approx.",sweets,428,6.0,45.0,25.0,70,0.2,approximate; verify in USDA FoodData Central
 Jam,sweets,250,0.4,63.0,0.1,20,1.8,approximate; verify in USDA FoodData Central
 Nutella-type hazelnut spread,sweets,539,6.3,57.5,30.9,20,1.1,approximate; verify in USDA FoodData Central
-"Turkey breast, cooked",meat_fish,135,30.0,0.0,1.0,150,4.4,approximate; verify in USDA FoodData Central
-"Beef steak, grilled (approx.)",meat_fish,250,26.0,0.0,15.0,150,4.4,approximate; verify in USDA FoodData Central
-"Ground beef 10% fat, cooked",meat_fish,217,26.1,0.0,11.7,150,3.4,approximate; verify in USDA FoodData Central
-"Chicken thigh, cooked",meat_fish,209,26.0,0.0,10.9,150,3.3,approximate; verify in USDA FoodData Central
-Chicken sausage,meat_fish,170,14.0,3.0,11.0,100,1.8,approximate; verify in USDA FoodData Central
-"Ham, sliced",meat_fish,145,21.0,1.5,6.0,40,0.7,approximate; verify in USDA FoodData Central
-"Salmon, baked",meat_fish,206,22.1,0.0,12.4,150,2.9,approximate; verify in USDA FoodData Central
-"Trout, baked",meat_fish,168,23.8,0.0,7.2,150,4.8,approximate; verify in USDA FoodData Central
-Egg whites,dairy_eggs,52,10.9,0.7,0.2,100,7.3,approximate; verify in USDA FoodData Central
+Chicken sausage,meat,170,14.0,3.0,11.0,100,1.8,approximate; verify in USDA FoodData Central
+"Ham, sliced",meat,145,21.0,1.5,6.0,40,0.7,approximate; verify in USDA FoodData Central
 Ayran,dairy_eggs,40,2.0,3.0,2.0,250,5.0,approximate; verify in USDA FoodData Central
-Feta / white cheese,dairy_eggs,264,14.2,4.1,21.3,40,0.3,approximate; verify in USDA FoodData Central
-Kashkaval,dairy_eggs,330,24.0,2.0,25.0,30,0.3,approximate; verify in USDA FoodData Central
+Kashkaval (yellow cheese),dairy_eggs,330,24.0,2.0,25.0,30,0.3,approximate; verify in USDA FoodData Central
 Casein protein powder,supplement,370,78.0,9.0,3.0,30,1.4,approximate; verify in USDA FoodData Central
 Creatine monohydrate,supplement,0,0.0,0.0,0.0,5,0,approximate; verify in USDA FoodData Central
-Milk 2.8%,dairy_eggs,58,3.2,4.8,2.8,250,1.4,approximate; verify in USDA FoodData Central
+"Milk, 2.8% fat",dairy_eggs,58,3.2,4.8,2.8,250,1.4,approximate; verify in USDA FoodData Central
 "Pasta, whole wheat, cooked",grains,124,5.3,25.0,1.1,200,5.7,approximate; verify in USDA FoodData Central
 Corn tortilla,grains,218,5.7,44.6,2.9,40,4.3,approximate; verify in USDA FoodData Central
 "Corn, boiled",vegetables,96,3.4,21.0,1.5,150,15.7,approximate; verify in USDA FoodData Central
-Green peas,vegetables,81,5.4,14.5,0.4,100,2.7,approximate; verify in USDA FoodData Central
 "Eggplant, grilled",vegetables,35,0.8,8.7,0.2,150,13.7,approximate; verify in USDA FoodData Central
 Asparagus,vegetables,20,2.2,3.9,0.1,100,26.5,approximate; verify in USDA FoodData Central
-"Roasted red peppers / ajvar, approx.",vegetables,90,1.5,9.0,5.5,40,1.7,approximate; verify in USDA FoodData Central
 Sunflower seeds,nuts_fats,584,20.8,20.0,51.5,30,7.3,approximate; verify in USDA FoodData Central
 Pumpkin seeds,nuts_fats,559,30.2,10.7,49.1,30,8.3,approximate; verify in USDA FoodData Central
 Hazelnuts,nuts_fats,628,15.0,16.7,60.8,30,7.3,approximate; verify in USDA FoodData Central
@@ -174,5 +157,406 @@ Chocolate milk,drinks,83,3.4,10.4,3.4,250,3.4,approximate; verify in USDA FoodDa
 "Hamburger, approx.",fast_food,254,13.0,25.0,11.0,200,1.2,approximate; verify in USDA FoodData Central
 "Kebab in flatbread, approx.",fast_food,215,12.0,20.0,9.0,300,2.8,approximate; verify in USDA FoodData Central
 "Pita with meat and fries (gyros), approx.",fast_food,240,11.0,25.0,10.5,350,0.6,approximate; verify in USDA FoodData Central
-"Pastrmajlija, approx.",fast_food,270,14.0,24.0,13.0,250,0.4,approximate; verify in USDA FoodData Central
-"Sarma (cabbage rolls), approx.",fast_food,130,8.0,9.0,7.0,250,0.8,approximate; verify in USDA FoodData Central
+"Chicken breast, raw",meat,120,22.5,0.0,2.6,180,5.5,approximate; verify in USDA FoodData Central
+"Chicken drumstick, roasted, with skin",meat,216,27.0,0.0,11.2,120,3.3,approximate; verify in USDA FoodData Central
+"Chicken wings, roasted",meat,290,27.0,0.0,19.5,120,2.2,approximate; verify in USDA FoodData Central
+"Roast chicken, meat and skin",meat,239,27.3,0.0,13.6,150,3.1,approximate; verify in USDA FoodData Central
+"Ground turkey, cooked",meat,203,27.4,0.0,10.4,150,0.1,approximate; verify in USDA FoodData Central
+"Ground beef 80% lean, cooked",meat,254,25.9,0.0,16.6,150,0.4,approximate; verify in USDA FoodData Central
+"Beef ribeye steak, grilled",meat,288,24.0,0.0,21.0,200,1.0,approximate; verify in USDA FoodData Central
+"Beef chuck, braised (goulash meat)",meat,246,30.0,0.0,14.0,150,0.0,approximate; verify in USDA FoodData Central
+"Veal, roasted",meat,150,26.0,0.0,4.6,150,3.1,approximate; verify in USDA FoodData Central
+"Lamb leg, roasted",meat,251,25.6,0.0,16.5,150,0.0,approximate; verify in USDA FoodData Central
+"Pork chop, grilled",meat,226,26.0,0.0,13.5,150,0.2,approximate; verify in USDA FoodData Central
+"Pork tenderloin, roasted",meat,143,26.2,0.0,3.5,150,4.7,approximate; verify in USDA FoodData Central
+"Bacon, cooked",meat,532,37.0,1.4,42.0,20,0.1,approximate; verify in USDA FoodData Central
+Turkey ham slices,meat,104,17.0,3.0,2.5,50,1.4,approximate; verify in USDA FoodData Central
+"Pork sausage, cooked",meat,323,18.5,1.4,27.0,80,0.1,approximate; verify in USDA FoodData Central
+Salami,meat,378,22.6,1.2,31.0,30,1.0,approximate; verify in USDA FoodData Central
+"Sujuk (dry beef sausage), approx.",meat,456,22.0,2.0,40.0,40,0.0,home-style recipe estimate; values vary by recipe
+"Pljeskavica (grilled burger patty), approx.",meat,251,18.0,3.0,18.5,180,0.2,home-style recipe estimate; values vary by recipe
+"Beef liver, cooked",meat,175,26.5,5.1,4.7,100,3.6,approximate; verify in USDA FoodData Central
+"Chicken liver, cooked",meat,167,24.5,0.9,6.5,100,4.1,approximate; verify in USDA FoodData Central
+"Duck, roasted, meat only",meat,201,23.5,0.0,11.2,150,3.1,approximate; verify in USDA FoodData Central
+"Rabbit, cooked",meat,173,33.0,0.0,3.5,150,5.5,approximate; verify in USDA FoodData Central
+"Chicken doner meat, approx.",meat,215,22.0,3.0,12.5,120,1.2,home-style recipe estimate; values vary by recipe
+"Tuna, canned in oil, drained",fish,198,29.1,0.0,8.2,100,3.9,approximate; verify in USDA FoodData Central
+"Tuna steak, grilled",fish,184,29.9,0.0,6.3,150,4.2,approximate; verify in USDA FoodData Central
+"Mackerel, baked",fish,262,23.9,0.0,17.8,150,2.4,approximate; verify in USDA FoodData Central
+"Sea bass, baked",fish,124,23.6,0.0,2.6,200,5.0,approximate; verify in USDA FoodData Central
+"Sea bream (orada), grilled, approx.",fish,135,24.0,0.0,4.2,200,0.9,home-style recipe estimate; values vary by recipe
+"Hake, baked",fish,88,19.0,0.0,1.3,150,0.3,approximate; verify in USDA FoodData Central
+"Tilapia, baked",fish,128,26.2,0.0,2.7,150,0.9,approximate; verify in USDA FoodData Central
+"Pangasius fillet, cooked",fish,110,19.0,0.0,3.5,150,2.3,approximate; verify in USDA FoodData Central
+"Squid, grilled",fish,126,23.0,3.5,2.2,150,0.2,approximate; verify in USDA FoodData Central
+"Mussels, cooked",fish,172,23.8,7.4,4.5,100,3.9,approximate; verify in USDA FoodData Central
+Smoked salmon,fish,117,18.3,0.0,4.3,60,4.4,approximate; verify in USDA FoodData Central
+"Fish sticks, baked",fish,235,12.5,21.0,11.0,100,0.9,approximate; verify in USDA FoodData Central
+"Anchovies, canned in oil",fish,210,28.9,0.0,9.7,30,3.4,approximate; verify in USDA FoodData Central
+"Egg, fried",dairy_eggs,196,13.6,0.8,15.0,50,1.7,approximate; verify in USDA FoodData Central
+Scrambled eggs with milk,dairy_eggs,149,10.0,1.6,11.0,150,2.4,approximate; verify in USDA FoodData Central
+"Omelette, 2 eggs, plain",dairy_eggs,154,10.6,0.6,11.7,120,2.5,approximate; verify in USDA FoodData Central
+"Greek yogurt, 2% fat",dairy_eggs,73,9.9,3.9,2.0,170,0.3,approximate; verify in USDA FoodData Central
+"Greek yogurt, 5% fat",dairy_eggs,97,9.0,3.9,5.0,170,0.4,approximate; verify in USDA FoodData Central
+"Yogurt, plain, low fat",dairy_eggs,63,5.3,7.0,1.6,200,1.0,approximate; verify in USDA FoodData Central
+Fruit yogurt,dairy_eggs,96,3.5,15.5,2.2,150,0.2,approximate; verify in USDA FoodData Central
+"Milk, whole 3.5%",dairy_eggs,64,3.3,4.8,3.5,250,0.2,approximate; verify in USDA FoodData Central
+"Milk, skim",dairy_eggs,35,3.4,5.0,0.1,250,1.4,approximate; verify in USDA FoodData Central
+"Cottage cheese, 4% fat",dairy_eggs,97,11.1,3.4,4.3,150,0.3,approximate; verify in USDA FoodData Central
+Quark / urda (low-fat curd cheese),dairy_eggs,70,12.5,4.0,0.3,150,1.9,approximate; verify in USDA FoodData Central
+Parmesan,dairy_eggs,429,38.0,4.1,29.0,15,0.1,approximate; verify in USDA FoodData Central
+Cream cheese,dairy_eggs,346,5.9,4.1,34.0,30,0.0,approximate; verify in USDA FoodData Central
+Sour cream 20% (pavlaka),dairy_eggs,204,2.5,3.5,20.0,30,0.0,approximate; verify in USDA FoodData Central
+"Kajmak (clotted cream), approx.",dairy_eggs,435,4.0,3.0,45.0,30,0.5,home-style recipe estimate; values vary by recipe
+Ricotta,dairy_eggs,174,11.3,3.0,13.0,60,0.1,approximate; verify in USDA FoodData Central
+Halloumi,dairy_eggs,322,21.0,2.0,25.5,60,0.2,approximate; verify in USDA FoodData Central
+"Mozzarella, light",dairy_eggs,165,19.0,1.5,9.0,60,1.2,approximate; verify in USDA FoodData Central
+"Split peas, cooked",legumes,118,8.3,21.1,0.4,150,2.7,approximate; verify in USDA FoodData Central
+"Fava beans, cooked",legumes,110,7.6,19.6,0.4,150,2.2,approximate; verify in USDA FoodData Central
+Tempeh,legumes,195,20.3,7.6,10.8,100,7.1,approximate; verify in USDA FoodData Central
+"Soy chunks (TVP), dry",legumes,345,51.0,33.0,1.2,50,0.5,approximate; verify in USDA FoodData Central
+"Lentil soup, approx.",legumes,72,4.5,10.0,1.5,300,0.7,home-style recipe estimate; values vary by recipe
+"Bean soup, approx.",legumes,81,4.8,11.0,2.0,300,0.2,home-style recipe estimate; values vary by recipe
+Falafel,legumes,333,13.3,31.8,17.8,100,2.3,approximate; verify in USDA FoodData Central
+"Basmati rice, cooked",grains,121,3.5,25.2,0.4,180,2.1,approximate; verify in USDA FoodData Central
+"Egg noodles, cooked",grains,138,4.5,25.2,2.1,180,0.2,approximate; verify in USDA FoodData Central
+"Oatmeal, cooked with water",grains,71,2.5,12.0,1.5,250,0.7,approximate; verify in USDA FoodData Central
+"Buckwheat, cooked",grains,92,3.4,19.9,0.6,180,7.2,approximate; verify in USDA FoodData Central
+"Barley, cooked",grains,123,2.3,28.2,0.4,180,2.1,approximate; verify in USDA FoodData Central
+"Polenta, cooked",grains,70,1.6,15.0,0.4,250,0.0,approximate; verify in USDA FoodData Central
+"Potato, baked with skin",grains,93,2.5,21.2,0.1,200,2.9,approximate; verify in USDA FoodData Central
+Mashed potato with milk and butter,grains,113,1.9,17.0,4.2,200,0.4,approximate; verify in USDA FoodData Central
+"Muesli, no added sugar",grains,358,10.0,66.0,6.0,50,0.0,approximate; verify in USDA FoodData Central
+Rye bread,grains,257,8.5,48.3,3.3,60,0.0,approximate; verify in USDA FoodData Central
+Wheat tortilla,grains,311,8.3,51.6,8.0,60,0.2,approximate; verify in USDA FoodData Central
+Bagel,grains,256,10.0,50.5,1.6,100,0.2,approximate; verify in USDA FoodData Central
+"Lepinja (flatbread), approx.",grains,267,9.0,52.0,2.5,100,0.2,home-style recipe estimate; values vary by recipe
+"Bread roll, white",grains,280,9.5,52.0,3.5,60,0.9,approximate; verify in USDA FoodData Central
+"Rice noodles, cooked",grains,108,1.8,24.0,0.2,180,2.8,approximate; verify in USDA FoodData Central
+"Gnocchi, cooked",grains,133,3.0,29.0,0.4,200,1.1,approximate; verify in USDA FoodData Central
+Puffed rice cereal,grains,383,6.5,86.0,1.0,40,1.0,approximate; verify in USDA FoodData Central
+Kale,vegetables,35,2.9,4.4,1.5,50,22.0,approximate; verify in USDA FoodData Central
+"Brussels sprouts, cooked",vegetables,36,2.6,7.1,0.5,100,20.3,approximate; verify in USDA FoodData Central
+Green bell pepper,vegetables,20,0.9,4.6,0.2,100,19.0,approximate; verify in USDA FoodData Central
+"Hot pepper, fresh",vegetables,40,1.9,8.8,0.4,20,16.0,approximate; verify in USDA FoodData Central
+"Leek, cooked",vegetables,31,0.8,7.6,0.2,100,14.2,approximate; verify in USDA FoodData Central
+Celery,vegetables,14,0.7,3.0,0.2,50,18.6,approximate; verify in USDA FoodData Central
+"Beetroot, cooked",vegetables,44,1.7,10.0,0.2,100,10.5,approximate; verify in USDA FoodData Central
+"Pumpkin, cooked",vegetables,20,0.7,4.9,0.1,150,16.5,approximate; verify in USDA FoodData Central
+Radish,vegetables,16,0.7,3.4,0.1,50,8.1,approximate; verify in USDA FoodData Central
+Arugula,vegetables,25,2.6,3.7,0.7,30,26.0,approximate; verify in USDA FoodData Central
+Garlic,vegetables,149,6.4,33.1,0.5,5,9.1,approximate; verify in USDA FoodData Central
+"Okra (bamja), cooked",vegetables,22,1.9,4.5,0.2,150,24.5,approximate; verify in USDA FoodData Central
+"Mixed salad with olive oil dressing, approx.",vegetables,90,1.2,4.0,7.8,150,1.1,home-style recipe estimate; values vary by recipe
+"Pickled peppers (turshija), approx.",vegetables,28,0.8,5.5,0.3,50,0.4,home-style recipe estimate; values vary by recipe
+"Tomato sauce, plain",vegetables,29,1.3,6.5,0.2,100,13.8,approximate; verify in USDA FoodData Central
+"Frozen mixed vegetables, cooked",vegetables,65,2.9,13.0,0.2,150,0.6,approximate; verify in USDA FoodData Central
+Nectarine,fruit,44,1.1,10.6,0.3,140,12.5,approximate; verify in USDA FoodData Central
+Quince,fruit,57,0.4,15.3,0.1,150,11.8,approximate; verify in USDA FoodData Central
+Prunes (dried plums),fruit,240,2.2,63.9,0.4,40,11.7,approximate; verify in USDA FoodData Central
+Dried figs,fruit,249,3.3,63.9,0.9,40,11.2,approximate; verify in USDA FoodData Central
+"Coconut, dried, unsweetened",fruit,660,6.9,23.7,64.5,15,6.5,approximate; verify in USDA FoodData Central
+"Apple sauce, unsweetened",fruit,42,0.2,11.3,0.1,120,11.7,approximate; verify in USDA FoodData Central
+"Fruit salad, fresh",fruit,50,0.6,12.5,0.2,200,8.4,approximate; verify in USDA FoodData Central
+Brazil nuts,nuts_fats,659,14.3,11.7,67.1,20,7.4,approximate; verify in USDA FoodData Central
+Macadamia nuts,nuts_fats,718,7.9,13.8,75.8,20,7.1,approximate; verify in USDA FoodData Central
+"Mixed nuts, roasted",nuts_fats,607,17.3,21.4,54.1,30,5.7,approximate; verify in USDA FoodData Central
+Sesame seeds,nuts_fats,573,17.7,23.4,49.7,10,6.8,approximate; verify in USDA FoodData Central
+Hemp seeds,nuts_fats,553,31.6,8.7,48.8,20,8.6,approximate; verify in USDA FoodData Central
+Mayonnaise,nuts_fats,680,1.0,0.6,75.0,15,0.2,approximate; verify in USDA FoodData Central
+Light mayonnaise,nuts_fats,290,0.9,8.5,28.0,15,0.1,approximate; verify in USDA FoodData Central
+Margarine,nuts_fats,717,0.2,0.7,80.5,10,1.5,approximate; verify in USDA FoodData Central
+Cream 30% (whipping cream),nuts_fats,292,2.4,3.0,30.0,30,0.1,approximate; verify in USDA FoodData Central
+Pesto,nuts_fats,460,5.0,6.0,47.0,20,1.5,approximate; verify in USDA FoodData Central
+"Rice cake with peanut butter, approx.",snacks,450,12.0,48.0,23.0,30,0.7,home-style recipe estimate; values vary by recipe
+Protein chips,snacks,430,40.0,35.0,14.0,30,0.9,approximate; verify in USDA FoodData Central
+"Corn snacks (smoki type), approx.",snacks,530,11.0,57.0,29.0,50,0.6,home-style recipe estimate; values vary by recipe
+Salted crackers,snacks,421,9.5,71.0,10.5,30,1.1,approximate; verify in USDA FoodData Central
+"Sunflower seeds, roasted in shell (semki), edible part",snacks,582,19.3,24.1,49.8,30,6.8,approximate; verify in USDA FoodData Central
+"Hummus with vegetables, approx.",snacks,110,4.0,10.0,6.0,150,0.0,home-style recipe estimate; values vary by recipe
+"Greek yogurt with honey, approx.",snacks,110,8.0,15.0,2.0,170,0.0,home-style recipe estimate; values vary by recipe
+"Overnight oats with milk, approx.",snacks,140,5.5,21.0,3.6,250,1.1,home-style recipe estimate; values vary by recipe
+Gummy candy,sweets,343,6.9,77.0,0.2,30,1.6,approximate; verify in USDA FoodData Central
+Chocolate bar with caramel,sweets,470,4.5,65.0,21.0,50,0.6,approximate; verify in USDA FoodData Central
+"Croissant, butter",sweets,406,8.2,45.8,21.0,60,0.2,approximate; verify in USDA FoodData Central
+Chocolate croissant,sweets,414,7.0,46.0,22.0,70,1.0,approximate; verify in USDA FoodData Central
+"Donut, glazed",sweets,421,5.0,51.0,22.0,60,0.2,approximate; verify in USDA FoodData Central
+"Tulumba, approx.",sweets,400,3.5,55.0,18.5,60,0.1,home-style recipe estimate; values vary by recipe
+"Rice pudding (sutlijash), approx.",sweets,130,3.5,21.0,3.5,200,0.4,home-style recipe estimate; values vary by recipe
+"Pancakes (palachinki), plain, approx.",sweets,227,6.5,28.0,10.0,100,0.4,home-style recipe estimate; values vary by recipe
+Waffles,sweets,291,7.9,32.9,14.1,75,0.3,approximate; verify in USDA FoodData Central
+"Biscuits (plain, petit beurre)",sweets,440,7.5,75.0,12.0,30,0.5,approximate; verify in USDA FoodData Central
+Halva (tahini),sweets,520,12.5,57.0,27.0,40,0.2,approximate; verify in USDA FoodData Central
+Frozen yogurt,sweets,159,4.0,24.2,5.6,100,2.6,approximate; verify in USDA FoodData Central
+Maple syrup,sweets,260,0.0,67.0,0.1,20,3.4,approximate; verify in USDA FoodData Central
+Water,drinks,0,0.0,0.0,0.0,500,0,approximate; verify in USDA FoodData Central
+Black coffee,drinks,2,0.3,0.0,0.0,200,40.0,approximate; verify in USDA FoodData Central
+Espresso,drinks,9,0.1,1.7,0.2,30,0.0,approximate; verify in USDA FoodData Central
+Cappuccino (whole milk),drinks,40,2.2,3.4,2.0,240,1.0,approximate; verify in USDA FoodData Central
+"Black tea, unsweetened",drinks,1,0.0,0.3,0.0,250,20.0,approximate; verify in USDA FoodData Central
+"Turkish coffee, no sugar",drinks,6,0.3,0.6,0.3,60,5.0,approximate; verify in USDA FoodData Central
+Coca-Cola Zero / diet cola,drinks,0,0.0,0.0,0.0,330,0,approximate; verify in USDA FoodData Central
+"Beer, regular",drinks,43,0.5,3.6,0.0,500,61.9,"calories mostly from alcohol (7 kcal per g), not in the macros"
+Red wine,drinks,85,0.1,2.6,0.0,150,87.3,"calories mostly from alcohol (7 kcal per g), not in the macros"
+"Rakija, approx.",drinks,231,0.0,0.0,0.0,50,100.0,"calories mostly from alcohol (7 kcal per g), not in the macros"
+Protein shake with water (1 scoop),drinks,48,9.6,1.0,0.7,250,1.5,approximate; verify in USDA FoodData Central
+Protein shake with 2% milk (1 scoop),drinks,88,10.5,5.0,2.3,300,6.0,approximate; verify in USDA FoodData Central
+"Smoothie, banana and milk, approx.",drinks,80,3.0,14.0,1.5,300,1.9,home-style recipe estimate; values vary by recipe
+Coconut water,drinks,19,0.7,3.7,0.2,330,2.1,approximate; verify in USDA FoodData Central
+"Lemonade, homemade",drinks,40,0.1,10.4,0.0,250,5.0,approximate; verify in USDA FoodData Central
+"Almond milk, unsweetened",drinks,15,0.6,0.3,1.2,250,4.0,approximate; verify in USDA FoodData Central
+Oat milk,drinks,46,1.0,6.6,1.5,250,4.6,approximate; verify in USDA FoodData Central
+"Cheeseburger, approx.",fast_food,265,13.5,26.0,12.0,180,0.4,home-style recipe estimate; values vary by recipe
+Chicken nuggets,fast_food,296,15.3,15.0,19.8,120,1.1,approximate; verify in USDA FoodData Central
+"Hot dog in bun, approx.",fast_food,250,9.5,24.0,13.0,120,0.4,home-style recipe estimate; values vary by recipe
+"Pizza, pepperoni",fast_food,298,12.4,32.0,13.5,250,0.4,approximate; verify in USDA FoodData Central
+"Pizza capricciosa, approx.",fast_food,250,11.0,29.0,10.0,250,0.0,home-style recipe estimate; values vary by recipe
+"Shawarma wrap, chicken, approx.",fast_food,210,13.0,20.0,8.5,300,0.7,home-style recipe estimate; values vary by recipe
+"Toast sandwich, ham and cheese, approx.",fast_food,270,13.0,27.0,12.0,150,0.7,home-style recipe estimate; values vary by recipe
+"Fried chicken, breaded",fast_food,260,22.0,10.0,15.0,150,1.2,approximate; verify in USDA FoodData Central
+Onion rings,fast_food,411,4.5,38.0,27.0,100,0.5,approximate; verify in USDA FoodData Central
+"Pasta bolognese, approx.",fast_food,150,7.5,18.0,5.0,350,2.0,home-style recipe estimate; values vary by recipe
+"Chicken caesar salad, approx.",fast_food,150,10.0,6.0,9.5,300,0.3,home-style recipe estimate; values vary by recipe
+"Pita with cheese (sirenje), approx.",fast_food,290,10.0,30.0,14.0,200,1.4,home-style recipe estimate; values vary by recipe
+Mass gainer powder,supplement,380,15.0,73.0,3.0,100,0.3,approximate; verify in USDA FoodData Central
+Plant protein powder (pea/rice),supplement,380,75.0,8.0,6.0,30,1.6,approximate; verify in USDA FoodData Central
+BCAA powder (unflavoured),supplement,0,0.0,0.0,0.0,10,0,approximate; verify in USDA FoodData Central
+Whey isolate powder,supplement,370,88.0,2.0,1.0,30,0.3,approximate; verify in USDA FoodData Central
+Collagen peptides powder,supplement,360,90.0,0.0,0.0,10,0.0,approximate; verify in USDA FoodData Central
+Pre-workout powder,supplement,20,0.0,5.0,0.0,10,0.0,approximate; verify in USDA FoodData Central
+"Tavche gravche with sausage, approx.",balkan,160,8.0,15.0,7.5,300,0.3,home-style recipe estimate; values vary by recipe
+"Pastrmajlija, approx.",balkan,270,14.0,24.0,13.0,250,0.4,home-style recipe estimate; values vary by recipe
+"Burek with meat, approx.",balkan,300,11.0,25.0,17.5,200,0.5,home-style recipe estimate; values vary by recipe
+"Burek with spinach, approx.",balkan,260,7.0,25.0,14.5,200,0.6,home-style recipe estimate; values vary by recipe
+"Zelnik (leek or spinach pie), approx.",balkan,250,7.0,24.0,14.0,200,0.0,home-style recipe estimate; values vary by recipe
+"Pita / gibanica with cheese, approx.",balkan,290,10.5,25.0,16.5,150,0.2,home-style recipe estimate; values vary by recipe
+"Musaka (potato and minced meat), approx.",balkan,145,7.0,10.0,8.5,350,0.3,home-style recipe estimate; values vary by recipe
+"Polneti piperki (stuffed peppers), approx.",balkan,120,6.5,10.0,6.0,300,0.0,home-style recipe estimate; values vary by recipe
+"Sarma (cabbage rolls), approx.",balkan,130,8.0,9.0,7.0,250,0.8,home-style recipe estimate; values vary by recipe
+"Ajvar (roasted pepper spread), approx.",balkan,95,1.5,9.0,6.0,30,1.1,home-style recipe estimate; values vary by recipe
+"Shopska salad, approx.",balkan,97,4.5,4.0,7.5,250,4.6,home-style recipe estimate; values vary by recipe
+"Turli tava (baked vegetables), approx.",balkan,95,3.0,8.0,6.0,300,3.2,home-style recipe estimate; values vary by recipe
+"Cevapi, grilled (approx.)",balkan,230,17.0,2.0,17.0,150,0.4,home-style recipe estimate; values vary by recipe
+"Kebapi in lepinja with onion, approx.",balkan,255,13.5,25.0,11.0,300,0.8,home-style recipe estimate; values vary by recipe
+"Pljeskavica in lepinja, approx.",balkan,265,13.0,24.0,13.0,350,0.0,home-style recipe estimate; values vary by recipe
+"Kachamak (cornmeal) with sirenje, approx.",balkan,165,5.0,20.0,7.5,300,1.5,home-style recipe estimate; values vary by recipe
+"Tarator / cold yogurt cucumber soup, approx.",balkan,50,2.5,3.5,3.0,250,2.0,home-style recipe estimate; values vary by recipe
+"Pindjur, approx.",balkan,110,1.5,7.0,8.5,50,0.5,home-style recipe estimate; values vary by recipe
+"Mekici (fried dough), approx.",balkan,330,7.0,40.0,16.0,100,0.6,home-style recipe estimate; values vary by recipe
+"Kifla (bread roll), approx.",balkan,300,8.5,52.0,6.0,60,1.3,home-style recipe estimate; values vary by recipe
+"Baklava, approx.",balkan,428,6.0,45.0,25.0,70,0.2,home-style recipe estimate; values vary by recipe
+"Kadaif, approx.",balkan,380,5.0,52.0,17.0,80,0.3,home-style recipe estimate; values vary by recipe
+"Selsko meso, approx.",balkan,165,13.0,5.0,10.5,300,0.9,home-style recipe estimate; values vary by recipe
+"Chorba (chicken soup), approx.",balkan,45,3.5,4.0,1.8,350,2.7,home-style recipe estimate; values vary by recipe
+French toast,sweets,273,10.4,32.3,11.4,130,0.1,"USDA FoodData Central, FDC id 2708335"
+English muffin,grains,227,8.9,44.2,1.7,57,0.2,"USDA FoodData Central, FDC id 2707698"
+Chocolate chip cookies,sweets,492,5.1,65.4,24.7,30,2.5,"USDA FoodData Central, FDC id 2707909"
+Oat cookies with chocolate chips,sweets,457,5.7,67.6,20.9,30,5.3,"USDA FoodData Central, FDC id 2707949"
+Chocolate sandwich cookies,sweets,464,5.2,71,19.1,33,2.8,"USDA FoodData Central, FDC id 2707920"
+Brownie,sweets,405,4.8,63.9,16.3,50,4.1,"USDA FoodData Central, FDC id 2707904"
+Apple pie,sweets,296,2.7,37.5,15.3,120,0.9,"USDA FoodData Central, FDC id 2707995"
+Avocado toast,dishes,206,7.2,25.6,9.1,120,3.5,calculated from foods in this list: 60 g Whole wheat bread + 60 g Avocado
+Toast with butter and jam,dishes,309,5.9,47.5,10.6,95,0.1,calculated from foods in this list: 60 g White bread + 10 g Butter + 25 g Jam
+Toast with peanut butter,dishes,351,16.2,36.0,17.2,85,3.6,calculated from foods in this list: 60 g Whole wheat bread + 25 g Peanut butter
+Eggs with bacon and toast,dishes,260,16.4,14.5,14.9,185,0.7,"calculated from foods in this list: 100 g Egg, fried + 25 g Bacon, cooked + 60 g Whole wheat bread"
+Cheese omelette,dishes,189,13.3,0.9,14.4,150,1.8,"calculated from foods in this list: 120 g Omelette, 2 eggs, plain + 30 g Kashkaval (yellow cheese)"
+Vegetable omelette,dishes,89,6.1,2.5,6.0,240,0.5,"calculated from foods in this list: 120 g Omelette, 2 eggs, plain + 40 g Mushrooms + 40 g Red bell pepper + 40 g Tomato"
+Oatmeal with milk and banana,dishes,111,4.9,18.5,2.3,330,3.5,"calculated from foods in this list: 50 g Oats, dry + 200 g Milk, 2% fat + 80 g Banana"
+Cornflakes with milk,dishes,101,4.1,18.1,1.7,240,3.1,"calculated from foods in this list: 40 g Cornflakes + 200 g Milk, 2% fat"
+Muesli with yogurt,dishes,127,6.3,19.8,2.6,230,0.4,"calculated from foods in this list: 50 g Muesli, no added sugar + 180 g Yogurt, plain, low fat"
+Chicken with rice and broccoli,dishes,134,12.3,13.2,3.3,438,1.9,"calculated from foods in this list: 150 g Chicken breast, cooked + 180 g White rice, cooked + 100 g Broccoli + 8 g Olive oil"
+Chicken with potatoes and salad,dishes,128,9.8,9.8,5.4,450,1.0,"calculated from foods in this list: 150 g Chicken thigh, cooked, skinless + 200 g Potato, boiled + 100 g Mixed salad with olive oil dressing, approx."
+Steak with baked potato and salad,dishes,125,11.1,9.9,4.5,470,0.8,"calculated from foods in this list: 170 g Beef sirloin steak, cooked + 200 g Potato, baked with skin + 100 g Mixed salad with olive oil dressing, approx."
+Goulash with mashed potato,dishes,134,10.3,9.4,6.2,430,0.8,"calculated from foods in this list: 130 g Beef chuck, braised (goulash meat) + 100 g Tomato sauce, plain + 200 g Mashed potato with milk and butter"
+Salmon with potatoes and green beans,dishes,125,8.8,10.1,5.5,435,0.4,"calculated from foods in this list: 150 g Salmon, cooked + 180 g Potato, boiled + 100 g Green beans, cooked + 5 g Olive oil"
+Shrimp with rice,dishes,121,10.0,15.1,2.2,408,0.9,"calculated from foods in this list: 140 g Shrimp, cooked + 180 g White rice, cooked + 80 g Frozen mixed vegetables, cooked + 8 g Olive oil"
+Tuna pasta,dishes,130,9.4,16.7,2.6,408,1.5,"calculated from foods in this list: 100 g Tuna, canned in water + 200 g Pasta, cooked + 100 g Tomato sauce, plain + 8 g Olive oil"
+Pasta with tomato sauce and cheese,dishes,144,5.5,21.8,3.8,393,0.3,"calculated from foods in this list: 250 g Pasta, cooked + 120 g Tomato sauce, plain + 15 g Parmesan + 8 g Olive oil"
+Rice with vegetables,dishes,124,2.7,21.1,3.0,360,1.2,"calculated from foods in this list: 200 g White rice, cooked + 150 g Frozen mixed vegetables, cooked + 10 g Olive oil"
+Chicken wrap,dishes,166,15.1,14.1,5.2,245,1.5,"calculated from foods in this list: 60 g Wheat tortilla + 100 g Chicken breast, cooked + 30 g Lettuce + 40 g Tomato + 15 g Light mayonnaise"
+Greek salad,dishes,91,2.9,4.2,7.4,320,4.0,calculated from foods in this list: 120 g Tomato + 100 g Cucumber + 50 g White brined cheese (sirenje / feta) + 25 g Olives + 15 g Onion + 10 g Olive oil
+Tuna salad,dishes,79,8.2,4.4,3.4,350,2.7,"calculated from foods in this list: 100 g Tuna, canned in water + 60 g Lettuce + 80 g Tomato + 40 g Corn, boiled + 60 g Cucumber + 10 g Olive oil"
+Apple with peanut butter,snacks,115,3.2,14.5,6.1,170,9.0,calculated from foods in this list: 150 g Apple + 20 g Peanut butter
+Greek yogurt with berries,snacks,62,6.5,6.6,1.4,270,3.4,"calculated from foods in this list: 170 g Greek yogurt, 2% fat + 50 g Blueberries + 50 g Strawberries"
+"Egg, poached",dairy_eggs,143,12.5,0.7,9.5,100,3.4,"USDA FoodData Central, FDC id 172186"
+Grilled cheese sandwich,fast_food,343,11.0,28.1,20.8,120,0.1,"USDA FoodData Central, FDC id 2705801"
+Semolina porridge (griz),grains,65,1.4,10.4,1.8,250,2.3,"USDA FoodData Central, FDC id 2708435"
+Bran flakes,grains,361,9.7,75.0,2.4,40,0.1,"USDA FoodData Central, FDC id 2708456"
+Hash browns,vegetables,190,1.9,18.6,12.3,100,1.3,"USDA FoodData Central, FDC id 2709483"
+Fruit muffin,sweets,375,4.5,53.0,16.1,100,0.1,"USDA FoodData Central, FDC id 2707830"
+Chocolate muffin,sweets,395,6.5,50.9,18.8,100,0.9,"USDA FoodData Central, FDC id 2707833"
+Cinnamon roll,sweets,372,6.2,50.9,16.4,90,1.1,"USDA FoodData Central, FDC id 2707667"
+Banana bread,sweets,326,4.3,54.6,10.5,60,1.3,"USDA FoodData Central, FDC id 174906"
+Caffe latte,drinks,43,2.8,4.3,1.6,300,0.3,"USDA FoodData Central, FDC id 2710386"
+Iced latte,drinks,27,1.8,2.8,1.0,300,1.2,"USDA FoodData Central, FDC id 2710431"
+Hot chocolate,drinks,72,1.8,13.9,1.0,250,0.3,"USDA FoodData Central, FDC id 2705472"
+"Green tea, unsweetened",drinks,1,0.2,0.0,0.0,240,12.0,"USDA FoodData Central, FDC id 2710490"
+Grapefruit juice,drinks,40,0.6,8.3,0.5,250,0.1,"USDA FoodData Central, FDC id 2709177"
+Tomato juice,drinks,23,0.9,4.3,0.3,250,1.4,"USDA FoodData Central, FDC id 2709728"
+Lasagna with meat,dishes,139,7.5,16.2,5.0,300,0.2,"USDA FoodData Central, FDC id 2708750"
+Macaroni and cheese,dishes,223,8.7,23.1,10.5,250,0.7,"USDA FoodData Central, FDC id 2708811"
+Beef stroganoff with noodles,dishes,129,7.8,9.0,6.8,350,0.6,"USDA FoodData Central, FDC id 2706486"
+Fried rice with chicken,dishes,173,7.3,27.6,3.7,300,0.3,"USDA FoodData Central, FDC id 2708953"
+Paella,dishes,169,9.5,15.8,7.2,300,1.9,"USDA FoodData Central, FDC id 2706723"
+Beef curry,dishes,113,7.6,6.5,6.6,250,2.2,"USDA FoodData Central, FDC id 2706388"
+Meatballs in white sauce,dishes,170,12.5,6.3,10.3,200,1.3,"USDA FoodData Central, FDC id 2706384"
+Meatloaf,dishes,199,17.5,7.2,10.7,150,1.9,"USDA FoodData Central, FDC id 2706499"
+Chicken cordon bleu,dishes,210,22.6,9.3,9.2,180,0.1,"USDA FoodData Central, FDC id 2706441"
+Eggplant parmesan,dishes,155,7.0,9.0,10.5,250,2.2,"USDA FoodData Central, FDC id 2710050"
+Chicken fajita,dishes,206,11.3,18.0,9.8,250,0.3,"USDA FoodData Central, FDC id 2708604"
+Burrito,dishes,219,11.1,23.9,8.5,250,1.0,"USDA FoodData Central, FDC id 2708534"
+Taco with meat,dishes,243,15.2,15.9,13.2,150,0.0,"USDA FoodData Central, FDC id 2708530"
+Chicken quesadilla,dishes,287,14.4,27.3,13.0,180,1.0,"USDA FoodData Central, FDC id 2708593"
+Chicken burger in a bun,fast_food,234,20.0,20.7,7.7,200,0.8,"USDA FoodData Central, FDC id 2707018"
+"Sushi roll, salmon",dishes,103,6.9,15.3,1.3,200,2.7,"USDA FoodData Central, FDC id 2708963"
+"Sushi roll, tuna",dishes,97,7.4,15.3,0.3,200,4.0,"USDA FoodData Central, FDC id 2708965"
+Fish cake,fish,212,13.6,10.4,12.6,100,1.0,"USDA FoodData Central, FDC id 2706550"
+"Octopus, cooked",fish,164,29.8,4.4,2.1,120,5.1,"USDA FoodData Central, FDC id 174249"
+Roast beef,meat,206,29.1,0.0,9.7,120,1.1,"USDA FoodData Central, FDC id 2705847"
+Lamb chop,meat,264,27.4,0.0,16.3,120,3.1,"USDA FoodData Central, FDC id 2705906"
+Pulled pork with barbecue sauce,meat,226,17.6,12.2,11.3,150,2.3,"USDA FoodData Central, FDC id 2706399"
+"Turkey sandwich, whole wheat",fast_food,187,13.1,24.6,3.9,180,0.9,"USDA FoodData Central, FDC id 2706983"
+"Tuna salad sandwich, whole wheat",fast_food,217,10.5,17.1,11.9,180,0.2,"USDA FoodData Central, FDC id 2707036"
+"Bacon, lettuce and tomato sandwich",fast_food,231,10.9,29.7,7.5,150,0.3,"USDA FoodData Central, FDC id 2706979"
+Tomato soup,dishes,34,0.6,7.7,0.3,250,6.1,"USDA FoodData Central, FDC id 2709759"
+Cream of mushroom soup,dishes,74,2.1,5.7,4.8,250,0.1,"USDA FoodData Central, FDC id 2710107"
+Vegetable soup,dishes,33,1.1,6.1,0.5,250,0.9,"USDA FoodData Central, FDC id 171594"
+Meatball soup,dishes,52,2.6,5.5,2.2,300,0.5,"USDA FoodData Central, FDC id 2707123"
+Caprese salad,dishes,139,7.2,3.9,10.9,200,2.1,"USDA FoodData Central, FDC id 2705818"
+"Cobb salad, no dressing",dishes,93,11.3,2.6,4.3,300,2.0,"USDA FoodData Central, FDC id 2709832"
+Pasta salad with tuna,dishes,200,6.7,20.9,9.9,250,0.3,"USDA FoodData Central, FDC id 2708942"
+Coleslaw,dishes,117,0.9,10.4,8.0,120,0.3,"USDA FoodData Central, FDC id 2709815"
+"Potato salad, German style",dishes,108,2.9,17.2,3.2,200,1.2,"USDA FoodData Central, FDC id 2709541"
+Potato salad with mayonnaise,dishes,168,1.5,15.8,11.1,200,0.9,"USDA FoodData Central, FDC id 2709543"
+Roasted potatoes,vegetables,126,1.9,20.4,4.2,200,1.2,"USDA FoodData Central, FDC id 2709402"
+Rice pilaf,grains,137,3.3,24.1,3.0,200,0.2,"USDA FoodData Central, FDC id 2709077"
+Persimmon (Japanese apple),fruit,70,0.6,18.6,0.2,170,12.0,"USDA FoodData Central, FDC id 2709259"
+Papaya,fruit,43,0.5,10.8,0.3,150,10.5,"USDA FoodData Central, FDC id 2709246"
+Dried mango,fruit,319,2.5,78.6,1.2,40,4.9,"USDA FoodData Central, FDC id 2709205"
+Dried cranberries,fruit,308,0.2,82.8,1.1,40,10.9,"USDA FoodData Central, FDC id 2709202"
+Mozzarella stick (string cheese),dairy_eggs,296,23.7,4.4,20.4,28,0.1,"USDA FoodData Central, FDC id 2705723"
+Chocolate pudding,sweets,142,2.1,23.0,4.6,150,0.1,"USDA FoodData Central, FDC id 2705679"
+Creme caramel (flan),sweets,178,5.2,28.2,4.9,130,0.2,"USDA FoodData Central, FDC id 2705683"
+Butter cookies,sweets,464,5.3,67.3,19.6,30,0.6,"USDA FoodData Central, FDC id 2707970"
+Shortbread cookies,sweets,514,5.4,63.8,26.2,30,0.3,"USDA FoodData Central, FDC id 2707964"
+Ginger cookies,sweets,416,5.6,76.9,9.8,30,0.5,"USDA FoodData Central, FDC id 2707932"
+"Ice cream, chocolate",sweets,216,3.8,28.2,11.0,100,5.1,"USDA FoodData Central, FDC id 2705632"
+Sorbet,sweets,110,0.8,27.1,0.1,100,1.9,"USDA FoodData Central, FDC id 2709314"
+Cheesecake,sweets,399,5.3,34.8,26.5,100,0.0,"USDA FoodData Central, FDC id 2707861"
+Tiramisu,sweets,353,5.7,29.4,23.9,100,0.6,"USDA FoodData Central, FDC id 2705702"
+Apple strudel,sweets,281,2.0,37.2,14.1,100,0.8,"USDA FoodData Central, FDC id 2708039"
+Jelly dessert,sweets,60,1.2,14.2,0.0,120,2.7,"USDA FoodData Central, FDC id 2710310"
+"Breadsticks, hard (grissini)",snacks,412,12.0,68.4,9.5,30,1.2,"USDA FoodData Central, FDC id 2707690"
+Tortilla chips,snacks,472,7.1,67.8,20.7,30,2.9,"USDA FoodData Central, FDC id 2708202"
+Sparkling water,drinks,0,0.0,0.0,0.0,250,0.0,"USDA FoodData Central, FDC id 2710539"
+"Iced tea, sweetened",drinks,45,0.0,10.8,0.2,330,0.4,"USDA FoodData Central, FDC id 2710527"
+"Egg, soft-boiled",dairy_eggs,142,12.2,1.1,9.8,100,0.4,"Ciqual 2025 (Anses), code 22014"
+Omelette with mushrooms,dishes,125,8.1,2.3,9.2,150,0.6,"Ciqual 2025 (Anses), code 22508"
+Baguette,grains,287,9.1,58.3,1.4,60,1.7,"Ciqual 2025 (Anses), code 7001"
+Brioche,sweets,356,8.0,52.7,12.1,50,1.2,"Ciqual 2025 (Anses), code 7740"
+Rusk (dvopek),grains,394,11.0,73.2,5.4,20,2.1,"Ciqual 2025 (Anses), code 7300"
+Crispbread,grains,385,9.9,75.8,3.6,20,2.6,"Ciqual 2025 (Anses), code 7410"
+Crepe with chocolate hazelnut spread,sweets,388,7.8,54.3,15.1,100,1.0,"Ciqual 2025 (Anses), code 23821"
+Crepe with jam,sweets,296,6.5,54.0,5.7,100,0.8,"Ciqual 2025 (Anses), code 23820"
+Gouda,dairy_eggs,369,24.2,0.0,30.2,30,0.1,"Ciqual 2025 (Anses), code 12736"
+Emmental,dairy_eggs,373,27.3,0.0,28.8,30,1.2,"Ciqual 2025 (Anses), code 12115"
+Edam,dairy_eggs,320,25.2,0.0,24.4,30,0.1,"Ciqual 2025 (Anses), code 12729"
+Camembert,dairy_eggs,280,19.1,0.0,22.5,30,0.4,"Ciqual 2025 (Anses), code 12001"
+Brie,dairy_eggs,345,17.3,0.7,30.4,30,0.2,"Ciqual 2025 (Anses), code 12020"
+"Goat cheese, fresh",dairy_eggs,194,11.7,2.5,15.2,40,0.2,"Ciqual 2025 (Anses), code 12805"
+Prosciutto (dry-cured ham),meat,230,28.7,0.5,12.6,40,0.1,"Ciqual 2025 (Anses), code 28812"
+Mortadella,meat,310,15.2,0.7,27.4,40,0.1,"Ciqual 2025 (Anses), code 30789"
+Frankfurter sausage,meat,279,13.7,3.4,23.4,100,0.0,"Ciqual 2025 (Anses), code 30134"
+Pasta carbonara,dishes,161,5.9,14.2,8.7,350,1.4,"Ciqual 2025 (Anses), code 25135"
+Seafood risotto,dishes,130,5.8,12.5,6.1,300,1.8,"Ciqual 2025 (Anses), code 25188"
+Vegetable risotto,dishes,120,2.9,18.4,3.8,300,0.6,"Ciqual 2025 (Anses), code 25187"
+"Ravioli with cheese, cooked",dishes,226,10.0,26.8,8.3,250,1.8,"Ciqual 2025 (Anses), code 25149"
+Couscous with chicken,dishes,130,7.5,15.6,3.9,350,2.3,"Ciqual 2025 (Anses), code 25138"
+Shepherd's pie with meat,dishes,138,6.0,9.4,8.2,300,1.8,"Ciqual 2025 (Anses), code 25009"
+Ratatouille,dishes,57,1.2,5.0,3.1,250,7.0,"Ciqual 2025 (Anses), code 25018"
+Potato gratin,dishes,113,3.4,14.5,4.2,200,3.3,"Ciqual 2025 (Anses), code 25056"
+Cauliflower gratin,dishes,86,3.0,3.3,6.5,200,3.0,"Ciqual 2025 (Anses), code 25101"
+Stuffed tomatoes,dishes,127,6.0,3.0,9.7,250,3.3,"Ciqual 2025 (Anses), code 25103"
+Vine leaves stuffed with rice (dolma),dishes,150,2.6,18.6,6.5,150,4.4,"Ciqual 2025 (Anses), code 25217"
+Sauerkraut with meat,dishes,109,5.1,2.8,8.1,350,4.6,"Ciqual 2025 (Anses), code 25003"
+Quiche Lorraine,dishes,269,8.4,21.5,16.4,150,0.7,"Ciqual 2025 (Anses), code 25405"
+Vegetable tart,dishes,216,5.0,21.8,11.7,150,1.6,"Ciqual 2025 (Anses), code 25417"
+"Baguette sandwich, ham and butter",fast_food,254,10.4,38.8,6.0,180,1.3,"Ciqual 2025 (Anses), code 25633"
+Panini with cheese,fast_food,294,17.0,25.0,14.0,180,0.0,"Ciqual 2025 (Anses), code 25501"
+Minestrone soup,dishes,46,1.5,5.0,1.9,300,6.9,"Ciqual 2025 (Anses), code 25916"
+Gazpacho,dishes,40,0.8,3.2,2.3,250,7.8,"Ciqual 2025 (Anses), code 25967"
+Tabbouleh with vegetables,dishes,179,4.9,23.7,6.7,200,2.4,"Ciqual 2025 (Anses), code 25608"
+"Herring, grilled",fish,193,21.6,1.0,11.4,120,0.0,"Ciqual 2025 (Anses), code 26014"
+"Pollock, cooked",fish,98,24.4,0.0,0.0,150,0.2,"Ciqual 2025 (Anses), code 26192"
+Tzatziki,dairy_eggs,138,6.1,3.8,10.9,60,0.3,"Ciqual 2025 (Anses), code 19863"
+Guacamole,dishes,191,1.8,4.6,17.2,60,5.4,"Ciqual 2025 (Anses), code 25620"
+"Quark, plain, 2-3% fat",dairy_eggs,76,7.1,3.9,3.2,150,3.5,"Ciqual 2025 (Anses), code 19646"
+Quark with fruit,dairy_eggs,98,6.0,12.0,2.9,150,0.5,"Ciqual 2025 (Anses), code 19657"
+Panna cotta,sweets,192,2.6,15.9,12.1,120,4.7,"Ciqual 2025 (Anses), code 19685"
+Chocolate mousse,sweets,155,5.0,20.3,5.5,80,3.2,"Ciqual 2025 (Anses), code 39206"
+Eclair,sweets,264,5.8,31.6,11.8,80,3.1,"Ciqual 2025 (Anses), code 23477"
+Madeleine,sweets,453,5.9,52.4,24.1,40,0.7,"Ciqual 2025 (Anses), code 24630"
+Speculoos cookies,sweets,476,5.6,71.2,18.1,25,1.2,"Ciqual 2025 (Anses), code 24009"
+Apple tart,sweets,227,2.5,32.7,8.8,120,3.1,"Ciqual 2025 (Anses), code 23490"
+Lemon tart,sweets,319,5.6,43.1,13.6,100,0.6,"Ciqual 2025 (Anses), code 23485"
+Gingerbread,sweets,318,3.1,71.8,1.1,40,2.5,"Ciqual 2025 (Anses), code 23200"
+Nougat,sweets,437,7.0,69.3,13.9,30,1.6,"Ciqual 2025 (Anses), code 31127"
+Vanilla wafers,sweets,538,5.8,60.1,30.1,30,0.7,"Ciqual 2025 (Anses), code 24313"
+Roasted chestnuts,nuts_fats,211,3.9,41.1,1.7,80,7.4,"Ciqual 2025 (Anses), code 15021"
+"Sushi roll, California",dishes,94,2.9,18.4,0.7,200,2.9,"USDA FoodData Central, FDC id 2708961"
+"Sushi roll, shrimp",dishes,100,7.0,15.7,0.6,200,4.3,"USDA FoodData Central, FDC id 2708964"
+"Sushi roll, avocado",dishes,93,1.8,17.6,1.5,200,2.1,"USDA FoodData Central, FDC id 2708960"
+"Sushi roll, vegetable",dishes,93,1.8,17.6,1.5,200,2.1,"USDA FoodData Central, FDC id 2708966"
+"Sushi roll, eel",dishes,116,6.0,15.3,3.0,200,3.6,"USDA FoodData Central, FDC id 2708962"
+Nigiri with salmon,dishes,107,8.9,13.4,1.7,150,2.0,"USDA FoodData Central, FDC id 2708969"
+Nigiri with tuna,dishes,100,9.7,13.4,0.3,150,5.2,"USDA FoodData Central, FDC id 2708971"
+Nigiri with shrimp,dishes,103,9.1,13.9,0.7,150,4.5,"USDA FoodData Central, FDC id 2708970"
+Nigiri with egg,dishes,119,7.3,10.2,5.2,150,1.4,"USDA FoodData Central, FDC id 2708972"
+Ramen with chicken,dishes,126,7.0,15.4,3.9,500,1.2,"USDA FoodData Central, FDC id 2709155"
+Ramen with beef,dishes,137,6.8,15.4,5.2,500,1.1,"USDA FoodData Central, FDC id 2709154"
+Ramen with meat and egg,dishes,127,7.1,13.9,4.6,500,1.2,"USDA FoodData Central, FDC id 2709158"
+"Ramen, vegetarian",dishes,108,4.0,15.6,3.3,500,0.3,"USDA FoodData Central, FDC id 2709157"
+Pho with meat,dishes,77,5.8,5.6,3.3,500,1.8,"USDA FoodData Central, FDC id 2707124"
+Miso soup,dishes,24,2.2,2.3,0.8,250,7.0,"USDA FoodData Central, FDC id 2707455"
+Hot and sour soup,dishes,39,2.6,4.3,1.2,250,1.0,"USDA FoodData Central, FDC id 2707136"
+Wonton soup,dishes,33,2.4,3.0,1.3,300,0.5,"USDA FoodData Central, FDC id 2709160"
+Egg drop soup,dishes,27,1.2,4.3,0.6,250,1.1,"USDA FoodData Central, FDC id 2707282"
+Pad Thai with chicken,dishes,154,8.1,14.4,7.5,300,2.2,"USDA FoodData Central, FDC id 2708806"
+Pad Thai with seafood,dishes,147,6.8,15.1,6.8,300,1.3,"USDA FoodData Central, FDC id 2708807"
+Lo mein with chicken,dishes,130,9.2,16.1,3.1,300,0.3,"USDA FoodData Central, FDC id 2708803"
+Lo mein with beef,dishes,129,9.7,16.2,2.8,300,0.3,"USDA FoodData Central, FDC id 2708802"
+Lo mein with shrimp,dishes,121,8.6,16.2,2.2,300,1.6,"USDA FoodData Central, FDC id 2708800"
+Chow mein with chicken,dishes,131,9.9,11.2,5.4,300,1.6,"USDA FoodData Central, FDC id 2706687"
+Kung pao chicken,dishes,129,9.8,6.9,7.0,250,0.3,"USDA FoodData Central, FDC id 2706796"
+General Tso chicken,dishes,295,12.9,24.0,16.4,250,0.1,"USDA FoodData Central, FDC id 2706794"
+Orange chicken,dishes,262,14.5,22.5,12.7,250,0.1,"USDA FoodData Central, FDC id 2706443"
+Sesame chicken,dishes,293,14.3,26.9,14.2,250,0.0,"USDA FoodData Central, FDC id 2706444"
+Sweet and sour chicken,dishes,250,10.1,23.9,12.7,250,0.1,"USDA FoodData Central, FDC id 2706435"
+Teriyaki chicken,dishes,163,25.7,1.6,6.0,200,0.0,"USDA FoodData Central, FDC id 2706433"
+Teriyaki shrimp,dishes,120,21.6,3.3,1.6,200,5.1,"USDA FoodData Central, FDC id 2706462"
+Beef and broccoli,dishes,160,10.4,5.1,10.6,250,1.4,"USDA FoodData Central, FDC id 2706738"
+Beef and vegetable stir-fry,dishes,102,10.7,4.4,4.8,250,1.9,"USDA FoodData Central, FDC id 2706751"
+Bibimbap,dishes,76,5.5,8.1,2.4,400,0.5,"USDA FoodData Central, FDC id 2708950"
+Tteokbokki (spicy rice cakes),dishes,131,4.1,19.6,4.0,250,0.3,"USDA FoodData Central, FDC id 2708957"
+Kimchi,vegetables,15,1.1,2.4,0.5,50,23.3,"USDA FoodData Central, FDC id 2710077"
+Chicken curry with rice,dishes,116,5.0,15.1,4.0,350,0.3,"USDA FoodData Central, FDC id 2706438"
+Beef curry with rice,dishes,119,5.6,15.1,4.0,350,0.3,"USDA FoodData Central, FDC id 2706389"
+Vegetable curry with rice,dishes,103,2.0,16.5,3.3,350,0.5,"USDA FoodData Central, FDC id 2710068"
+Chicken biryani,dishes,104,7.2,13.6,2.4,350,0.2,"USDA FoodData Central, FDC id 2706538"
+Biryani with meat,dishes,145,8.5,12.2,6.8,350,0.8,"USDA FoodData Central, FDC id 2706490"
+Palak paneer,dishes,101,5.4,4.3,7.0,250,1.0,"USDA FoodData Central, FDC id 2709631"
+Dal (Indian lentils),dishes,145,8.6,19.2,4.3,200,3.4,"USDA FoodData Central, FDC id 2707427"
+Coconut chicken curry,dishes,125,10.6,4.1,6.9,250,3.4,"Ciqual 2025 (Anses), code 25174"
+"Shrimp dumplings, steamed",dishes,172,5.5,23.2,5.5,120,4.5,"Ciqual 2025 (Anses), code 25110"
+"Vegetable gyoza, fried",dishes,192,8.8,14.1,11.1,120,0.3,"USDA FoodData Central, FDC id 2708706"
+"Meat gyoza, fried",dishes,192,8.8,14.1,11.1,120,0.3,"USDA FoodData Central, FDC id 2708705"
+Bao bun with meat,dishes,273,11.2,39.8,7.6,120,0.4,"USDA FoodData Central, FDC id 2708724"
+"Spring roll, fresh",dishes,103,4.6,16.6,1.8,100,1.9,"Ciqual 2025 (Anses), code 25419"
+Egg roll with chicken,dishes,266,7.6,27.0,14.1,90,0.3,"USDA FoodData Central, FDC id 2708703"
+Samosa,dishes,310,5.1,33.2,17.5,100,0.1,"USDA FoodData Central, FDC id 2708730"
+Vegetable tempura,dishes,239,3.8,20.4,15.8,150,0.1,"USDA FoodData Central, FDC id 2710065"
+"Soba noodles, cooked",grains,99,5.1,21.4,0.1,180,8.0,"USDA FoodData Central, FDC id 168907"
+"Tofu, fried",legumes,270,18.8,8.9,20.2,100,8.3,"USDA FoodData Central, FDC id 172451"
+Congee with egg,dishes,60,3.1,6.9,2.1,350,2.2,"USDA FoodData Central, FDC id 2708984"
+Lychee,fruit,66,0.8,16.5,0.4,100,11.2,"USDA FoodData Central, FDC id 2709240"
+Bubble tea,drinks,55,0.4,10.3,1.4,400,0.9,"USDA FoodData Central, FDC id 2710508"

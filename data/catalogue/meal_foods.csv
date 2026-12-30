@@ -1,0 +1,976 @@
+meal,group,food
+Breakfast,Eggs,Scrambled eggs with milk
+Breakfast,Eggs,"Egg, fried"
+Breakfast,Eggs,"Egg, whole, boiled"
+Breakfast,Eggs,"Omelette, 2 eggs, plain"
+Breakfast,Eggs,Cheese omelette
+Breakfast,Eggs,Vegetable omelette
+Breakfast,Eggs,Eggs with bacon and toast
+Breakfast,Eggs,Egg white
+Breakfast,Eggs,"Egg, poached"
+Breakfast,Eggs,Hash browns
+Breakfast,Eggs,"Egg, soft-boiled"
+Breakfast,Eggs,Omelette with mushrooms
+Breakfast,Bread & toast,Toast with butter and jam
+Breakfast,Bread & toast,Avocado toast
+Breakfast,Bread & toast,Toast with peanut butter
+Breakfast,Bread & toast,"Toast sandwich, ham and cheese, approx."
+Breakfast,Bread & toast,Whole wheat bread
+Breakfast,Bread & toast,White bread
+Breakfast,Bread & toast,Rye bread
+Breakfast,Bread & toast,"Bread roll, white"
+Breakfast,Bread & toast,"Kifla (bread roll), approx."
+Breakfast,Bread & toast,Bagel
+Breakfast,Bread & toast,English muffin
+Breakfast,Bread & toast,"Croissant, butter"
+Breakfast,Bread & toast,"Lepinja (flatbread), approx."
+Breakfast,Bread & toast,Pita bread
+Breakfast,Bread & toast,"Rice cake with peanut butter, approx."
+Breakfast,Bread & toast,Rice cakes
+Breakfast,Bread & toast,Grilled cheese sandwich
+Breakfast,Bread & toast,Baguette
+Breakfast,Bread & toast,Rusk (dvopek)
+Breakfast,Bread & toast,Crispbread
+Breakfast,Bakery & Balkan,"Burek with cheese, approx."
+Breakfast,Bakery & Balkan,"Burek with meat, approx."
+Breakfast,Bakery & Balkan,"Burek with spinach, approx."
+Breakfast,Bakery & Balkan,"Pita / gibanica with cheese, approx."
+Breakfast,Bakery & Balkan,"Pita with cheese (sirenje), approx."
+Breakfast,Bakery & Balkan,"Mekici (fried dough), approx."
+Breakfast,Bakery & Balkan,"Kachamak (cornmeal) with sirenje, approx."
+Breakfast,Bakery & Balkan,"Zelnik (leek or spinach pie), approx."
+Breakfast,Yogurt & cheese,"Yogurt, plain, whole milk (kiselo mleko type)"
+Breakfast,Yogurt & cheese,"Yogurt, plain, low fat"
+Breakfast,Yogurt & cheese,"Greek yogurt, 0% fat"
+Breakfast,Yogurt & cheese,"Greek yogurt, 2% fat"
+Breakfast,Yogurt & cheese,"Greek yogurt, 5% fat"
+Breakfast,Yogurt & cheese,"Greek yogurt with honey, approx."
+Breakfast,Yogurt & cheese,Greek yogurt with berries
+Breakfast,Yogurt & cheese,Skyr
+Breakfast,Yogurt & cheese,Fruit yogurt
+Breakfast,Yogurt & cheese,"Cottage cheese, low fat"
+Breakfast,Yogurt & cheese,"Cottage cheese, 4% fat"
+Breakfast,Yogurt & cheese,Quark / urda (low-fat curd cheese)
+Breakfast,Yogurt & cheese,White brined cheese (sirenje / feta)
+Breakfast,Yogurt & cheese,Kashkaval (yellow cheese)
+Breakfast,Yogurt & cheese,Cream cheese
+Breakfast,Yogurt & cheese,Cheddar
+Breakfast,Yogurt & cheese,Mozzarella
+Breakfast,Yogurt & cheese,"Mozzarella, light"
+Breakfast,Yogurt & cheese,Ricotta
+Breakfast,Yogurt & cheese,Halloumi
+Breakfast,Yogurt & cheese,Sour cream 20% (pavlaka)
+Breakfast,Yogurt & cheese,Cottage cheese with fruit
+Breakfast,Yogurt & cheese,Gouda
+Breakfast,Yogurt & cheese,Emmental
+Breakfast,Yogurt & cheese,Edam
+Breakfast,Yogurt & cheese,Camembert
+Breakfast,Yogurt & cheese,Brie
+Breakfast,Yogurt & cheese,"Goat cheese, fresh"
+Breakfast,Yogurt & cheese,"Quark, plain, 2-3% fat"
+Breakfast,Ham & sausage,"Ham, sliced"
+Breakfast,Ham & sausage,Turkey ham slices
+Breakfast,Ham & sausage,"Bacon, cooked"
+Breakfast,Ham & sausage,Chicken sausage
+Breakfast,Ham & sausage,Smoked salmon
+Breakfast,Ham & sausage,Salami
+Breakfast,Ham & sausage,"Pork sausage, cooked"
+Breakfast,Ham & sausage,"Sujuk (dry beef sausage), approx."
+Breakfast,Ham & sausage,Prosciutto (dry-cured ham)
+Breakfast,Ham & sausage,Mortadella
+Breakfast,Ham & sausage,Frankfurter sausage
+Breakfast,Spreads,Butter
+Breakfast,Spreads,Jam
+Breakfast,Spreads,Honey
+Breakfast,Spreads,Peanut butter
+Breakfast,Spreads,Nutella-type hazelnut spread
+Breakfast,Spreads,"Ajvar (roasted pepper spread), approx."
+Breakfast,Spreads,"Kajmak (clotted cream), approx."
+Breakfast,Spreads,Almond butter
+Breakfast,Spreads,Maple syrup
+Breakfast,Spreads,Margarine
+Breakfast,Spreads,"Pindjur, approx."
+Breakfast,Spreads,Halva (tahini)
+Breakfast,Oats & cereal,Oatmeal with milk and banana
+Breakfast,Oats & cereal,"Oatmeal, cooked with water"
+Breakfast,Oats & cereal,"Overnight oats with milk, approx."
+Breakfast,Oats & cereal,Cornflakes with milk
+Breakfast,Oats & cereal,Muesli with yogurt
+Breakfast,Oats & cereal,Granola
+Breakfast,Oats & cereal,"Muesli, no added sugar"
+Breakfast,Oats & cereal,Cornflakes
+Breakfast,Oats & cereal,Puffed rice cereal
+Breakfast,Oats & cereal,"Oats, dry"
+Breakfast,Oats & cereal,Semolina porridge (griz)
+Breakfast,Oats & cereal,Bran flakes
+Breakfast,Oats & cereal,Congee with egg
+Breakfast,Sweet breakfast,"Pancakes (palachinki), plain, approx."
+Breakfast,Sweet breakfast,French toast
+Breakfast,Sweet breakfast,Waffles
+Breakfast,Sweet breakfast,Chocolate croissant
+Breakfast,Sweet breakfast,Fruit muffin
+Breakfast,Sweet breakfast,Chocolate muffin
+Breakfast,Sweet breakfast,Cinnamon roll
+Breakfast,Sweet breakfast,Banana bread
+Breakfast,Sweet breakfast,Brioche
+Breakfast,Sweet breakfast,Crepe with chocolate hazelnut spread
+Breakfast,Sweet breakfast,Crepe with jam
+Breakfast,Fruit,Banana
+Breakfast,Fruit,Apple
+Breakfast,Fruit,Orange
+Breakfast,Fruit,Strawberries
+Breakfast,Fruit,Blueberries
+Breakfast,Fruit,Kiwi
+Breakfast,Fruit,Raspberries
+Breakfast,Fruit,Grapefruit
+Breakfast,Fruit,"Fruit salad, fresh"
+Breakfast,Fruit,Avocado
+Breakfast,Fruit,"Apple sauce, unsweetened"
+Breakfast,Fruit,Apricot
+Breakfast,Fruit,Blackberries
+Breakfast,Fruit,Cherries
+Breakfast,Fruit,Dates
+Breakfast,Fruit,Dried apricots
+Breakfast,Fruit,Dried figs
+Breakfast,Fruit,"Figs, fresh"
+Breakfast,Fruit,Grapes
+Breakfast,Fruit,Mango
+Breakfast,Fruit,"Melon, cantaloupe"
+Breakfast,Fruit,Nectarine
+Breakfast,Fruit,Peach
+Breakfast,Fruit,Pear
+Breakfast,Fruit,Pineapple
+Breakfast,Fruit,Plum
+Breakfast,Fruit,Pomegranate
+Breakfast,Fruit,Prunes (dried plums)
+Breakfast,Fruit,Raisins
+Breakfast,Fruit,Tangerine
+Breakfast,Fruit,Watermelon
+Breakfast,Fruit,Persimmon (Japanese apple)
+Breakfast,Fruit,Papaya
+Breakfast,Vegetables on the side,Olives
+Breakfast,Vegetables on the side,Cucumber
+Breakfast,Vegetables on the side,Green bell pepper
+Breakfast,Vegetables on the side,Mushrooms
+Breakfast,Vegetables on the side,Red bell pepper
+Breakfast,Vegetables on the side,Tomato
+Breakfast,Nuts & seeds,Almonds
+Breakfast,Nuts & seeds,Chia seeds
+Breakfast,Nuts & seeds,Flaxseed
+Breakfast,Nuts & seeds,Hazelnuts
+Breakfast,Nuts & seeds,Hemp seeds
+Breakfast,Nuts & seeds,Walnuts
+Breakfast,Drinks,Black coffee
+Breakfast,Drinks,Coffee with milk
+Breakfast,Drinks,Cappuccino (whole milk)
+Breakfast,Drinks,Espresso
+Breakfast,Drinks,"Turkish coffee, no sugar"
+Breakfast,Drinks,"Black tea, unsweetened"
+Breakfast,Drinks,"Milk, 2% fat"
+Breakfast,Drinks,"Milk, 2.8% fat"
+Breakfast,Drinks,"Milk, whole 3.5%"
+Breakfast,Drinks,"Milk, skim"
+Breakfast,Drinks,Orange juice
+Breakfast,Drinks,Kefir
+Breakfast,Drinks,Ayran
+Breakfast,Drinks,Chocolate milk
+Breakfast,Drinks,"Smoothie, banana and milk, approx."
+Breakfast,Drinks,Protein shake with 2% milk (1 scoop)
+Breakfast,Drinks,Protein shake with water (1 scoop)
+Breakfast,Drinks,Oat milk
+Breakfast,Drinks,"Soy milk, unsweetened"
+Breakfast,Drinks,"Almond milk, unsweetened"
+Breakfast,Drinks,Water
+Breakfast,Drinks,Apple juice
+Breakfast,Drinks,Caffe latte
+Breakfast,Drinks,Iced latte
+Breakfast,Drinks,Hot chocolate
+Breakfast,Drinks,"Green tea, unsweetened"
+Breakfast,Drinks,Grapefruit juice
+Breakfast,Drinks,Tomato juice
+Lunch,Meals,Chicken with rice and broccoli
+Lunch,Meals,Chicken with potatoes and salad
+Lunch,Meals,"Pasta bolognese, approx."
+Lunch,Meals,Steak with baked potato and salad
+Lunch,Meals,Goulash with mashed potato
+Lunch,Meals,Salmon with potatoes and green beans
+Lunch,Meals,Tuna pasta
+Lunch,Meals,Pasta with tomato sauce and cheese
+Lunch,Meals,Shrimp with rice
+Lunch,Meals,Rice with vegetables
+Lunch,Meals,Chicken wrap
+Lunch,Meals,Lasagna with meat
+Lunch,Meals,Macaroni and cheese
+Lunch,Meals,Beef stroganoff with noodles
+Lunch,Meals,Fried rice with chicken
+Lunch,Meals,Paella
+Lunch,Meals,Beef curry
+Lunch,Meals,Meatballs in white sauce
+Lunch,Meals,Meatloaf
+Lunch,Meals,Chicken cordon bleu
+Lunch,Meals,Eggplant parmesan
+Lunch,Meals,Chicken fajita
+Lunch,Meals,Pasta carbonara
+Lunch,Meals,Seafood risotto
+Lunch,Meals,Vegetable risotto
+Lunch,Meals,"Ravioli with cheese, cooked"
+Lunch,Meals,Couscous with chicken
+Lunch,Meals,Shepherd's pie with meat
+Lunch,Meals,Stuffed tomatoes
+Lunch,Meals,Sauerkraut with meat
+Lunch,Meals,Quiche Lorraine
+Lunch,Meals,Vegetable tart
+Lunch,Balkan dishes,"Sarma (cabbage rolls), approx."
+Lunch,Balkan dishes,"Polneti piperki (stuffed peppers), approx."
+Lunch,Balkan dishes,"Musaka (potato and minced meat), approx."
+Lunch,Balkan dishes,"Turli tava (baked vegetables), approx."
+Lunch,Balkan dishes,"Selsko meso, approx."
+Lunch,Balkan dishes,"Pastrmajlija, approx."
+Lunch,Balkan dishes,"Cevapi, grilled (approx.)"
+Lunch,Balkan dishes,"Kebapi in lepinja with onion, approx."
+Lunch,Balkan dishes,"Pljeskavica in lepinja, approx."
+Lunch,Balkan dishes,"Zelnik (leek or spinach pie), approx."
+Lunch,Balkan dishes,"Burek with cheese, approx."
+Lunch,Balkan dishes,"Burek with meat, approx."
+Lunch,Balkan dishes,"Burek with spinach, approx."
+Lunch,Balkan dishes,"Kachamak (cornmeal) with sirenje, approx."
+Lunch,Balkan dishes,"Pita / gibanica with cheese, approx."
+Lunch,Balkan dishes,Vine leaves stuffed with rice (dolma)
+Lunch,Asian dishes,"Sushi roll, California"
+Lunch,Asian dishes,"Sushi roll, shrimp"
+Lunch,Asian dishes,"Sushi roll, avocado"
+Lunch,Asian dishes,"Sushi roll, vegetable"
+Lunch,Asian dishes,"Sushi roll, eel"
+Lunch,Asian dishes,Nigiri with salmon
+Lunch,Asian dishes,Nigiri with tuna
+Lunch,Asian dishes,Nigiri with shrimp
+Lunch,Asian dishes,Nigiri with egg
+Lunch,Asian dishes,Ramen with chicken
+Lunch,Asian dishes,Ramen with beef
+Lunch,Asian dishes,Ramen with meat and egg
+Lunch,Asian dishes,"Ramen, vegetarian"
+Lunch,Asian dishes,Pho with meat
+Lunch,Asian dishes,Pad Thai with chicken
+Lunch,Asian dishes,Pad Thai with seafood
+Lunch,Asian dishes,Lo mein with chicken
+Lunch,Asian dishes,Lo mein with beef
+Lunch,Asian dishes,Lo mein with shrimp
+Lunch,Asian dishes,Chow mein with chicken
+Lunch,Asian dishes,Kung pao chicken
+Lunch,Asian dishes,General Tso chicken
+Lunch,Asian dishes,Orange chicken
+Lunch,Asian dishes,Sesame chicken
+Lunch,Asian dishes,Sweet and sour chicken
+Lunch,Asian dishes,Teriyaki chicken
+Lunch,Asian dishes,Teriyaki shrimp
+Lunch,Asian dishes,Beef and broccoli
+Lunch,Asian dishes,Beef and vegetable stir-fry
+Lunch,Asian dishes,Bibimbap
+Lunch,Asian dishes,Tteokbokki (spicy rice cakes)
+Lunch,Asian dishes,Chicken curry with rice
+Lunch,Asian dishes,Beef curry with rice
+Lunch,Asian dishes,Vegetable curry with rice
+Lunch,Asian dishes,Chicken biryani
+Lunch,Asian dishes,Biryani with meat
+Lunch,Asian dishes,Palak paneer
+Lunch,Asian dishes,Dal (Indian lentils)
+Lunch,Asian dishes,Coconut chicken curry
+Lunch,Asian dishes,"Shrimp dumplings, steamed"
+Lunch,Asian dishes,"Vegetable gyoza, fried"
+Lunch,Asian dishes,"Meat gyoza, fried"
+Lunch,Asian dishes,Bao bun with meat
+Lunch,Asian dishes,"Spring roll, fresh"
+Lunch,Asian dishes,Egg roll with chicken
+Lunch,Asian dishes,Vegetable tempura
+Lunch,Chicken & meat,"Chicken breast, cooked"
+Lunch,Chicken & meat,"Chicken thigh, cooked, skinless"
+Lunch,Chicken & meat,"Roast chicken, meat and skin"
+Lunch,Chicken & meat,"Chicken drumstick, roasted, with skin"
+Lunch,Chicken & meat,"Chicken wings, roasted"
+Lunch,Chicken & meat,"Turkey breast, roasted"
+Lunch,Chicken & meat,"Beef sirloin steak, cooked"
+Lunch,Chicken & meat,"Beef ribeye steak, grilled"
+Lunch,Chicken & meat,"Beef chuck, braised (goulash meat)"
+Lunch,Chicken & meat,"Ground beef 90% lean, cooked"
+Lunch,Chicken & meat,"Ground beef 80% lean, cooked"
+Lunch,Chicken & meat,"Ground turkey, cooked"
+Lunch,Chicken & meat,"Pljeskavica (grilled burger patty), approx."
+Lunch,Chicken & meat,"Pork chop, grilled"
+Lunch,Chicken & meat,"Pork loin, cooked"
+Lunch,Chicken & meat,"Pork tenderloin, roasted"
+Lunch,Chicken & meat,"Pork sausage, cooked"
+Lunch,Chicken & meat,"Veal, roasted"
+Lunch,Chicken & meat,"Lamb leg, roasted"
+Lunch,Chicken & meat,"Chicken doner meat, approx."
+Lunch,Chicken & meat,"Beef liver, cooked"
+Lunch,Chicken & meat,"Chicken liver, cooked"
+Lunch,Chicken & meat,Chicken sausage
+Lunch,Chicken & meat,"Duck, roasted, meat only"
+Lunch,Chicken & meat,"Rabbit, cooked"
+Lunch,Chicken & meat,"Sujuk (dry beef sausage), approx."
+Lunch,Chicken & meat,Roast beef
+Lunch,Chicken & meat,Lamb chop
+Lunch,Chicken & meat,Pulled pork with barbecue sauce
+Lunch,Chicken & meat,Frankfurter sausage
+Lunch,Fish,"Salmon, cooked"
+Lunch,Fish,"Tuna steak, grilled"
+Lunch,Fish,"Tuna, canned in water"
+Lunch,Fish,"Tuna, canned in oil, drained"
+Lunch,Fish,"Trout, cooked"
+Lunch,Fish,"Sea bass, baked"
+Lunch,Fish,"Sea bream (orada), grilled, approx."
+Lunch,Fish,"Cod, cooked"
+Lunch,Fish,"Hake, baked"
+Lunch,Fish,"Mackerel, baked"
+Lunch,Fish,"Tilapia, baked"
+Lunch,Fish,"Pangasius fillet, cooked"
+Lunch,Fish,"Sardines, canned"
+Lunch,Fish,"Shrimp, cooked"
+Lunch,Fish,"Squid, grilled"
+Lunch,Fish,"Mussels, cooked"
+Lunch,Fish,"Fish sticks, baked"
+Lunch,Fish,"Anchovies, canned in oil"
+Lunch,Fish,Smoked salmon
+Lunch,Fish,"Sushi roll, salmon"
+Lunch,Fish,"Sushi roll, tuna"
+Lunch,Fish,Fish cake
+Lunch,Fish,"Octopus, cooked"
+Lunch,Fish,"Herring, grilled"
+Lunch,Fish,"Pollock, cooked"
+Lunch,Vegetarian protein,Tempeh
+Lunch,Vegetarian protein,"Tofu, firm"
+Lunch,Vegetarian protein,Edamame
+Lunch,Vegetarian protein,"Tofu, fried"
+Lunch,"Rice, pasta & potatoes","White rice, cooked"
+Lunch,"Rice, pasta & potatoes","Basmati rice, cooked"
+Lunch,"Rice, pasta & potatoes","Brown rice, cooked"
+Lunch,"Rice, pasta & potatoes","Pasta, cooked"
+Lunch,"Rice, pasta & potatoes","Pasta, whole wheat, cooked"
+Lunch,"Rice, pasta & potatoes","Potato, boiled"
+Lunch,"Rice, pasta & potatoes","Potato, baked with skin"
+Lunch,"Rice, pasta & potatoes",Mashed potato with milk and butter
+Lunch,"Rice, pasta & potatoes",French fries
+Lunch,"Rice, pasta & potatoes","Sweet potato, baked"
+Lunch,"Rice, pasta & potatoes","Couscous, cooked"
+Lunch,"Rice, pasta & potatoes","Bulgur, cooked"
+Lunch,"Rice, pasta & potatoes","Quinoa, cooked"
+Lunch,"Rice, pasta & potatoes","Gnocchi, cooked"
+Lunch,"Rice, pasta & potatoes","Egg noodles, cooked"
+Lunch,"Rice, pasta & potatoes","Rice noodles, cooked"
+Lunch,"Rice, pasta & potatoes","Polenta, cooked"
+Lunch,"Rice, pasta & potatoes",White bread
+Lunch,"Rice, pasta & potatoes",Whole wheat bread
+Lunch,"Rice, pasta & potatoes","Lepinja (flatbread), approx."
+Lunch,"Rice, pasta & potatoes","Barley, cooked"
+Lunch,"Rice, pasta & potatoes","Buckwheat, cooked"
+Lunch,"Rice, pasta & potatoes",Roasted potatoes
+Lunch,"Rice, pasta & potatoes",Rice pilaf
+Lunch,"Rice, pasta & potatoes",Potato gratin
+Lunch,"Rice, pasta & potatoes","Soba noodles, cooked"
+Lunch,Vegetables,Broccoli
+Lunch,Vegetables,"Green beans, cooked"
+Lunch,Vegetables,Carrot
+Lunch,Vegetables,Tomato
+Lunch,Vegetables,Cucumber
+Lunch,Vegetables,Lettuce
+Lunch,Vegetables,Spinach
+Lunch,Vegetables,Zucchini
+Lunch,Vegetables,Cauliflower
+Lunch,Vegetables,Mushrooms
+Lunch,Vegetables,Red bell pepper
+Lunch,Vegetables,"Eggplant, grilled"
+Lunch,Vegetables,Cabbage
+Lunch,Vegetables,"Corn, boiled"
+Lunch,Vegetables,Asparagus
+Lunch,Vegetables,"Frozen mixed vegetables, cooked"
+Lunch,Vegetables,"Beetroot, cooked"
+Lunch,Vegetables,"Pickled peppers (turshija), approx."
+Lunch,Vegetables,"Ajvar (roasted pepper spread), approx."
+Lunch,Vegetables,Arugula
+Lunch,Vegetables,"Brussels sprouts, cooked"
+Lunch,Vegetables,Green bell pepper
+Lunch,Vegetables,"Hot pepper, fresh"
+Lunch,Vegetables,Kale
+Lunch,Vegetables,"Leek, cooked"
+Lunch,Vegetables,"Okra (bamja), cooked"
+Lunch,Vegetables,"Pumpkin, cooked"
+Lunch,Vegetables,Radish
+Lunch,Vegetables,Sauerkraut
+Lunch,Vegetables,Ratatouille
+Lunch,Vegetables,Cauliflower gratin
+Lunch,Vegetables,Kimchi
+Lunch,Soups & salads,"Chorba (chicken soup), approx."
+Lunch,Soups & salads,"Lentil soup, approx."
+Lunch,Soups & salads,"Tarator / cold yogurt cucumber soup, approx."
+Lunch,Soups & salads,Greek salad
+Lunch,Soups & salads,"Shopska salad, approx."
+Lunch,Soups & salads,"Chicken caesar salad, approx."
+Lunch,Soups & salads,Tuna salad
+Lunch,Soups & salads,"Mixed salad with olive oil dressing, approx."
+Lunch,Soups & salads,Tomato soup
+Lunch,Soups & salads,Cream of mushroom soup
+Lunch,Soups & salads,Vegetable soup
+Lunch,Soups & salads,Meatball soup
+Lunch,Soups & salads,Caprese salad
+Lunch,Soups & salads,"Cobb salad, no dressing"
+Lunch,Soups & salads,Pasta salad with tuna
+Lunch,Soups & salads,Coleslaw
+Lunch,Soups & salads,"Potato salad, German style"
+Lunch,Soups & salads,Potato salad with mayonnaise
+Lunch,Soups & salads,Minestrone soup
+Lunch,Soups & salads,Gazpacho
+Lunch,Soups & salads,Tabbouleh with vegetables
+Lunch,Soups & salads,Miso soup
+Lunch,Soups & salads,Hot and sour soup
+Lunch,Soups & salads,Wonton soup
+Lunch,Soups & salads,Egg drop soup
+Lunch,Bread,"Bread roll, white"
+Lunch,Bread,Corn tortilla
+Lunch,Bread,"Kifla (bread roll), approx."
+Lunch,Bread,Pita bread
+Lunch,Bread,Rye bread
+Lunch,Bread,Wheat tortilla
+Lunch,Bread,Baguette
+Lunch,Sandwiches & fast food,"Sandwich, chicken and salad (approx.)"
+Lunch,Sandwiches & fast food,"Toast sandwich, ham and cheese, approx."
+Lunch,Sandwiches & fast food,"Pizza, margherita"
+Lunch,Sandwiches & fast food,"Pizza capricciosa, approx."
+Lunch,Sandwiches & fast food,"Pizza, pepperoni"
+Lunch,Sandwiches & fast food,"Hamburger, approx."
+Lunch,Sandwiches & fast food,"Cheeseburger, approx."
+Lunch,Sandwiches & fast food,"Kebab in flatbread, approx."
+Lunch,Sandwiches & fast food,"Shawarma wrap, chicken, approx."
+Lunch,Sandwiches & fast food,"Pita with meat and fries (gyros), approx."
+Lunch,Sandwiches & fast food,"Fried chicken, breaded"
+Lunch,Sandwiches & fast food,Chicken nuggets
+Lunch,Sandwiches & fast food,"Hot dog in bun, approx."
+Lunch,Sandwiches & fast food,Falafel
+Lunch,Sandwiches & fast food,Onion rings
+Lunch,Sandwiches & fast food,"Pita with cheese (sirenje), approx."
+Lunch,Sandwiches & fast food,Grilled cheese sandwich
+Lunch,Sandwiches & fast food,Burrito
+Lunch,Sandwiches & fast food,Taco with meat
+Lunch,Sandwiches & fast food,Chicken quesadilla
+Lunch,Sandwiches & fast food,Chicken burger in a bun
+Lunch,Sandwiches & fast food,"Turkey sandwich, whole wheat"
+Lunch,Sandwiches & fast food,"Tuna salad sandwich, whole wheat"
+Lunch,Sandwiches & fast food,"Bacon, lettuce and tomato sandwich"
+Lunch,Sandwiches & fast food,"Baguette sandwich, ham and butter"
+Lunch,Sandwiches & fast food,Panini with cheese
+Lunch,Sauces & toppings,Halloumi
+Lunch,Sauces & toppings,Light mayonnaise
+Lunch,Sauces & toppings,Mayonnaise
+Lunch,Sauces & toppings,Mozzarella
+Lunch,Sauces & toppings,"Mozzarella, light"
+Lunch,Sauces & toppings,Olives
+Lunch,Sauces & toppings,Parmesan
+Lunch,Sauces & toppings,Pesto
+Lunch,Sauces & toppings,"Pindjur, approx."
+Lunch,Sauces & toppings,Sour cream 20% (pavlaka)
+Lunch,Sauces & toppings,White brined cheese (sirenje / feta)
+Lunch,Sauces & toppings,Tzatziki
+Lunch,Drinks,Water
+Lunch,Drinks,Ayran
+Lunch,Drinks,Coca-Cola Zero / diet cola
+Lunch,Drinks,Cola
+Lunch,Drinks,"Lemonade, homemade"
+Lunch,Drinks,Orange juice
+Lunch,Drinks,Apple juice
+Lunch,Drinks,"Black tea, unsweetened"
+Lunch,Drinks,Tomato juice
+Lunch,Drinks,Sparkling water
+Lunch,Drinks,"Iced tea, sweetened"
+Dinner,Light dinner,"Omelette, 2 eggs, plain"
+Dinner,Light dinner,Vegetable omelette
+Dinner,Light dinner,Cheese omelette
+Dinner,Light dinner,"Sandwich, chicken and salad (approx.)"
+Dinner,Light dinner,"Cottage cheese, low fat"
+Dinner,Light dinner,"Greek yogurt, 2% fat"
+Dinner,Light dinner,"Yogurt, plain, whole milk (kiselo mleko type)"
+Dinner,Light dinner,"Cottage cheese, 4% fat"
+Dinner,Light dinner,"Egg, whole, boiled"
+Dinner,Light dinner,"Greek yogurt, 0% fat"
+Dinner,Light dinner,"Greek yogurt, 5% fat"
+Dinner,Light dinner,Scrambled eggs with milk
+Dinner,Light dinner,Skyr
+Dinner,Light dinner,"Yogurt, plain, low fat"
+Dinner,Light dinner,"Turkey sandwich, whole wheat"
+Dinner,Light dinner,"Tuna salad sandwich, whole wheat"
+Dinner,Light dinner,Caprese salad
+Dinner,Light dinner,Omelette with mushrooms
+Dinner,Light dinner,Quiche Lorraine
+Dinner,Light dinner,Vegetable tart
+Dinner,Light dinner,"Baguette sandwich, ham and butter"
+Dinner,Meals,Chicken with rice and broccoli
+Dinner,Meals,Chicken with potatoes and salad
+Dinner,Meals,"Pasta bolognese, approx."
+Dinner,Meals,Steak with baked potato and salad
+Dinner,Meals,Goulash with mashed potato
+Dinner,Meals,Salmon with potatoes and green beans
+Dinner,Meals,Tuna pasta
+Dinner,Meals,Pasta with tomato sauce and cheese
+Dinner,Meals,Shrimp with rice
+Dinner,Meals,Rice with vegetables
+Dinner,Meals,Chicken wrap
+Dinner,Meals,Lasagna with meat
+Dinner,Meals,Macaroni and cheese
+Dinner,Meals,Beef stroganoff with noodles
+Dinner,Meals,Fried rice with chicken
+Dinner,Meals,Paella
+Dinner,Meals,Beef curry
+Dinner,Meals,Meatballs in white sauce
+Dinner,Meals,Meatloaf
+Dinner,Meals,Chicken cordon bleu
+Dinner,Meals,Eggplant parmesan
+Dinner,Meals,Chicken fajita
+Dinner,Meals,Pasta carbonara
+Dinner,Meals,Seafood risotto
+Dinner,Meals,Vegetable risotto
+Dinner,Meals,"Ravioli with cheese, cooked"
+Dinner,Meals,Couscous with chicken
+Dinner,Meals,Shepherd's pie with meat
+Dinner,Meals,Stuffed tomatoes
+Dinner,Meals,Sauerkraut with meat
+Dinner,Balkan dishes,"Sarma (cabbage rolls), approx."
+Dinner,Balkan dishes,"Polneti piperki (stuffed peppers), approx."
+Dinner,Balkan dishes,"Musaka (potato and minced meat), approx."
+Dinner,Balkan dishes,"Turli tava (baked vegetables), approx."
+Dinner,Balkan dishes,"Selsko meso, approx."
+Dinner,Balkan dishes,"Pastrmajlija, approx."
+Dinner,Balkan dishes,"Cevapi, grilled (approx.)"
+Dinner,Balkan dishes,"Kebapi in lepinja with onion, approx."
+Dinner,Balkan dishes,"Pljeskavica in lepinja, approx."
+Dinner,Balkan dishes,"Zelnik (leek or spinach pie), approx."
+Dinner,Balkan dishes,"Burek with cheese, approx."
+Dinner,Balkan dishes,"Burek with meat, approx."
+Dinner,Balkan dishes,"Burek with spinach, approx."
+Dinner,Balkan dishes,"Kachamak (cornmeal) with sirenje, approx."
+Dinner,Balkan dishes,"Pita / gibanica with cheese, approx."
+Dinner,Balkan dishes,Vine leaves stuffed with rice (dolma)
+Dinner,Asian dishes,"Sushi roll, California"
+Dinner,Asian dishes,"Sushi roll, shrimp"
+Dinner,Asian dishes,"Sushi roll, avocado"
+Dinner,Asian dishes,"Sushi roll, vegetable"
+Dinner,Asian dishes,"Sushi roll, eel"
+Dinner,Asian dishes,Nigiri with salmon
+Dinner,Asian dishes,Nigiri with tuna
+Dinner,Asian dishes,Nigiri with shrimp
+Dinner,Asian dishes,Nigiri with egg
+Dinner,Asian dishes,Ramen with chicken
+Dinner,Asian dishes,Ramen with beef
+Dinner,Asian dishes,Ramen with meat and egg
+Dinner,Asian dishes,"Ramen, vegetarian"
+Dinner,Asian dishes,Pho with meat
+Dinner,Asian dishes,Pad Thai with chicken
+Dinner,Asian dishes,Pad Thai with seafood
+Dinner,Asian dishes,Lo mein with chicken
+Dinner,Asian dishes,Lo mein with beef
+Dinner,Asian dishes,Lo mein with shrimp
+Dinner,Asian dishes,Chow mein with chicken
+Dinner,Asian dishes,Kung pao chicken
+Dinner,Asian dishes,General Tso chicken
+Dinner,Asian dishes,Orange chicken
+Dinner,Asian dishes,Sesame chicken
+Dinner,Asian dishes,Sweet and sour chicken
+Dinner,Asian dishes,Teriyaki chicken
+Dinner,Asian dishes,Teriyaki shrimp
+Dinner,Asian dishes,Beef and broccoli
+Dinner,Asian dishes,Beef and vegetable stir-fry
+Dinner,Asian dishes,Bibimbap
+Dinner,Asian dishes,Tteokbokki (spicy rice cakes)
+Dinner,Asian dishes,Chicken curry with rice
+Dinner,Asian dishes,Beef curry with rice
+Dinner,Asian dishes,Vegetable curry with rice
+Dinner,Asian dishes,Chicken biryani
+Dinner,Asian dishes,Biryani with meat
+Dinner,Asian dishes,Palak paneer
+Dinner,Asian dishes,Dal (Indian lentils)
+Dinner,Asian dishes,Coconut chicken curry
+Dinner,Asian dishes,"Shrimp dumplings, steamed"
+Dinner,Asian dishes,"Vegetable gyoza, fried"
+Dinner,Asian dishes,"Meat gyoza, fried"
+Dinner,Asian dishes,Bao bun with meat
+Dinner,Asian dishes,"Spring roll, fresh"
+Dinner,Asian dishes,Egg roll with chicken
+Dinner,Asian dishes,Vegetable tempura
+Dinner,Chicken & meat,"Chicken breast, cooked"
+Dinner,Chicken & meat,"Chicken thigh, cooked, skinless"
+Dinner,Chicken & meat,"Roast chicken, meat and skin"
+Dinner,Chicken & meat,"Chicken drumstick, roasted, with skin"
+Dinner,Chicken & meat,"Chicken wings, roasted"
+Dinner,Chicken & meat,"Turkey breast, roasted"
+Dinner,Chicken & meat,"Beef sirloin steak, cooked"
+Dinner,Chicken & meat,"Beef ribeye steak, grilled"
+Dinner,Chicken & meat,"Beef chuck, braised (goulash meat)"
+Dinner,Chicken & meat,"Ground beef 90% lean, cooked"
+Dinner,Chicken & meat,"Ground beef 80% lean, cooked"
+Dinner,Chicken & meat,"Ground turkey, cooked"
+Dinner,Chicken & meat,"Pljeskavica (grilled burger patty), approx."
+Dinner,Chicken & meat,"Pork chop, grilled"
+Dinner,Chicken & meat,"Pork loin, cooked"
+Dinner,Chicken & meat,"Pork tenderloin, roasted"
+Dinner,Chicken & meat,"Pork sausage, cooked"
+Dinner,Chicken & meat,"Veal, roasted"
+Dinner,Chicken & meat,"Lamb leg, roasted"
+Dinner,Chicken & meat,"Chicken doner meat, approx."
+Dinner,Chicken & meat,"Beef liver, cooked"
+Dinner,Chicken & meat,"Chicken liver, cooked"
+Dinner,Chicken & meat,Chicken sausage
+Dinner,Chicken & meat,"Duck, roasted, meat only"
+Dinner,Chicken & meat,"Rabbit, cooked"
+Dinner,Chicken & meat,"Sujuk (dry beef sausage), approx."
+Dinner,Chicken & meat,Roast beef
+Dinner,Chicken & meat,Lamb chop
+Dinner,Chicken & meat,Pulled pork with barbecue sauce
+Dinner,Chicken & meat,Frankfurter sausage
+Dinner,Fish,"Salmon, cooked"
+Dinner,Fish,"Tuna steak, grilled"
+Dinner,Fish,"Tuna, canned in water"
+Dinner,Fish,"Tuna, canned in oil, drained"
+Dinner,Fish,"Trout, cooked"
+Dinner,Fish,"Sea bass, baked"
+Dinner,Fish,"Sea bream (orada), grilled, approx."
+Dinner,Fish,"Cod, cooked"
+Dinner,Fish,"Hake, baked"
+Dinner,Fish,"Mackerel, baked"
+Dinner,Fish,"Tilapia, baked"
+Dinner,Fish,"Pangasius fillet, cooked"
+Dinner,Fish,"Sardines, canned"
+Dinner,Fish,"Shrimp, cooked"
+Dinner,Fish,"Squid, grilled"
+Dinner,Fish,"Mussels, cooked"
+Dinner,Fish,"Fish sticks, baked"
+Dinner,Fish,"Anchovies, canned in oil"
+Dinner,Fish,Smoked salmon
+Dinner,Fish,"Sushi roll, salmon"
+Dinner,Fish,"Sushi roll, tuna"
+Dinner,Fish,Fish cake
+Dinner,Fish,"Octopus, cooked"
+Dinner,Fish,"Herring, grilled"
+Dinner,Fish,"Pollock, cooked"
+Dinner,Vegetarian protein,Tempeh
+Dinner,Vegetarian protein,"Tofu, firm"
+Dinner,Vegetarian protein,Edamame
+Dinner,Vegetarian protein,"Tofu, fried"
+Dinner,"Rice, pasta & potatoes","White rice, cooked"
+Dinner,"Rice, pasta & potatoes","Basmati rice, cooked"
+Dinner,"Rice, pasta & potatoes","Brown rice, cooked"
+Dinner,"Rice, pasta & potatoes","Pasta, cooked"
+Dinner,"Rice, pasta & potatoes","Pasta, whole wheat, cooked"
+Dinner,"Rice, pasta & potatoes","Potato, boiled"
+Dinner,"Rice, pasta & potatoes","Potato, baked with skin"
+Dinner,"Rice, pasta & potatoes",Mashed potato with milk and butter
+Dinner,"Rice, pasta & potatoes",French fries
+Dinner,"Rice, pasta & potatoes","Sweet potato, baked"
+Dinner,"Rice, pasta & potatoes","Couscous, cooked"
+Dinner,"Rice, pasta & potatoes","Bulgur, cooked"
+Dinner,"Rice, pasta & potatoes","Quinoa, cooked"
+Dinner,"Rice, pasta & potatoes","Gnocchi, cooked"
+Dinner,"Rice, pasta & potatoes","Egg noodles, cooked"
+Dinner,"Rice, pasta & potatoes","Rice noodles, cooked"
+Dinner,"Rice, pasta & potatoes","Polenta, cooked"
+Dinner,"Rice, pasta & potatoes",White bread
+Dinner,"Rice, pasta & potatoes",Whole wheat bread
+Dinner,"Rice, pasta & potatoes","Lepinja (flatbread), approx."
+Dinner,"Rice, pasta & potatoes","Barley, cooked"
+Dinner,"Rice, pasta & potatoes","Buckwheat, cooked"
+Dinner,"Rice, pasta & potatoes",Roasted potatoes
+Dinner,"Rice, pasta & potatoes",Rice pilaf
+Dinner,"Rice, pasta & potatoes",Potato gratin
+Dinner,"Rice, pasta & potatoes","Soba noodles, cooked"
+Dinner,Vegetables,Broccoli
+Dinner,Vegetables,"Green beans, cooked"
+Dinner,Vegetables,Carrot
+Dinner,Vegetables,Tomato
+Dinner,Vegetables,Cucumber
+Dinner,Vegetables,Lettuce
+Dinner,Vegetables,Spinach
+Dinner,Vegetables,Zucchini
+Dinner,Vegetables,Cauliflower
+Dinner,Vegetables,Mushrooms
+Dinner,Vegetables,Red bell pepper
+Dinner,Vegetables,"Eggplant, grilled"
+Dinner,Vegetables,Cabbage
+Dinner,Vegetables,"Corn, boiled"
+Dinner,Vegetables,Asparagus
+Dinner,Vegetables,"Frozen mixed vegetables, cooked"
+Dinner,Vegetables,"Beetroot, cooked"
+Dinner,Vegetables,"Pickled peppers (turshija), approx."
+Dinner,Vegetables,"Ajvar (roasted pepper spread), approx."
+Dinner,Vegetables,Arugula
+Dinner,Vegetables,"Brussels sprouts, cooked"
+Dinner,Vegetables,Green bell pepper
+Dinner,Vegetables,"Hot pepper, fresh"
+Dinner,Vegetables,Kale
+Dinner,Vegetables,"Leek, cooked"
+Dinner,Vegetables,"Okra (bamja), cooked"
+Dinner,Vegetables,"Pumpkin, cooked"
+Dinner,Vegetables,Radish
+Dinner,Vegetables,Sauerkraut
+Dinner,Vegetables,Ratatouille
+Dinner,Vegetables,Cauliflower gratin
+Dinner,Vegetables,Kimchi
+Dinner,Soups & salads,"Chorba (chicken soup), approx."
+Dinner,Soups & salads,"Lentil soup, approx."
+Dinner,Soups & salads,"Tarator / cold yogurt cucumber soup, approx."
+Dinner,Soups & salads,Greek salad
+Dinner,Soups & salads,"Shopska salad, approx."
+Dinner,Soups & salads,"Chicken caesar salad, approx."
+Dinner,Soups & salads,Tuna salad
+Dinner,Soups & salads,"Mixed salad with olive oil dressing, approx."
+Dinner,Soups & salads,Tomato soup
+Dinner,Soups & salads,Cream of mushroom soup
+Dinner,Soups & salads,Vegetable soup
+Dinner,Soups & salads,Meatball soup
+Dinner,Soups & salads,"Cobb salad, no dressing"
+Dinner,Soups & salads,Pasta salad with tuna
+Dinner,Soups & salads,Coleslaw
+Dinner,Soups & salads,"Potato salad, German style"
+Dinner,Soups & salads,Potato salad with mayonnaise
+Dinner,Soups & salads,Minestrone soup
+Dinner,Soups & salads,Gazpacho
+Dinner,Soups & salads,Tabbouleh with vegetables
+Dinner,Soups & salads,Miso soup
+Dinner,Soups & salads,Hot and sour soup
+Dinner,Soups & salads,Wonton soup
+Dinner,Soups & salads,Egg drop soup
+Dinner,Bread,"Bread roll, white"
+Dinner,Bread,Corn tortilla
+Dinner,Bread,"Kifla (bread roll), approx."
+Dinner,Bread,Pita bread
+Dinner,Bread,Rye bread
+Dinner,Bread,Wheat tortilla
+Dinner,Bread,Baguette
+Dinner,Pizza & fast food,"Pizza, margherita"
+Dinner,Pizza & fast food,"Pizza capricciosa, approx."
+Dinner,Pizza & fast food,"Pizza, pepperoni"
+Dinner,Pizza & fast food,"Hamburger, approx."
+Dinner,Pizza & fast food,"Cheeseburger, approx."
+Dinner,Pizza & fast food,"Kebab in flatbread, approx."
+Dinner,Pizza & fast food,"Shawarma wrap, chicken, approx."
+Dinner,Pizza & fast food,"Pita with meat and fries (gyros), approx."
+Dinner,Pizza & fast food,"Fried chicken, breaded"
+Dinner,Pizza & fast food,Chicken nuggets
+Dinner,Pizza & fast food,"Hot dog in bun, approx."
+Dinner,Pizza & fast food,Falafel
+Dinner,Pizza & fast food,Onion rings
+Dinner,Pizza & fast food,"Pita with cheese (sirenje), approx."
+Dinner,Pizza & fast food,"Toast sandwich, ham and cheese, approx."
+Dinner,Pizza & fast food,Burrito
+Dinner,Pizza & fast food,Taco with meat
+Dinner,Pizza & fast food,Chicken quesadilla
+Dinner,Pizza & fast food,Chicken burger in a bun
+Dinner,Pizza & fast food,Panini with cheese
+Dinner,Sauces & toppings,Halloumi
+Dinner,Sauces & toppings,Light mayonnaise
+Dinner,Sauces & toppings,Mayonnaise
+Dinner,Sauces & toppings,Mozzarella
+Dinner,Sauces & toppings,"Mozzarella, light"
+Dinner,Sauces & toppings,Olives
+Dinner,Sauces & toppings,Parmesan
+Dinner,Sauces & toppings,Pesto
+Dinner,Sauces & toppings,"Pindjur, approx."
+Dinner,Sauces & toppings,Sour cream 20% (pavlaka)
+Dinner,Sauces & toppings,White brined cheese (sirenje / feta)
+Dinner,Sauces & toppings,Tzatziki
+Dinner,Drinks,Water
+Dinner,Drinks,Ayran
+Dinner,Drinks,Coca-Cola Zero / diet cola
+Dinner,Drinks,Cola
+Dinner,Drinks,"Lemonade, homemade"
+Dinner,Drinks,Orange juice
+Dinner,Drinks,Apple juice
+Dinner,Drinks,"Black tea, unsweetened"
+Dinner,Drinks,"Beer, regular"
+Dinner,Drinks,Red wine
+Dinner,Drinks,"Rakija, approx."
+Dinner,Drinks,"Green tea, unsweetened"
+Dinner,Drinks,Sparkling water
+Snack,Fruit,Banana
+Snack,Fruit,Apple
+Snack,Fruit,Orange
+Snack,Fruit,Tangerine
+Snack,Fruit,Grapes
+Snack,Fruit,Strawberries
+Snack,Fruit,Blueberries
+Snack,Fruit,Raspberries
+Snack,Fruit,Pear
+Snack,Fruit,Peach
+Snack,Fruit,Nectarine
+Snack,Fruit,Kiwi
+Snack,Fruit,Cherries
+Snack,Fruit,Plum
+Snack,Fruit,Apricot
+Snack,Fruit,Watermelon
+Snack,Fruit,"Melon, cantaloupe"
+Snack,Fruit,Pineapple
+Snack,Fruit,Mango
+Snack,Fruit,"Fruit salad, fresh"
+Snack,Fruit,Dates
+Snack,Fruit,Raisins
+Snack,Fruit,Dried apricots
+Snack,Fruit,Dried figs
+Snack,Fruit,Blackberries
+Snack,Fruit,"Figs, fresh"
+Snack,Fruit,Grapefruit
+Snack,Fruit,Pomegranate
+Snack,Fruit,Prunes (dried plums)
+Snack,Fruit,Persimmon (Japanese apple)
+Snack,Fruit,Papaya
+Snack,Fruit,Dried mango
+Snack,Fruit,Dried cranberries
+Snack,Fruit,Lychee
+Snack,Yogurt & light bites,Fruit yogurt
+Snack,Yogurt & light bites,"Greek yogurt with honey, approx."
+Snack,Yogurt & light bites,Greek yogurt with berries
+Snack,Yogurt & light bites,"Greek yogurt, 2% fat"
+Snack,Yogurt & light bites,Skyr
+Snack,Yogurt & light bites,"Yogurt, plain, low fat"
+Snack,Yogurt & light bites,Cottage cheese with fruit
+Snack,Yogurt & light bites,Apple with peanut butter
+Snack,Yogurt & light bites,"Rice cake with peanut butter, approx."
+Snack,Yogurt & light bites,Rice cakes
+Snack,Yogurt & light bites,"Hummus with vegetables, approx."
+Snack,Yogurt & light bites,"Egg, whole, boiled"
+Snack,Yogurt & light bites,"Greek yogurt, 0% fat"
+Snack,Yogurt & light bites,"Cottage cheese, 4% fat"
+Snack,Yogurt & light bites,"Cottage cheese, low fat"
+Snack,Yogurt & light bites,"Greek yogurt, 5% fat"
+Snack,Yogurt & light bites,Quark / urda (low-fat curd cheese)
+Snack,Yogurt & light bites,Cheddar
+Snack,Yogurt & light bites,Kashkaval (yellow cheese)
+Snack,Yogurt & light bites,"Overnight oats with milk, approx."
+Snack,Yogurt & light bites,"Yogurt, plain, whole milk (kiselo mleko type)"
+Snack,Yogurt & light bites,Mozzarella stick (string cheese)
+Snack,Yogurt & light bites,"Quark, plain, 2-3% fat"
+Snack,Yogurt & light bites,Quark with fruit
+Snack,Nuts,Almonds
+Snack,Nuts,Walnuts
+Snack,Nuts,Peanuts
+Snack,Nuts,Cashews
+Snack,Nuts,Hazelnuts
+Snack,Nuts,Pistachios
+Snack,Nuts,"Mixed nuts, roasted"
+Snack,Nuts,Trail mix
+Snack,Nuts,Granola bar
+Snack,Nuts,Brazil nuts
+Snack,Nuts,Macadamia nuts
+Snack,Nuts,Pumpkin seeds
+Snack,Nuts,Sunflower seeds
+Snack,Nuts,Roasted chestnuts
+Snack,Protein,Protein bar
+Snack,Protein,Protein pudding
+Snack,Protein,Protein shake with water (1 scoop)
+Snack,Protein,Protein shake with 2% milk (1 scoop)
+Snack,Protein,Protein chips
+Snack,Protein,Beef jerky
+Snack,Protein,Whey protein powder
+Snack,Protein,Whey isolate powder
+Snack,Protein,Casein protein powder
+Snack,Protein,Plant protein powder (pea/rice)
+Snack,Protein,Mass gainer powder
+Snack,Cookies & sweets,Chocolate chip cookies
+Snack,Cookies & sweets,Oat cookie
+Snack,Cookies & sweets,Oat cookies with chocolate chips
+Snack,Cookies & sweets,"Biscuits (plain, petit beurre)"
+Snack,Cookies & sweets,Chocolate sandwich cookies
+Snack,Cookies & sweets,Chocolate wafer
+Snack,Cookies & sweets,Dark chocolate 70%
+Snack,Cookies & sweets,Milk chocolate
+Snack,Cookies & sweets,Chocolate bar with caramel
+Snack,Cookies & sweets,Brownie
+Snack,Cookies & sweets,"Donut, glazed"
+Snack,Cookies & sweets,"Croissant, butter"
+Snack,Cookies & sweets,Chocolate croissant
+Snack,Cookies & sweets,Apple pie
+Snack,Cookies & sweets,"Ice cream, vanilla"
+Snack,Cookies & sweets,Frozen yogurt
+Snack,Cookies & sweets,"Rice pudding (sutlijash), approx."
+Snack,Cookies & sweets,"Baklava, approx."
+Snack,Cookies & sweets,"Tulumba, approx."
+Snack,Cookies & sweets,"Kadaif, approx."
+Snack,Cookies & sweets,Gummy candy
+Snack,Cookies & sweets,"Kifla (bread roll), approx."
+Snack,Cookies & sweets,Halva (tahini)
+Snack,Cookies & sweets,"Pancakes (palachinki), plain, approx."
+Snack,Cookies & sweets,Waffles
+Snack,Cookies & sweets,Fruit muffin
+Snack,Cookies & sweets,Chocolate muffin
+Snack,Cookies & sweets,Cinnamon roll
+Snack,Cookies & sweets,Banana bread
+Snack,Cookies & sweets,Chocolate pudding
+Snack,Cookies & sweets,Creme caramel (flan)
+Snack,Cookies & sweets,Butter cookies
+Snack,Cookies & sweets,Shortbread cookies
+Snack,Cookies & sweets,Ginger cookies
+Snack,Cookies & sweets,"Ice cream, chocolate"
+Snack,Cookies & sweets,Sorbet
+Snack,Cookies & sweets,Cheesecake
+Snack,Cookies & sweets,Tiramisu
+Snack,Cookies & sweets,Apple strudel
+Snack,Cookies & sweets,Jelly dessert
+Snack,Cookies & sweets,Brioche
+Snack,Cookies & sweets,Crepe with chocolate hazelnut spread
+Snack,Cookies & sweets,Crepe with jam
+Snack,Cookies & sweets,Panna cotta
+Snack,Cookies & sweets,Chocolate mousse
+Snack,Cookies & sweets,Eclair
+Snack,Cookies & sweets,Madeleine
+Snack,Cookies & sweets,Speculoos cookies
+Snack,Cookies & sweets,Apple tart
+Snack,Cookies & sweets,Lemon tart
+Snack,Cookies & sweets,Gingerbread
+Snack,Cookies & sweets,Nougat
+Snack,Cookies & sweets,Vanilla wafers
+Snack,Salty snacks,"Popcorn, air-popped"
+Snack,Salty snacks,Potato chips
+Snack,Salty snacks,"Corn snacks (smoki type), approx."
+Snack,Salty snacks,Salted pretzels
+Snack,Salty snacks,Salted crackers
+Snack,Salty snacks,"Crackers, whole grain"
+Snack,Salty snacks,"Sunflower seeds, roasted in shell (semki), edible part"
+Snack,Salty snacks,Banana chips
+Snack,Salty snacks,"Breadsticks, hard (grissini)"
+Snack,Salty snacks,Tortilla chips
+Snack,Salty snacks,Rusk (dvopek)
+Snack,Salty snacks,Crispbread
+Snack,Salty snacks,"Shrimp dumplings, steamed"
+Snack,Salty snacks,"Vegetable gyoza, fried"
+Snack,Salty snacks,"Meat gyoza, fried"
+Snack,Salty snacks,Bao bun with meat
+Snack,Salty snacks,"Spring roll, fresh"
+Snack,Salty snacks,Egg roll with chicken
+Snack,Salty snacks,Samosa
+Snack,Vegetables & dips,Hummus
+Snack,Vegetables & dips,Carrot
+Snack,Vegetables & dips,Cucumber
+Snack,Vegetables & dips,Red bell pepper
+Snack,Vegetables & dips,Tzatziki
+Snack,Vegetables & dips,Guacamole
+Snack,Drinks,Water
+Snack,Drinks,Coffee with milk
+Snack,Drinks,Cappuccino (whole milk)
+Snack,Drinks,Black coffee
+Snack,Drinks,"Smoothie, banana and milk, approx."
+Snack,Drinks,Chocolate milk
+Snack,Drinks,Kefir
+Snack,Drinks,Ayran
+Snack,Drinks,Orange juice
+Snack,Drinks,Apple juice
+Snack,Drinks,"Lemonade, homemade"
+Snack,Drinks,Coca-Cola Zero / diet cola
+Snack,Drinks,Cola
+Snack,Drinks,Sports drink
+Snack,Drinks,Energy drink
+Snack,Drinks,Coconut water
+Snack,Drinks,Espresso
+Snack,Drinks,"Turkish coffee, no sugar"
+Snack,Drinks,"Black tea, unsweetened"
+Snack,Drinks,"Milk, 2% fat"
+Snack,Drinks,Caffe latte
+Snack,Drinks,Iced latte
+Snack,Drinks,Hot chocolate
+Snack,Drinks,"Green tea, unsweetened"
+Snack,Drinks,Sparkling water
+Snack,Drinks,"Iced tea, sweetened"
+Snack,Drinks,Bubble tea

@@ -48,3 +48,90 @@ Standing Calf Raise Machine,machine,calves,isolation,5.0,10,0.5,0.9,1.3,0.8
 Seated Calf Raise Machine,machine,calves,isolation,5.0,5,0.25,0.45,0.65,0.8
 Cable Crunch,cable,core,isolation,5.0,5,0.3,0.5,0.7,0.7
 Ab Crunch Machine,machine,core,isolation,5.0,5,0.25,0.4,0.55,0.75
+Decline Bench Press,barbell,chest,compound,2.5,20,0.5,0.8,1.1,0.55
+Close-Grip Bench Press,barbell,triceps,compound,2.5,20,0.4,0.65,0.9,0.55
+Incline Chest Press Machine,machine,chest,compound,5.0,10,0.35,0.6,0.85,0.6
+Iso-Lateral Chest Press Machine,plate_loaded,chest,compound,5.0,10,0.4,0.7,1,0.6
+Smith Machine Incline Press,smith,chest,compound,2.5,15,0.35,0.6,0.85,0.55
+Low-to-High Cable Fly,cable,chest,isolation,2.5,2.5,0.06,0.11,0.18,0.6
+Close-Grip Lat Pulldown,cable,back,compound,5.0,10,0.45,0.7,0.95,0.65
+Single-Arm Cable Row,cable,back,compound,2.5,5,0.18,0.3,0.42,0.65
+Iso-Lateral Row Machine,plate_loaded,back,compound,5.0,10,0.4,0.7,1,0.65
+Pullover Machine,machine,back,isolation,5.0,10,0.25,0.4,0.55,0.65
+Trap Bar Deadlift,barbell,back/legs,compound,2.5,25,0.85,1.3,1.8,0.75
+Sumo Deadlift,barbell,back/legs,compound,2.5,20,0.8,1.2,1.7,0.75
+Rack Pull,barbell,back,compound,2.5,20,0.9,1.35,1.9,0.75
+Barbell Shrug,barbell,traps,isolation,2.5,20,0.6,1,1.4,0.65
+Dumbbell Shrug,dumbbell,traps,isolation,2.0,4,0.25,0.4,0.55,0.65
+Arnold Press,dumbbell,shoulders,compound,2.0,4,0.13,0.22,0.32,0.55
+Smith Machine Shoulder Press,smith,shoulders,compound,2.5,15,0.25,0.45,0.65,0.55
+Lateral Raise Machine,machine,shoulders,isolation,2.5,5,0.1,0.18,0.27,0.65
+Dumbbell Front Raise,dumbbell,shoulders,isolation,1.0,2,0.05,0.08,0.12,0.65
+Cable Upright Row,cable,shoulders,compound,2.5,5,0.2,0.32,0.45,0.6
+Reverse Cable Fly,cable,shoulders,isolation,2.5,2.5,0.04,0.07,0.11,0.65
+Barbell Curl,barbell,biceps,isolation,2.5,10,0.22,0.35,0.5,0.6
+Incline Dumbbell Curl,dumbbell,biceps,isolation,2.0,2,0.08,0.14,0.2,0.6
+Concentration Curl,dumbbell,biceps,isolation,2.0,2,0.08,0.14,0.2,0.6
+Cable Rope Hammer Curl,cable,biceps,isolation,2.5,5,0.2,0.32,0.45,0.65
+EZ-Bar Reverse Curl,barbell,forearms,isolation,2.5,10,0.15,0.24,0.34,0.6
+Dumbbell Wrist Curl,dumbbell,forearms,isolation,1.0,2,0.07,0.12,0.17,0.6
+Cable Rope Pushdown,cable,triceps,isolation,2.5,5,0.17,0.28,0.4,0.6
+Dumbbell Triceps Kickback,dumbbell,triceps,isolation,1.0,2,0.05,0.09,0.13,0.6
+Dumbbell Overhead Triceps Extension,dumbbell,triceps,isolation,2.0,4,0.15,0.25,0.35,0.6
+Front Squat,barbell,quads,compound,2.5,20,0.5,0.8,1.15,0.75
+Pendulum Squat Machine,plate_loaded,quads,compound,5.0,10,0.4,0.75,1.1,0.75
+Belt Squat Machine,plate_loaded,quads,compound,5.0,10,0.5,0.9,1.3,0.75
+Single-Leg Leg Press,plate_loaded,quads,compound,5.0,10,0.45,0.8,1.2,0.8
+Dumbbell Walking Lunge,dumbbell,quads,compound,2.0,4,0.12,0.22,0.32,0.75
+Dumbbell Step-Up,dumbbell,quads,compound,2.0,4,0.1,0.18,0.27,0.75
+Standing Leg Curl Machine,machine,hamstrings,isolation,2.5,5,0.1,0.17,0.25,0.75
+Dumbbell Romanian Deadlift,dumbbell,hamstrings,compound,2.0,4,0.2,0.35,0.5,0.75
+Good Morning,barbell,hamstrings,compound,2.5,20,0.3,0.5,0.7,0.75
+Cable Pull-Through,cable,glutes,compound,5.0,10,0.25,0.45,0.65,0.9
+Glute Bridge Machine,machine,glutes,compound,5.0,10,0.5,1,1.5,0.9
+Hip Adduction Machine,machine,adductors,isolation,5.0,10,0.35,0.6,0.85,0.85
+Leg Press Calf Raise,plate_loaded,calves,isolation,5.0,20,0.9,1.5,2.2,0.8
+Cable Woodchopper,cable,core,isolation,2.5,5,0.12,0.2,0.3,0.7
+Dumbbell Fly,dumbbell,chest,isolation,2.0,2,0.06,0.1,0.15,0.55
+Seated Row Machine,machine,back,compound,5.0,10,0.4,0.65,0.9,0.65
+Dumbbell Pullover,dumbbell,back,isolation,2.0,4,0.12,0.2,0.3,0.6
+Landmine Press,barbell,shoulders,compound,2.5,2.5,0.15,0.25,0.35,0.6
+Seated Dumbbell Lateral Raise,dumbbell,shoulders,isolation,1.0,1,0.04,0.07,0.1,0.6
+Spider Curl,dumbbell,biceps,isolation,2.0,2,0.08,0.14,0.2,0.6
+Machine Triceps Extension,machine,triceps,isolation,5.0,5,0.2,0.32,0.45,0.6
+Dumbbell Reverse Lunge,dumbbell,quads,compound,2.0,4,0.12,0.22,0.32,0.75
+V-Squat Machine,plate_loaded,quads,compound,5.0,10,0.5,0.9,1.3,0.75
+Smith Machine Calf Raise,smith,calves,isolation,5.0,10,0.5,0.9,1.3,0.8
+Cable Pallof Press,cable,core,isolation,2.5,2.5,0.08,0.12,0.18,0.7
+Smith Machine Shrug,smith,traps,isolation,5.0,10,0.6,1.0,1.4,0.65
+Cable Kickback,cable,glutes,isolation,2.5,2.5,0.06,0.1,0.15,0.8
+Back Extension Machine,machine,hamstrings,isolation,5.0,10,0.3,0.5,0.7,0.75
+Decline Dumbbell Bench Press,dumbbell,chest,compound,2.0,4,0.2,0.34,0.48,0.55
+Incline Dumbbell Fly,dumbbell,chest,isolation,2.0,2,0.05,0.09,0.14,0.55
+Smith Machine Decline Press,smith,chest,compound,2.5,15,0.4,0.7,1.0,0.55
+Underhand Lat Pulldown,cable,back,compound,5.0,10,0.41,0.63,0.85,0.65
+V-Bar Pulldown,cable,back,compound,5.0,10,0.45,0.7,0.95,0.65
+Single-Arm Lat Pulldown,cable,back,compound,5.0,10,0.18,0.28,0.38,0.65
+Incline Dumbbell Row (chest-supported),dumbbell,back,compound,2.0,4,0.16,0.28,0.4,0.65
+Smith Machine Row,smith,back,compound,2.5,15,0.36,0.59,0.81,0.6
+Bent-Over Dumbbell Rear Delt Raise,dumbbell,shoulders,isolation,1.0,2,0.04,0.06,0.09,0.65
+Cable Front Raise,cable,shoulders,isolation,2.5,2.5,0.04,0.07,0.1,0.65
+EZ-Bar Preacher Curl,barbell,biceps,isolation,2.5,10,0.16,0.26,0.36,0.6
+Cross-Body Hammer Curl,dumbbell,biceps,isolation,2.0,4,0.11,0.19,0.27,0.6
+Cable Reverse Curl,cable,biceps,isolation,2.5,5,0.14,0.22,0.32,0.65
+Reverse-Grip Triceps Pushdown,cable,triceps,isolation,2.5,5,0.16,0.26,0.36,0.6
+Single-Arm Cable Triceps Extension,cable,triceps,isolation,2.5,5,0.08,0.13,0.18,0.6
+Smith Machine Close-Grip Bench Press,smith,triceps,compound,2.5,15,0.36,0.59,0.81,0.55
+Barbell Lunge,barbell,quads,compound,2.5,20,0.24,0.4,0.56,0.75
+Smith Machine Split Squat,smith,quads,compound,2.5,15,0.2,0.36,0.52,0.75
+Dumbbell Sumo Squat,dumbbell,quads,compound,2.0,4,0.2,0.3,0.4,0.75
+Stiff-Legged Deadlift,barbell,hamstrings,compound,2.5,20,0.45,0.77,1.12,0.75
+Smith Machine Stiff-Legged Deadlift,smith,hamstrings,compound,2.5,15,0.45,0.77,1.12,0.75
+Dumbbell Calf Raise,dumbbell,calves,isolation,2.0,4,0.2,0.32,0.44,0.65
+Barbell Seated Calf Raise,barbell,calves,isolation,2.5,20,0.2,0.36,0.52,0.8
+Dumbbell Side Bend,dumbbell,core,isolation,2.0,4,0.15,0.24,0.33,0.65
+Seated Cable Crunch,cable,core,isolation,5.0,5,0.24,0.4,0.56,0.7
+Cable Russian Twist,cable,core,isolation,2.5,5,0.11,0.18,0.27,0.7
+Cable Shrug,cable,traps,isolation,2.5,2.5,0.36,0.6,0.84,0.65
+Barbell Wrist Curl,barbell,forearms,isolation,2.5,10,0.14,0.24,0.34,0.6
+Cable Hip Adduction,cable,adductors,isolation,2.5,2.5,0.06,0.1,0.15,0.8

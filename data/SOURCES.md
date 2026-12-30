@@ -18,6 +18,15 @@ Downloaded 8 Dec 2026. Only the CSV files that the pipeline reads are kept in `l
 Looked at but **not used**: `mochacookie/daily-gym` (only walking times, no sets), and
 `endrikend/strength-progression-5-8m-sets-10407-lifters` (only summary statistics, no per-set logs).
 
+## Other data used
+
+| Used for | Source | License |
+|---|---|---|
+| Start weights by age and body weight | OpenPowerlifting, file of 19 Dec 2026, https://openpowerlifting.gitlab.io/opl-csv/ (165 MB, not kept here) | public domain |
+| Foods with an FDC id in `catalogue/foods.csv` | USDA FoodData Central, https://fdc.nal.usda.gov | public domain |
+| Foods with a Ciqual code in `catalogue/foods.csv` | Anses. 2025. Ciqual French food composition table, version of 3 Nov 2025, https://ciqual.anses.fr | Open Licence (Etalab) |
+| 29 exercise names, muscles and equipment (24 Dec 2026) | Free Exercise DB, https://github.com/yuhonas/free-exercise-db | Unlicense |
+
 ## Rows kept (from `data/results/real/data_report.txt`)
 
 | Lifter | Rows in file | Working sets kept | Exercises | Training days | Dates |

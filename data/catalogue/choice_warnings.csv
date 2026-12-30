@@ -1,0 +1,7 @@
+warning,message,source
+duplicate,{exercise} is already in today's workout. Add a set to it instead of adding it twice.,APP CHOICE
+level,"{exercise} is a technique-heavy lift. {caution} Start light, or pick {alternative} until you are {min_level}.",APP CHOICE (list in exercise_rules.csv)
+weekly_volume,"This would bring {muscle} to {sets} sets this week, above the {min}-{max} the plan aims for at your level. Extra sets also need extra recovery.",Schoenfeld2017; Baz-Valle2022; APP CHOICE for the beginner and intermediate upper limits
+back_to_back,This puts {muscle} on back-to-back days ({when}). Give a muscle about 48 hours before training it hard again.,Garber2011
+too_many,"Today already has {count} exercises. For {level} lifters the plan keeps it to {max}, so the last ones still get good effort.",APP CHOICE
+order,"Added before {isolation}, because lifts that work several joints go before single-joint ones.",ACSM2009 (multi-joint before single-joint; large before small muscles)

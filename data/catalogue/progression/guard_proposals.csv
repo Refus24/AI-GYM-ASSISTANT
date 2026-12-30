@@ -1,0 +1,8 @@
+setting,current,proposed,reason,status
+CONFIDENCE_THRESHOLD (G3),0.40,0.40 (keep),"Picked on the real-data evaluation; no paper gives this number. Changing it changes the guarded results in training_log.txt, not the model's 51.2%",keep
+MAX_STEP_KG,5.0,5.0 (keep),NSCA allows up to 7 kg for trained lower body; 5 is safer for a beta and inside that limit,keep
+G1 no increase after a missed set,on,on (keep),Matches rule R03 and ACSM 2009,keep
+G2 no cut after a normal session,on,on (keep),Matches rule R04 (one bad session is not a reason to cut),keep
+G4 (new) no cut after the first session below rep_min,-,proposal,Turns a model 'decrease' into 'hold' unless the previous session was also below rep_min (rule R04). Needs the last session's reps; re-run 'python run.py evaluate' to see the effect,proposal
+G5 (new) no increase in a deload week,-,proposal,"Rule R02. App-side only, because the server does not know about deload weeks",proposal
+G6 (new) restart after a long break,-,proposal,"Rule R01: if days_since_last > 21, suggest -10% and skip the model for that one session. days_since_last is already a model feature (capped at 60)",proposal

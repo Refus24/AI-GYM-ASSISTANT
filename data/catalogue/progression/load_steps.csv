@@ -1,0 +1,7 @@
+equipment,usual_step_kg,note
+barbell,2.5,1.25 kg plate each side
+smith,2.5,1.25 kg plate each side
+dumbbell,2.0,next dumbbell up (some small dumbbells go up by 1 kg)
+cable,2.5,"stack pin step; many stacks are 5 kg, check exercises.csv weight_step_kg"
+machine,5.0,stack pin step; some 2.5
+plate_loaded,5.0,2.5 kg plate each side

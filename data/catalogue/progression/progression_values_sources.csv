@@ -1,0 +1,21 @@
+field,level,role,value,sources,evidence
+reps_target/rep_min,beginner,compound,10 / 8,ACSM2009,"RANGE: novice 8-12 RM, target in the middle"
+reps_target/rep_min,beginner,isolation,12 / 8,ACSM2009,"RANGE: novice 8-12 RM, target at the top"
+reps_target/rep_min,intermediate,compound,8 / 6,ACSM2009; Schoenfeld2021,"RANGE: intermediate 1-12 RM, hypertrophy works 6-12+"
+reps_target/rep_min,intermediate,isolation,12 / 8,ACSM2009; Schoenfeld2021,RANGE
+reps_target/rep_min,advanced,compound,6 / 4,ACSM2009,"RANGE: advanced 1-12 RM, heavy 1-6 RM for core lifts"
+reps_target/rep_min,advanced,isolation,10 / 6,ACSM2009,RANGE: mostly 6-12 RM
+sets,beginner,all,3,ACSM2009,RANGE: 1-3 sets
+sets,intermediate,all,3,ACSM2009,RANGE: multiple sets
+sets,advanced,all,4,ACSM2009,RANGE: 3-6 sets
+rir,all,all,2-3 / 1-3 / 0-2,Helms2016; Schoenfeld2021,APP CHOICE inside published guidance (effort close to failure matters; beginners further from it)
+rest_s,all,compound,"120 (beg, int) / 180 (adv)",ACSM2009,PUBLISHED: 1-2 min novice/intermediate; 2-3 min heavy core lifts
+rest_s,all,isolation,90,ACSM2009,PUBLISHED: 1-2 min assistance lifts
+pct_min/pct_max,beginner,compound,5-10%,ACSM2009,RANGE: higher % for large muscles; beginners progress fastest
+pct_min/pct_max,int/adv,compound,2.5-10%,ACSM2009,RANGE
+pct_min/pct_max,all,isolation,2-5%,ACSM2009,RANGE: lower % for small muscles
+cap_upper_kg/cap_lower_kg,beginner,all,2 / 4,NSCA2016,PUBLISHED (less trained)
+cap_upper_kg/cap_lower_kg,int/adv,all,4 / 7,NSCA2016,PUBLISHED (more trained). Note MAX_STEP_KG=5 in config still caps lower body at 5
+deload_every_weeks,beginner,all,0 (none planned),Bell2023,APP CHOICE; consensus: frequency depends on the lifter
+deload_every_weeks,intermediate,all,6,Rogerson2024,RANGE: 5.6 +/- 2.3 weeks
+deload_every_weeks,advanced,all,5,Rogerson2024,RANGE: 5.6 +/- 2.3 weeks
