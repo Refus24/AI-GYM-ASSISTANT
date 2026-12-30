@@ -141,7 +141,7 @@ export const CATALOGUE = {
 // DAY_TEMPLATES[level][dayType] = exercise names
 export const DAY_TEMPLATES = {
   "beginner": {
-    "Full body A": ["Leg Press", "Chest Press Machine", "Lat Pulldown", "Seated Leg Curl", "Shoulder Press Machine", "Cable Crunch"],
+    "Full body A": ["Leg Press", "Chest Press Machine", "Lat Pulldown", "Seated Leg Curl", "Shoulder Press Machine", "Leg Extension", "Cable Crunch"],
     "Full body B": ["Goblet Squat", "Incline Dumbbell Press", "Seated Cable Row", "Lying Leg Curl", "Lateral Raise Machine", "Dumbbell Curl", "Triceps Pushdown"],
     "Full body C": ["Smith Machine Squat", "Incline Chest Press Machine", "Chest-Supported Row Machine", "Dumbbell Romanian Deadlift", "Lateral Raise", "Cable Curl", "Triceps Pushdown"],
     "Upper A": ["Chest Press Machine", "Lat Pulldown", "Shoulder Press Machine", "Seated Cable Row", "Dumbbell Curl", "Triceps Pushdown"],
@@ -153,13 +153,13 @@ export const DAY_TEMPLATES = {
     "Legs": ["Leg Press", "Dumbbell Romanian Deadlift", "Leg Extension", "Seated Leg Curl", "Standing Calf Raise Machine"],
   },
   "intermediate": {
-    "Full body A": ["Back Squat", "Barbell Bench Press", "Lat Pulldown", "Romanian Deadlift", "Lateral Raise", "Triceps Pushdown"],
-    "Full body B": ["Leg Press", "Incline Dumbbell Press", "Barbell Row", "Lying Leg Curl", "Dumbbell Shoulder Press", "Dumbbell Curl"],
+    "Full body A": ["Back Squat", "Barbell Bench Press", "Lat Pulldown", "Romanian Deadlift", "Incline Dumbbell Press", "Dumbbell Shoulder Press", "Lateral Raise", "Triceps Pushdown"],
+    "Full body B": ["Leg Press", "Incline Dumbbell Press", "Barbell Row", "Lying Leg Curl", "Dumbbell Shoulder Press", "Lat Pulldown", "Dumbbell Curl", "EZ-Bar Curl"],
     "Full body C": ["Hack Squat", "Dumbbell Bench Press", "Seated Cable Row", "Hip Thrust", "Seated Leg Curl", "Face Pull", "Overhead Triceps Extension", "Hammer Curl"],
     "Upper A": ["Barbell Bench Press", "Lat Pulldown", "Dumbbell Shoulder Press", "Seated Cable Row", "Cable Fly", "Triceps Pushdown", "Dumbbell Curl"],
     "Lower A": ["Back Squat", "Romanian Deadlift", "Leg Press", "Seated Leg Curl", "Standing Calf Raise Machine", "Cable Crunch"],
     "Upper B": ["Incline Dumbbell Press", "T-Bar Row", "Close-Grip Lat Pulldown", "Pec Deck", "Lateral Raise Machine", "Face Pull", "Overhead Triceps Extension", "Incline Dumbbell Curl"],
-    "Lower B": ["Hack Squat", "Dumbbell Romanian Deadlift", "Hip Thrust", "Bulgarian Split Squat", "Lying Leg Curl", "Leg Extension", "Leg Press Calf Raise"],
+    "Lower B": ["Hack Squat", "Dumbbell Romanian Deadlift", "Hip Thrust", "Bulgarian Split Squat", "Lying Leg Curl", "Leg Extension", "Leg Press Calf Raise", "Seated Calf Raise Machine"],
     "Push": ["Barbell Bench Press", "Incline Dumbbell Press", "Dumbbell Shoulder Press", "Lateral Raise", "Triceps Pushdown", "Overhead Triceps Extension"],
     "Pull": ["Barbell Row", "Lat Pulldown", "EZ-Bar Curl", "Hammer Curl", "Barbell Shrug"],
     "Legs": ["Back Squat", "Romanian Deadlift", "Leg Extension", "Lying Leg Curl", "Standing Calf Raise Machine", "Cable Crunch"],
@@ -169,15 +169,15 @@ export const DAY_TEMPLATES = {
     "Full body B": ["Leg Press", "Incline Dumbbell Press", "Barbell Row", "Lying Leg Curl", "Dumbbell Shoulder Press", "Dumbbell Curl"],
     "Full body C": ["Hack Squat", "Dumbbell Bench Press", "Seated Cable Row", "Hip Thrust", "Seated Leg Curl", "Face Pull", "Overhead Triceps Extension", "Hammer Curl"],
     "Upper (adv)": ["Incline Barbell Press", "T-Bar Row", "Dumbbell Shoulder Press", "Single-Arm Dumbbell Row", "Cable Lateral Raise", "Preacher Curl Machine", "Skull Crusher"],
-    "Lower A": ["Back Squat", "Romanian Deadlift", "Leg Press", "Seated Leg Curl", "Standing Calf Raise Machine", "Cable Crunch"],
+    "Lower A": ["Back Squat", "Romanian Deadlift", "Leg Press", "Hip Thrust", "Seated Leg Curl", "Standing Calf Raise Machine", "Hip Abduction Machine", "Cable Crunch"],
     "Upper B": ["Dumbbell Bench Press", "Lat Pulldown", "Seated Cable Row", "Cable Fly", "Lateral Raise Machine", "Cable Curl", "Triceps Pushdown"],
     "Lower B": ["Front Squat", "Hip Thrust", "Hack Squat", "Lying Leg Curl", "Leg Extension", "Seated Calf Raise Machine"],
     "Push A": ["Barbell Bench Press", "Incline Dumbbell Press", "Overhead Press", "Lateral Raise", "Triceps Pushdown", "Overhead Triceps Extension"],
     "Pull A": ["Conventional Deadlift", "Barbell Row", "Lat Pulldown", "Face Pull", "EZ-Bar Curl", "Hammer Curl"],
     "Legs A": ["Back Squat", "Romanian Deadlift", "Leg Press", "Lying Leg Curl", "Standing Calf Raise Machine", "Cable Crunch"],
-    "Push B": ["Incline Barbell Press", "Iso-Lateral Chest Press Machine", "Cable Lateral Raise", "Close-Grip Bench Press", "Cable Rope Pushdown"],
-    "Pull B": ["T-Bar Row", "Close-Grip Lat Pulldown", "Rear Delt Fly Machine", "Preacher Curl Machine", "Cable Rope Hammer Curl", "Barbell Shrug"],
-    "Legs B": ["Pendulum Squat Machine", "Hip Thrust", "Bulgarian Split Squat", "Seated Leg Curl", "Leg Extension", "Seated Calf Raise Machine", "Ab Crunch Machine"],
+    "Push B": ["Incline Barbell Press", "Iso-Lateral Chest Press Machine", "Cable Lateral Raise", "Close-Grip Bench Press", "Triceps Dip Machine", "Cable Rope Pushdown"],
+    "Pull B": ["T-Bar Row", "Close-Grip Lat Pulldown", "Rear Delt Fly Machine", "Preacher Curl Machine", "Cable Rope Hammer Curl", "Barbell Shrug", "Straight-Arm Pulldown"],
+    "Legs B": ["Pendulum Squat Machine", "Hip Thrust", "Bulgarian Split Squat", "Seated Leg Curl", "Leg Extension", "Seated Calf Raise Machine", "Hip Abduction Machine", "Ab Crunch Machine"],
   },
 };
 // FOODS = [name, category, kcal per 100 g, protein g, carbs g, fat g, typical serving g]

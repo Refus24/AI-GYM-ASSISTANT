@@ -31,6 +31,8 @@
 - The training clock keeps the right time when the app is closed; it vibrates every 30 minutes.
 - `START.bat`: a double click starts everything as one light program. Pages `/download`, `/privacy` and `/terms`.
 - Ready for hosting on Render and for an Android download file; steps in `deploy/README.md`.
+- Ready-made plans: 18 exercises added back where a muscle had too few weekly sets or no plan used the exercise
+  (leg extension for beginners, hip abduction, straight-arm pulldown, triceps dip ...). No muscle goes over its limit.
 - Tests: 149 pytest and 91 Jest.
 
 ## 2.1.0 (December 2026)
