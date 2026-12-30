@@ -2,11 +2,20 @@
 #   DOMAIN=gym.example.com docker compose -f deploy/docker-compose.yml up -d --build
 services:
   app:
-    build: ..
+    build:
+      context: ..
+      args:
+        EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: ${CLERK_KEY:-}
     restart: unless-stopped
     environment:
       # safe here: the app's port is not published, only Caddy can reach it
       FORWARDED_ALLOW_IPS: "*"
+      CLERK_PUBLISHABLE_KEY: ${CLERK_KEY:-}
+      OWNER_EMAILS: ${OWNER_EMAILS:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      CONTROLLER_NAME: ${CONTROLLER_NAME:-}
+      SERVER_LOCATION: ${SERVER_LOCATION:-}
+      ANDROID_APP_URL: ${ANDROID_APP_URL:-}
     volumes:
       - data:/data
   caddy:

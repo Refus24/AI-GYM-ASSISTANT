@@ -3,7 +3,8 @@ services:
   - type: web
     name: ai-gym-assistant
     runtime: docker
-    plan: starter
+    region: frankfurt # in the EU; Render cannot change it later
+    plan: 0.5c-512mb
     healthCheckPath: /api/health
     autoDeploy: false
     disk:
@@ -15,3 +16,16 @@ services:
         value: production
       - key: FORWARDED_ALLOW_IPS
         value: "*"
+      # Render asks for these when you create the service (what they are: deploy/README.md)
+      - key: EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: OWNER_EMAILS
+        sync: false
+      - key: SERVER_LOCATION
+        value: Frankfurt, Germany, run by the American company Render
+      - key: CONTROLLER_NAME
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: ANDROID_APP_URL
+        sync: false
